@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>115-1 第二次期中考 高二英文｜互動試題解析（苗栗高商）</title>
+<style>
+:root{
+  --ink:#1f2430; --muted:#6b7280; --line:#e5e7eb; --bg:#f4f6fb;
+  --card:#ffffff; --accent:#3b5bdb; --accent2:#0ca678; --warn:#f59f00;
+  --ok:#2b8a3e; --bad:#e03131; --radius:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+.top{position:sticky;top:0;z-index:50;background:linear-gradient(135deg,#1e3a8a,#4f46e5);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.top .wrap{padding-top:14px;padding-bottom:14px}
+.top h1{margin:0;font-size:22px;letter-spacing:.5px}
+.top .zh{margin:2px 0 10px;font-size:13px;opacity:.9}
+.badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:1px 12px;font-size:12px;margin-bottom:6px}
+.scorebar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.score{background:rgba(255,255,255,.14);border-radius:10px;padding:6px 14px;font-size:14px}
+.score b{font-size:20px;color:#ffe066}
+.progress{flex:1 1 120px;height:10px;background:rgba(255,255,255,.25);border-radius:999px;overflow:hidden}
+#pbar{height:100%;width:0%;background:#ffe066;border-radius:999px;transition:width .3s}
+.sb-btn{border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:8px;padding:5px 12px;font-size:13px;cursor:pointer}
+.sb-btn:hover{background:rgba(255,255,255,.15)}
+.secchips{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;background:rgba(255,255,255,.12);border-radius:999px;padding:3px 10px;border:none;color:#fff;cursor:pointer;font-family:inherit;transition:.15s}
+.chip:hover{background:rgba(255,255,255,.26)}
+.chip.on{background:rgba(255,255,255,.4);box-shadow:0 0 0 1px rgba(255,255,255,.65) inset}
+.chip.ok{background:rgba(46,204,113,.35)}
+main.wrap{padding-top:20px;padding-bottom:40px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:20px;box-shadow:0 1px 4px rgba(16,24,40,.05);overflow:hidden}
+.sec-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;background:#fafbff}
+.sec-head h2{margin:0;font-size:17px;color:#253073}
+.sec-head .sub{margin:0;font-size:12.5px;color:var(--muted)}
+.sec-head .sec-score{margin-left:auto;font-size:13px;color:#253073;font-weight:600}
+.passage{margin:14px 18px 0;padding:14px 16px;background:#f8f9ff;border:1px solid #dbe1ff;border-radius:10px;font-size:15px}
+.passage .ptitle{font-weight:700;color:#3b5bdb;margin-bottom:6px}
+.bk{display:inline-block;background:#3b5bdb;color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:0 6px;margin:0 2px;vertical-align:middle}
+.bk-link{cursor:pointer;transition:.15s}
+.bk-link:hover{background:#0ca678;box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.q.jump-hl{animation:jumpflash 1.5s ease}
+@keyframes jumpflash{0%{background:#fff9db}55%{background:#fff9db}100%{background:transparent}}
+.sent{transition:background .3s,box-shadow .3s}
+.sent.hl{background:#fff3bf;border-radius:6px;box-shadow:0 0 0 3px #ffe066;scroll-margin-top:170px}
+.q{padding:16px 18px;border-bottom:1px dashed var(--line)}
+.q:last-child{border-bottom:none}
+.card{scroll-margin-top:170px}
+.qhead{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.qno{font-weight:700;color:#3b5bdb}
+.qpts{margin-left:auto;font-size:12px;color:var(--muted);background:#eef1ff;border-radius:6px;padding:0 8px}
+.qstem{font-size:15.5px;margin:4px 0}
+.qstem .hint{color:var(--warn);font-weight:600}
+.qstem.refsent{background:#f8f9ff;border:1px dashed #c7cff5;border-radius:8px;padding:8px 10px;margin:4px 0 8px}
+.qstem.refsent .ctx-prev{display:block;color:#64748b;font-size:13.5px;margin-bottom:2px}
+.qstem.refsent .ctx-prev:before{content:"前一句：";color:#3b5bdb;font-weight:700;font-size:12.5px;margin-right:6px}
+.qstem.refsent .ctx-cur{display:block}
+.qstem.refsent .ctx-cur:before{content:"該格句子：";color:#3b5bdb;font-weight:700;font-size:12.5px;margin-right:6px}
+.uhint,.bblank{color:#94a3b8;font-family:monospace;letter-spacing:.5px;font-weight:600}
+.bblank{color:#64748b}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:8px}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;cursor:pointer;font-size:14.5px;user-select:none;transition:.12s}
+.opt:hover{border-color:#aab4f0;background:#f4f6ff}
+.opt .ol{display:inline-block;width:22px;color:#6b7280;font-weight:700}
+.opt.sel{border-color:var(--accent);background:#e9edff;box-shadow:0 0 0 1px var(--accent) inset}
+.opt.correct{border-color:var(--ok);background:#e6f7ec}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.fbox{margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fbox .lbl{font-weight:700;color:#6b7280;font-size:13px}
+input[type=text],textarea{border:1.5px solid var(--line);border-radius:8px;padding:7px 10px;font-size:14.5px;font-family:inherit;outline:none}
+input[type=text]:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,91,219,.12)}
+textarea{width:100%;min-height:64px;resize:vertical}
+.inline-in{margin:0 4px;vertical-align:middle}
+.fbl{display:inline-block;background:#fff3bf;color:#9a7b00;font-weight:700;font-size:11px;border-radius:5px;padding:0 6px;margin:0 2px;vertical-align:middle}
+.qctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button.btn{border:none;border-radius:8px;padding:7px 16px;font-size:13.5px;cursor:pointer;font-family:inherit}
+.btn-check{background:var(--accent);color:#fff}
+.btn-check:hover{background:#2f4bc0}
+.btn-ghost{background:#eef1f6;color:#374151}
+.btn-ghost:hover{background:#e2e7f0}
+.btn-ok{background:var(--ok);color:#fff}
+.btn-bad{background:var(--bad);color:#fff}
+.qresult{display:none;margin-top:10px;padding:10px 14px;border-radius:9px;font-size:14px}
+.qresult.show{display:block}
+.qresult.good{background:#e9f9f0;border:1px solid #b7e6c8;color:#1c6b32}
+.qresult.bad{background:#fdeeee;border:1px solid #f3c1c1;color:#9c2222}
+.qresult.info{background:#eef4ff;border:1px solid #c6d8ff;color:#2f4bc0}
+.toggle-ex{margin-top:10px;border:1px solid #aab4f0;background:#eef1ff;color:#3b5bdb;border-radius:8px;cursor:pointer;font-size:13px;font-family:inherit;padding:5px 14px;transition:.12s}
+.toggle-ex:hover{background:#e2e8ff;border-color:#8f9cf0}
+.ex{display:none;margin-top:10px}
+.ex.show{display:block}
+.ex-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ex-block{border-radius:9px;padding:10px 12px;font-size:13.5px;border:1px solid var(--line)}
+.ex-block h4{margin:0 0 4px;font-size:13px;color:#253073}
+.ex-block p{margin:0}
+.ex-block.ans{grid-column:1/-1;border-left:4px solid #2b8a3e;background:#f0fbf3}
+.ex-block.clue{border-left:4px solid var(--warn);background:#fffbf0}
+.ex-block.opts{border-left:4px solid #0ca678;background:#f3fbf7}
+.ex-block.why{border-left:4px solid #e8590c;background:#fff7f0}
+.ex-block.words{border-left:4px solid var(--accent);background:#f4f6ff}
+.ex-block.grammar{border-left:4px solid var(--accent2);background:#f0fbf6}
+.ex-block.trans{border-left:4px solid #be4bdb;background:#fcf5ff}
+@media (max-width:600px){.ex-grid{grid-template-columns:1fr}}
+footer.wrap{padding-bottom:30px;color:var(--muted);font-size:12px}
+.speech-note{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;max-width:88vw;background:#1f2430;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;box-shadow:0 4px 16px rgba(0,0,0,.35);text-align:center;line-height:1.5}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="badge">國立苗栗高商｜115 學年度第 1 學期 第二次期中考 高二英文</span>
+    <h1>115-1 第二次期中考 英文試題解析</h1>
+    <p class="zh">作答、即時計分、四類詳解｜39 題選擇題＋17 題非選擇題</p>
+    <div class="scorebar">
+      <div class="score">得分 <b id="score">0</b> / <span id="total">0</span></div>
+      <div class="progress"><div id="pbar"></div></div>
+      <button class="sb-btn" id="reset" type="button">重新作答</button>
+      <button class="sb-btn" id="revealAll" type="button">全部顯示答案</button>
+      <div class="secchips" id="secchips"></div>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="app"></main>
+<footer class="wrap">題目來源：苗栗高商 115 學年度第 1 學期第二次期中考高二英文試題。本頁面為互動檢討教材，僅供教學使用。</footer>
+<script>
+"use strict";
+var DATA = {
+  "num": 2,
+  "en": "115-1 第二次期中考",
+  "zh": "高二英文",
+  "sections": [
+    {
+      "id": "s1",
+      "type": "choice",
+      "title": "一、字彙測驗 Vocabulary",
+      "subtitle": "選出最適當的字彙以完成句子。（每題 2 分，共 20 分）",
+      "points": 20,
+      "questions": [
+        {
+          "no": 1,
+          "pts": 2,
+          "stem": "I really ______ the way Patty deals with failure; she is always positive about it.",
+          "options": [
+            "insult",
+            "admire",
+            "invade",
+            "remove"
+          ],
+          "ans": 1,
+          "ex": {
+            "clue": "後句 she is always positive about it 是正面評價 → 讚賞",
+            "words": "admire v. 欽佩；讚賞；failure n. 失敗；positive adj. 正向的；insult v. 侮辱；invade v. 侵略；remove v. 移除",
+            "grammar": "admire the way (that) + S + V 欽佩某人做事的方式（that 可省略）",
+            "trans": "我真的很欣賞 Patty 面對失敗的方式；她總是抱持正向態度。",
+            "opts_trans": [
+              "侮辱",
+              "欽佩；讚賞",
+              "侵略",
+              "移除"
+            ],
+            "why": "由 positive 可知說話者持正面評價，故選 admire；insult／invade／remove 皆為負面或無關動作。"
+          },
+          "id": "q1"
+        },
+        {
+          "no": 2,
+          "pts": 2,
+          "stem": "Lack of sleep can lead to many serious ______ problems, so you should never go to bed too late.",
+          "options": [
+            "physical",
+            "valuable",
+            "charming",
+            "essential"
+          ],
+          "ans": 0,
+          "ex": {
+            "clue": "Lack of sleep 睡眠不足 → 影響身體健康",
+            "words": "physical adj. 身體的；lack of 缺乏；lead to 導致；valuable adj. 有價值的；charming adj. 迷人的；essential adj. 必要的",
+            "grammar": "lead to + n. 導致……；physical problems 身體問題",
+            "trans": "睡眠不足會導致許多嚴重的身體問題，所以你不該太晚睡。",
+            "opts_trans": [
+              "身體的",
+              "有價值的",
+              "迷人的",
+              "必要的"
+            ],
+            "why": "睡眠不足造成的是身體（physical）問題；valuable／charming／essential 無法與 problems 構成「健康問題」。"
+          },
+          "id": "q2"
+        },
+        {
+          "no": 3,
+          "pts": 2,
+          "stem": "The bride wore a beautiful wedding dress and fine ______, impressing all the guests.",
+          "options": [
+            "discovery",
+            "emergency",
+            "status",
+            "jewelry"
+          ],
+          "ans": 3,
+          "ex": {
+            "clue": "bride／wedding dress → 新娘穿戴珠寶",
+            "words": "jewelry n. 珠寶（集合名詞）；bride n. 新娘；fine adj. 精緻的；status n. 地位",
+            "grammar": "wear A and B 穿戴 A 與 B；impressing... 現在分詞構句表結果",
+            "trans": "新娘穿著美麗的婚紗和精緻的珠寶，令所有賓客印象深刻。",
+            "opts_trans": [
+              "發現",
+              "緊急狀況",
+              "地位",
+              "珠寶"
+            ],
+            "why": "與 wedding dress 並列、能 impress 賓客的是珠寶；discovery／emergency／status 皆非穿戴物。"
+          },
+          "id": "q3"
+        },
+        {
+          "no": 4,
+          "pts": 2,
+          "stem": "Mike asked for ______ before borrowing his brother’s laptop.",
+          "options": [
+            "discussion",
+            "expression",
+            "permission",
+            "admission"
+          ],
+          "ans": 2,
+          "ex": {
+            "clue": "借別人東西前要先得到「許可」",
+            "words": "permission n. 許可；ask for permission 請求許可；admission n. 承認；入場；expression n. 表達",
+            "grammar": "ask for + n. 請求……；before + V-ing 在……之前",
+            "trans": "Mike 在借哥哥的筆電前先請求許可。",
+            "opts_trans": [
+              "討論",
+              "表達",
+              "許可",
+              "承認；入場"
+            ],
+            "why": "ask for permission 為固定搭配；discussion／expression／admission 皆不合「借東西前先問」的語意。"
+          },
+          "id": "q4"
+        },
+        {
+          "no": 5,
+          "pts": 2,
+          "stem": "Julia is the only one among us that ______ to speak her mind; she never hides her true thoughts.",
+          "options": [
+            "dares",
+            "pats",
+            "forces",
+            "grabs"
+          ],
+          "ans": 0,
+          "ex": {
+            "clue": "she never hides her true thoughts → 敢於說出想法",
+            "words": "dare v. 敢；dare to V 敢於；speak one’s mind 說出心裡話；pat v. 輕拍；force v. 強迫；grab v. 抓取",
+            "grammar": "關係代名詞 that 指 the only one，動詞用單數 dares；dare to V",
+            "trans": "Julia 是我們當中唯一敢說出心裡話的人；她從不隱藏真實想法。",
+            "opts_trans": [
+              "敢於",
+              "輕拍",
+              "強迫",
+              "抓取"
+            ],
+            "why": "dare to speak her mind 符合「不隱藏想法」；pats／forces／grabs 後皆不接 to speak 且語意不合。"
+          },
+          "id": "q5"
+        },
+        {
+          "no": 6,
+          "pts": 2,
+          "stem": "I need to ______ for the delay in replying to your messages.",
+          "options": [
+            "replace",
+            "apologize",
+            "praise",
+            "refuse"
+          ],
+          "ans": 1,
+          "ex": {
+            "clue": "for the delay 為延誤道歉",
+            "words": "apologize v. 道歉；apologize for + n./V-ing 為……道歉；delay n. 延誤；praise v. 讚美",
+            "grammar": "apologize for + n. 為……致歉；need to V 需要做……",
+            "trans": "我需要為延誤回覆你的訊息道歉。",
+            "opts_trans": [
+              "取代",
+              "道歉",
+              "讚美",
+              "拒絕"
+            ],
+            "why": "apologize for the delay 為固定搭配；replace／praise／refuse 皆不與 for the delay 搭配表致歉。"
+          },
+          "id": "q6"
+        },
+        {
+          "no": 7,
+          "pts": 2,
+          "stem": "Although Vivian grew up in ______, she started her own company and eventually became very successful.",
+          "options": [
+            "gender",
+            "option",
+            "issue",
+            "poverty"
+          ],
+          "ans": 3,
+          "ex": {
+            "clue": "Although 對比：雖然成長於貧困，後來卻成功",
+            "words": "poverty n. 貧窮；grow up in poverty 在貧困中長大；gender n. 性別；issue n. 議題；option n. 選項",
+            "grammar": "Although + 讓步子句, 主要子句；grow up in + 名詞",
+            "trans": "雖然 Vivian 在貧困中長大，她仍創立了自己的公司，最終非常成功。",
+            "opts_trans": [
+              "性別",
+              "選項",
+              "議題",
+              "貧窮"
+            ],
+            "why": "grew up in poverty 與 became very successful 形成對比；gender／option／issue 皆無法與 in 構成合理的成長背景。"
+          },
+          "id": "q7"
+        },
+        {
+          "no": 8,
+          "pts": 2,
+          "stem": "Emma feels ______ about lying to her parents about where she was yesterday.",
+          "options": [
+            "guilty",
+            "reliable",
+            "aware",
+            "legal"
+          ],
+          "ans": 0,
+          "ex": {
+            "clue": "lying to her parents 對父母說謊 → 感到愧疚",
+            "words": "guilty adj. 內疚的；feel guilty about 對……感到愧疚；reliable adj. 可靠的；legal adj. 合法的",
+            "grammar": "feel + adj. + about + V-ing 對……感到……",
+            "trans": "Emma 因為昨天對父母謊報去處而感到愧疚。",
+            "opts_trans": [
+              "內疚的",
+              "可靠的",
+              "知道的",
+              "合法的"
+            ],
+            "why": "feel guilty about lying 符合說謊後的情緒；reliable／aware／legal 皆不與此語境搭配。"
+          },
+          "id": "q8"
+        },
+        {
+          "no": 9,
+          "pts": 2,
+          "stem": "The online media are so ______ nowadays that most people depend on them for the latest information and social trends.",
+          "options": [
+            "sparkling",
+            "similar",
+            "influential",
+            "wealthy"
+          ],
+          "ans": 2,
+          "ex": {
+            "clue": "most people depend on them → 影響力大",
+            "words": "influential adj. 有影響力的；depend on 依賴；sparkling adj. 閃閃發光的；wealthy adj. 有錢的",
+            "grammar": "so + adj. + that + 子句 如此……以致於……",
+            "trans": "如今的線上媒體如此有影響力，以至於多數人依賴它們取得最新資訊與社會趨勢。",
+            "opts_trans": [
+              "閃閃發光的",
+              "相似的",
+              "有影響力的",
+              "有錢的"
+            ],
+            "why": "由 depend on them 可知媒體很有影響力，故選 influential；sparkling／similar／wealthy 皆無法解釋「被依賴」。"
+          },
+          "id": "q9"
+        },
+        {
+          "no": 10,
+          "pts": 2,
+          "stem": "Jane Goodall changed our understanding of animal ______ through her studies of chimpanzees （黑猩猩） in the wild.",
+          "options": [
+            "fright",
+            "disaster",
+            "wonder",
+            "behavior"
+          ],
+          "ans": 3,
+          "ex": {
+            "clue": "研究黑猩猩 → 改變對動物「行為」的理解",
+            "words": "behavior n. 行為；animal behavior 動物行為；fright n. 驚嚇；wonder n. 奇蹟",
+            "grammar": "understanding of + n. 對……的理解；through + n. 透過……",
+            "trans": "Jane Goodall 透過對野生黑猩猩的研究，改變了我們對動物行為的理解。",
+            "opts_trans": [
+              "驚嚇",
+              "災難",
+              "奇蹟",
+              "行為"
+            ],
+            "why": "animal behavior 是固定學術搭配；fright／disaster／wonder 皆不與 studies of chimpanzees 呼應。"
+          },
+          "id": "q10"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "type": "choice",
+      "title": "二、語法測驗 Grammar",
+      "subtitle": "選出一個最適當的答案。（每題 2 分，共 20 分）",
+      "points": 20,
+      "questions": [
+        {
+          "no": 11,
+          "pts": 2,
+          "stem": "You can taste this pudding first to see ______ you like it.",
+          "options": [
+            "if",
+            "that",
+            "which",
+            "what"
+          ],
+          "ans": 0,
+          "ex": {
+            "clue": "see 後接「是否喜歡」的名詞子句",
+            "words": "if 是否（引導名詞子句）；pudding n. 布丁；taste v. 品嘗",
+            "grammar": "S + V + if/whether + S + V 名詞子句（是否）；此處 if = whether",
+            "trans": "你可以先品嘗這個布丁，看看你是否喜歡它。",
+            "opts_trans": [
+              "是否",
+              "that（無意義連接詞）",
+              "哪一個",
+              "什麼"
+            ],
+            "why": "see if you like it 表「看看是否喜歡」，故選 if；that 無「是否」之義，which／what 需充當主詞或受詞，語法不合。"
+          },
+          "id": "q11"
+        },
+        {
+          "no": 12,
+          "pts": 2,
+          "stem": "Here ______ three kinds of snacks for you to choose from.",
+          "options": [
+            "has",
+            "have",
+            "is",
+            "are"
+          ],
+          "ans": 3,
+          "ex": {
+            "clue": "Here 倒裝句，動詞與後面主詞 three kinds 一致（複數）",
+            "words": "Here + V + S 倒裝句；three kinds of 三種……；choose from 從中選擇",
+            "grammar": "Here are + 複數主詞；倒裝句動詞與真正主詞一致",
+            "trans": "這裡有三種點心供你選擇。",
+            "opts_trans": [
+              "has（第三人稱單數）",
+              "have（有，但不用於此倒裝句）",
+              "is（單數）",
+              "are（複數）"
+            ],
+            "why": "主詞為 three kinds（複數），Here 倒裝用 are；has／have 表「有」不適合此句型，is 與複數主詞不一致。"
+          },
+          "id": "q12"
+        },
+        {
+          "no": 13,
+          "pts": 2,
+          "stem": "______ like staying home, Sandra invited her friends to go shopping with her last Sunday.",
+          "options": [
+            "Didn’t feel",
+            "Not feeling",
+            "Feeling not",
+            "Not felt"
+          ],
+          "ans": 1,
+          "ex": {
+            "clue": "分詞構句否定：not + V-ing；Sandra 主動「不想待在家」",
+            "words": "feel like + V-ing 想要……；分詞構句 V-ing；否定 not 置於分詞前",
+            "grammar": "分詞構句否定：Not + V-ing, S + V；不可用 Not + V-ed 表主動",
+            "trans": "由於不想待在家裡，Sandra 上星期日邀朋友一起去購物。",
+            "opts_trans": [
+              "Didn’t feel（有限動詞，不可直接接逗號）",
+              "Not feeling（正確分詞否定）",
+              "Feeling not（否定位置錯誤）",
+              "Not felt（過去分詞，表被動）"
+            ],
+            "why": "Sandra 與 feel 為主動關係，用現在分詞；否定詞 not 須置於分詞前，故為 Not feeling；(A)(C)(D) 皆不合分詞構句規則。"
+          },
+          "id": "q13"
+        },
+        {
+          "no": 14,
+          "pts": 2,
+          "stem": "Global warming ______ polar bears homeless by causing the sea ice they rely on to melt.",
+          "options": [
+            "makes",
+            "has",
+            "lets",
+            "allows"
+          ],
+          "ans": 0,
+          "ex": {
+            "clue": "make + O + OC（homeless 形容詞當受詞補語）",
+            "words": "make + O + OC 使……處於某狀態；homeless adj. 無家可歸的；rely on 依賴；melt v. 融化",
+            "grammar": "S + make + O + adj.（受詞補語）；by + V-ing 透過……",
+            "trans": "全球暖化使北極熊無家可歸，因為牠們依賴的海冰融化了。",
+            "opts_trans": [
+              "makes（使……）",
+              "has（有）",
+              "lets（讓，後接原形動詞）",
+              "allows（允許）"
+            ],
+            "why": "homeless 是形容詞作受詞補語，只有 make 可接 O + adj.；lets／allows 後須接原形／to V，has 語意不通。"
+          },
+          "id": "q14"
+        },
+        {
+          "no": 15,
+          "pts": 2,
+          "stem": "It is not always true that soy and almond milk are ______ healthier than regular milk.",
+          "options": [
+            "very",
+            "more",
+            "much",
+            "so"
+          ],
+          "ans": 2,
+          "ex": {
+            "clue": "healthier 已是比較級，需 much 修飾比較級",
+            "words": "much + 比較級 ……得多；soy milk 豆漿；almond milk 杏仁奶；regular milk 一般牛奶",
+            "grammar": "修飾比較級用 much／far／even，不可用 very；healthier 已含 -er",
+            "trans": "豆漿和杏仁奶比一般牛奶健康得多，這並不總是事實。",
+            "opts_trans": [
+              "very（不修飾比較級）",
+              "more（healthier 已含比較級）",
+              "much（修飾比較級）",
+              "so（不修飾比較級）"
+            ],
+            "why": "空格修飾比較級 healthier，應用 much；more 會造成雙重比較（more healthier），very／so 皆不修飾比較級。"
+          },
+          "id": "q15"
+        },
+        {
+          "no": 16,
+          "pts": 2,
+          "stem": "The restaurant is very popular, so you’d better ______ a seat in advance （提前）.",
+          "options": [
+            "book",
+            "booked",
+            "booking",
+            "to book"
+          ],
+          "ans": 0,
+          "ex": {
+            "clue": "had better + 原形動詞",
+            "words": "had better + V 最好……；book v. 預訂；in advance 事先；popular adj. 受歡迎的",
+            "grammar": "had better (='d better) + 原形動詞，無時態變化",
+            "trans": "這家餐廳很受歡迎，所以你最好事先預訂座位。",
+            "opts_trans": [
+              "book（原形）",
+              "booked（過去式）",
+              "booking（現在分詞）",
+              "to book（不定詞）"
+            ],
+            "why": "had better 後須接原形動詞，故選 book；booked／booking／to book 皆不符合此句型。"
+          },
+          "id": "q16"
+        },
+        {
+          "no": 17,
+          "pts": 2,
+          "stem": "Helen’s father patted her ______ the shoulder to show his support.",
+          "options": [
+            "in",
+            "of",
+            "at",
+            "on"
+          ],
+          "ans": 3,
+          "ex": {
+            "clue": "pat + sb + on + the + 身體部位",
+            "words": "pat sb on the shoulder 拍某人肩膀；support n. 支持",
+            "grammar": "V + sb + on/in + the + 身體部位（pat on the shoulder；hit on the head）",
+            "trans": "Helen 的父親拍拍她的肩膀以表示支持。",
+            "opts_trans": [
+              "in",
+              "of",
+              "at",
+              "on"
+            ],
+            "why": "pat sb on the shoulder 為固定用法；in／of／at 皆不與 pat 搭配表拍肩膀。"
+          },
+          "id": "q17"
+        },
+        {
+          "no": 18,
+          "pts": 2,
+          "stem": "______ by snow at the top, Mount Fuji is seen as a sacred （神聖的） place and source of artistic inspiration.",
+          "options": [
+            "Cover",
+            "Covered",
+            "Covering",
+            "To cover"
+          ],
+          "ans": 1,
+          "ex": {
+            "clue": "Mount Fuji 被雪覆蓋 → 過去分詞構句（被動）",
+            "words": "cover v. 覆蓋；be covered by 被……覆蓋；sacred adj. 神聖的；inspiration n. 靈感",
+            "grammar": "分詞構句表被動：V-ed + by ..., S + V；主詞為分詞動作的接受者",
+            "trans": "富士山頂被積雪覆蓋，被視為神聖之地與藝術靈感的來源。",
+            "opts_trans": [
+              "Cover（原形）",
+              "Covered（過去分詞，被動）",
+              "Covering（現在分詞，主動）",
+              "To cover（不定詞）"
+            ],
+            "why": "富士山是「被雪覆蓋」的對象，須用過去分詞 Covered；Covering 表主動，Cover／To cover 皆不能作分詞構句。"
+          },
+          "id": "q18"
+        },
+        {
+          "no": 19,
+          "pts": 2,
+          "stem": "It was shocking ______ me to fall for the scam twice.",
+          "options": [
+            "to",
+            "as",
+            "of",
+            "for"
+          ],
+          "ans": 3,
+          "ex": {
+            "clue": "It is + adj + for sb + to V",
+            "words": "It is + adj. + for sb + to V 對某人而言……是……的；fall for 上當；scam n. 詐騙",
+            "grammar": "It is shocking for sb to V；若 adj. 描述人的品格（如 kind）才用 of sb",
+            "trans": "對我來說，兩次都上當受騙實在令人震驚。",
+            "opts_trans": [
+              "to",
+              "as",
+              "of（用於描述人格特質的形容詞）",
+              "for"
+            ],
+            "why": "shocking 描述事情而非人的品格，用 for me；of 僅用於 kind／nice 等，to／as 皆不合句型。"
+          },
+          "id": "q19"
+        },
+        {
+          "no": 20,
+          "pts": 2,
+          "stem": "The construction （建造） of the new factory will depend on ______ the company has enough money.",
+          "options": [
+            "which",
+            "if",
+            "whether",
+            "that"
+          ],
+          "ans": 2,
+          "ex": {
+            "clue": "depend on 後接名詞子句；介系詞後不可用 if",
+            "words": "depend on 取決於；whether 是否；construction n. 建造；enough adj. 足夠的",
+            "grammar": "介系詞 + whether 子句（不可用 if）",
+            "trans": "新工廠的建造將取決於這家公司是否有足夠的錢。",
+            "opts_trans": [
+              "which（哪一個）",
+              "if（不可置於介系詞後）",
+              "whether（是否）",
+              "that（無意義）"
+            ],
+            "why": "空格在 depend on 之後，須用 whether 引導名詞子句；if 不能置於介系詞後，which／that 語意不合。"
+          },
+          "id": "q20"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "type": "choice",
+      "title": "三、對話測驗 Conversation",
+      "subtitle": "根據對話，選出最適當的答案。（每題 2 分，共 10 分）",
+      "points": 10,
+      "questions": [
+        {
+          "no": 21,
+          "pts": 2,
+          "stem": "Jessica: I lost my wallet. What should I do?<br>Ben: Calm down. You should go to the police first. Maybe someone found it and took it to them.<br>Jessica: I hope so. Thanks for the advice.<br>Ben: ______ That’s what friends are for.",
+          "options": [
+            "I doubt it.",
+            "Here you go.",
+            "No big deal.",
+            "That makes sense."
+          ],
+          "ans": 2,
+          "ex": {
+            "clue": "回應 Thanks for the advice → 「沒什麼大不了」",
+            "words": "No big deal. 沒什麼大不了；Here you go. 給你；I doubt it. 我懷疑；That makes sense. 有道理",
+            "grammar": "回應感謝的常用語：No big deal.／My pleasure.／You’re welcome.",
+            "trans": "Jessica：我錢包不見了，該怎麼辦？Ben：別慌，先去警局，也許有人撿到送去。Jessica：希望如此，謝謝建議。Ben：沒什麼，朋友就是該這樣。",
+            "opts_trans": [
+              "我懷疑。",
+              "給你。",
+              "沒什麼大不了。",
+              "有道理。"
+            ],
+            "why": "That’s what friends are for 是回應感谢的語，故選 No big deal.；I doubt it／Here you go／That makes sense 皆非回應感谢。"
+          },
+          "id": "q21"
+        },
+        {
+          "no": 22,
+          "pts": 2,
+          "stem": "Nina: My goodness! It’s raining heavily outside, and I forgot to bring my umbrella. Could you lend me yours?<br>Derek: ______ I only have one, and I need to use it too.<br>Nina: Oh, all right. I’ll go ask someone else.",
+          "options": [
+            "You bet.",
+            "I’d be happy to.",
+            "Sure thing.",
+            "I’m afraid not."
+          ],
+          "ans": 3,
+          "ex": {
+            "clue": "I only have one, and I need to use it too → 婉拒",
+            "words": "I’m afraid not. 恐怕不行（婉拒）；You bet. 當然；Sure thing. 沒問題；My goodness! 天啊",
+            "grammar": "婉拒用法：I’m afraid (not) + 理由；礼貌拒绝后再说明原因",
+            "trans": "Nina：天啊！外面下大雨，我忘了帶傘，可以借你的嗎？Derek：恐怕不行，我只有一把，自己也要用。Nina：好吧，我去問別人。",
+            "opts_trans": [
+              "當然。",
+              "我很樂意。",
+              "沒問題。",
+              "恐怕不行。"
+            ],
+            "why": "後句說自己也要用傘，可見是婉拒，故選 I’m afraid not.；其餘三項都是答應，與語意矛盾。"
+          },
+          "id": "q22"
+        },
+        {
+          "no": 23,
+          "pts": 2,
+          "stem": "Fiona: Sue, do you have a minute?<br>Sue: Sure. What’s up?<br>Fiona: I need your help setting up the stage for the show tomorrow.<br>Sue: Actually, Brian and I have already finished setting it up.<br>Fiona: Wow, really? That’s great. Thanks.<br>Sue: ______",
+          "options": [
+            "Holy cow.",
+            "My pleasure.",
+            "Take it easy.",
+            "Take a breath."
+          ],
+          "ans": 1,
+          "ex": {
+            "clue": "回應 Fiona 的 Thanks → 我的榮幸",
+            "words": "My pleasure. 我的榮幸（回應感謝）；Holy cow. 哇；Take it easy. 放輕鬆；What’s up? 怎麼了",
+            "grammar": "回應感謝：My pleasure.／You’re welcome.／No problem.",
+            "trans": "Fiona：Sue，有空嗎？...Sue：其實我和 Brian 已經架好了。Fiona：真的嗎？太好了，謝謝。Sue：我的榮幸。",
+            "opts_trans": [
+              "哇！",
+              "我的榮幸。",
+              "放輕鬆。",
+              "深呼吸。"
+            ],
+            "why": "Fiona 說 Thanks，Sue 應回應「我的榮幸」，故選 My pleasure.；Holy cow／Take it easy／Take a breath 皆非回應感谢。"
+          },
+          "id": "q23"
+        },
+        {
+          "no": 24,
+          "pts": 2,
+          "stem": "Tim: So, how did your college interview go?<br>Ben: Pretty well. The professors were impressed by how confidently I answered every question. Thanks again for helping me prepare for it.<br>Tim: ______ I’m sure you’ll get accepted by the university.",
+          "options": [
+            "No worries.",
+            "I owe you one.",
+            "Do me a favor.",
+            "By all means."
+          ],
+          "ans": 0,
+          "ex": {
+            "clue": "回應 Thanks again for helping me → 不客氣",
+            "words": "No worries. 不客氣；別擔心；I owe you one. 我欠你一次人情；Do me a favor. 幫我個忙；By all means. 當然可以",
+            "grammar": "回應感謝的口語：No worries.＝You’re welcome.",
+            "trans": "Tim：大學面試順利嗎？Ben：很順利，教授對我的回答印象深刻，再次謝謝你幫我準備。Tim：不客氣，我相信你會被錄取。",
+            "opts_trans": [
+              "不客氣；別擔心。",
+              "我欠你一次人情。",
+              "幫我個忙。",
+              "當然可以。"
+            ],
+            "why": "Ben 感謝 Tim 的幫忙，Tim 應回「不客氣」，故選 No worries.；I owe you one 是感恩方說的話，語意相反。"
+          },
+          "id": "q24"
+        },
+        {
+          "no": 25,
+          "pts": 2,
+          "stem": "Eddy: Alex, I need a favor. Can you take my shift today? I am going to my son’s talent show later.<br>Alex: Sure.<br>Eddy: Thanks. I owe you a big time.<br>Alex: ______",
+          "options": [
+            "No way.",
+            "Go ahead.",
+            "Forget it.",
+            "Happy to help."
+          ],
+          "ans": 3,
+          "ex": {
+            "clue": "回應 Thanks → 樂意幫忙",
+            "words": "Happy to help. 樂意幫忙；I owe you a big time. 我欠你很大的人情；take my shift 代班；No way. 不行",
+            "grammar": "回應感謝：Happy to help.／My pleasure.／Don’t mention it.",
+            "trans": "Eddy：Alex，幫個忙，今天能替我代班嗎？我稍後要去兒子的才藝表演。Alex：可以。Eddy：謝謝，我欠你很大人情。Alex：樂意幫忙。",
+            "opts_trans": [
+              "不行。",
+              "去吧；請便。",
+              "算了；別提了。",
+              "樂意幫忙。"
+            ],
+            "why": "Alex 已答應並被感謝，故用 Happy to help.；No way／Forget it 是否定，Go ahead 是允許，皆不合。"
+          },
+          "id": "q25"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "type": "cloze",
+      "ptitle": "綜合測驗｜",
+      "title": "四、綜合測驗 Cloze",
+      "subtitle": "依短文文意，選出最適當的答案。（每題 2 分，共 20 分）",
+      "points": 20,
+      "passages": [
+        {
+          "title": "A｜Carrie 的法律小知識",
+          "text": "Carrie is a lawyer who has realized that many teens get into trouble __26__ a lack of legal knowledge. In other words, students are not always aware __27__ legal rules. For years, she has helped young people by sharing legal tips on Instagram __28__ they could avoid breaking the law and learn to tell right __29__ wrong. If they are unsure __30__ they should do, Carrie encourages them to ask a reliable adult or lawyer first.",
+          "questions": [
+            {
+              "no": 26,
+              "pts": 2,
+              "stem": "",
+              "options": [
+                "due to",
+                "as to",
+                "according to",
+                "in addition to"
+              ],
+              "ans": 0,
+              "ex": {
+                "clue": "get into trouble 的原因＝缺乏法律知識",
+                "words": "due to 因為；a lack of 缺乏；legal knowledge 法律知識；as to 關於",
+                "grammar": "due to + n. 表原因，置於動詞後修飾",
+                "trans": "Carrie 是一位律師，她發現許多青少年因為缺乏法律知識而惹上麻煩。",
+                "opts_trans": [
+                  "因為",
+                  "關於",
+                  "根據",
+                  "除此之外"
+                ],
+                "why": "空格後 a lack of legal knowledge 是「惹麻煩」的原因，故選 due to；as to／according to／in addition to 皆不表原因。"
+              },
+              "id": "q26"
+            },
+            {
+              "no": 27,
+              "pts": 2,
+              "stem": "",
+              "options": [
+                "in",
+                "of",
+                "for",
+                "to"
+              ],
+              "ans": 1,
+              "ex": {
+                "clue": "be aware of 知道；察覺",
+                "words": "be aware of 察覺；legal rules 法律規定；reliable adj. 可靠的",
+                "grammar": "形容詞 aware 後固定接介系詞 of",
+                "trans": "換句話說，學生不一定知道法律規定。",
+                "opts_trans": [
+                  "in",
+                  "of",
+                  "for",
+                  "to"
+                ],
+                "why": "be aware of 為固定搭配，故選 of；in／for／to 皆不與 aware 搭配。"
+              },
+              "id": "q27"
+            },
+            {
+              "no": 28,
+              "pts": 2,
+              "stem": "",
+              "options": [
+                "in order to",
+                "so as to",
+                "so that",
+                "such as"
+              ],
+              "ans": 2,
+              "ex": {
+                "clue": "空格後為完整子句 they could avoid... → 用 so that",
+                "words": "so that + 子句 以便……；in order to／so as to 後接原形動詞；such as 例如",
+                "grammar": "表目的且後接子句時用 so that；後接 V 時才用 in order to／so as to",
+                "trans": "多年來，她透過在 Instagram 分享法律小撇步，讓年輕人能避免違法並學會分辨是非。",
+                "opts_trans": [
+                  "為了（後接原形）",
+                  "為了（後接原形）",
+                  "以便（後接子句）",
+                  "例如"
+                ],
+                "why": "空格後 they could avoid 是主詞＋動詞的子句，故選 so that；in order to／so as to 後須接原形動詞，such as 語意不合。"
+              },
+              "id": "q28"
+            },
+            {
+              "no": 29,
+              "pts": 2,
+              "stem": "",
+              "options": [
+                "but",
+                "between",
+                "from",
+                "with"
+              ],
+              "ans": 2,
+              "ex": {
+                "clue": "tell right from wrong 分辨是非",
+                "words": "tell A from B 分辨 A 與 B；wrong adj. 錯誤的",
+                "grammar": "tell + A + from + B 為固定搭配",
+                "trans": "...並學會分辨是非。",
+                "opts_trans": [
+                  "但是",
+                  "兩者之間",
+                  "從；與（tell A from B）",
+                  "和"
+                ],
+                "why": "tell right from wrong 是「分辨是非」的固定說法，故選 from；between／with／but 皆無法構成此片語。"
+              },
+              "id": "q29"
+            },
+            {
+              "no": 30,
+              "pts": 2,
+              "stem": "",
+              "options": [
+                "who",
+                "when",
+                "where",
+                "what"
+              ],
+              "ans": 3,
+              "ex": {
+                "clue": "unsure 後接「該做什麼」的名詞子句",
+                "words": "whether/ unsure + wh- 子句；what they should do 他們該做什麼",
+                "grammar": "名詞子句缺 do 的受詞，用 what；who 指人，when／where 表時間地點",
+                "trans": "如果他們不確定該怎麼做，Carrie 鼓勵他們先問可靠的成年人或律師。",
+                "opts_trans": [
+                  "誰",
+                  "何時",
+                  "哪裡",
+                  "什麼"
+                ],
+                "why": "do 後缺受詞「什麼」，故用 what；who／when／where 皆無法作 do 的受詞。"
+              },
+              "id": "q30"
+            }
+          ]
+        },
+        {
+          "title": "B｜Matilda 的項鍊",
+          "text": "Matilda was a woman who longed for luxury. One day, she was unhappy because she had nothing nice to wear to a party. Therefore, her husband __31__ a lot of money buying her a fancy dress. __32__, Matilda was not satisfied, so she borrowed a beautiful diamond necklace from her friend Madame Forestier. At the party, she was pleased because she attracted everyone’s attention. But after __33__ home, Matilda found the necklace missing. For fear of upsetting Madame Forestier, she and her husband replaced it __34__ a similar one. The new necklace was __35__ expensive that buying it forced them to lead a poor life. Ten years later, Madame Forestier met Matilda and told her the shocking truth that the original necklace was only a cheap fake.",
+          "questions": [
+            {
+              "no": 31,
+              "pts": 2,
+              "stem": "",
+              "options": [
+                "cost",
+                "spent",
+                "took",
+                "paid"
+              ],
+              "ans": 1,
+              "ex": {
+                "clue": "主詞為人 husband，花錢買 → spend money doing",
+                "words": "spend + 錢 + doing 花錢做……；cost 的主詞為物；It takes + 時間",
+                "grammar": "人 + spend + money + V-ing；物 + cost + 錢",
+                "trans": "因此，她丈夫花了大筆錢買一件華麗的洋裝給她。",
+                "opts_trans": [
+                  "cost（主詞為物）",
+                  "spent（人當主詞）",
+                  "took（主詞為 it）",
+                  "paid（後接 for）"
+                ],
+                "why": "主詞 her husband 是人，且後接 buying，故選 spent；cost／took 主詞使用不同，paid 須接 for。"
+              },
+              "id": "q31"
+            },
+            {
+              "no": 32,
+              "pts": 2,
+              "stem": "",
+              "options": [
+                "Besides",
+                "Therefore",
+                "However",
+                "Otherwise"
+              ],
+              "ans": 2,
+              "ex": {
+                "clue": "買了華服仍不滿足 → 語意轉折",
+                "words": "However 然而；besides 此外；therefore 因此；otherwise 否則",
+                "grammar": "句首副詞＋逗號表轉折；However 前後語意相反",
+                "trans": "然而，Matilda 仍不滿足，所以她向朋友 Forestier 夫人借了一條美麗的鑽石項鍊。",
+                "opts_trans": [
+                  "此外",
+                  "因此",
+                  "然而",
+                  "否則"
+                ],
+                "why": "前句說丈夫買了華服，後句說仍不滿足，為轉折關係，故選 However。"
+              },
+              "id": "q32"
+            },
+            {
+              "no": 33,
+              "pts": 2,
+              "stem": "",
+              "options": [
+                "enter",
+                "entered",
+                "to enter",
+                "entering"
+              ],
+              "ans": 3,
+              "ex": {
+                "clue": "after 為介系詞，後接 V-ing",
+                "words": "after + V-ing 在……之後；enter home 回家；missing adj. 不見的",
+                "grammar": "after 作介系詞時後接動名詞（V-ing）",
+                "trans": "但回家後，Matilda 發現項鍊不見了。",
+                "opts_trans": [
+                  "enter（原形）",
+                  "entered（過去式）",
+                  "to enter（不定詞）",
+                  "entering（動名詞）"
+                ],
+                "why": "after 在此為介系詞，後須接 entering；若用 entered 則 after 須改為連接詞並補主詞。"
+              },
+              "id": "q33"
+            },
+            {
+              "no": 34,
+              "pts": 2,
+              "stem": "",
+              "options": [
+                "with",
+                "for",
+                "as",
+                "from"
+              ],
+              "ans": 0,
+              "ex": {
+                "clue": "replace A with B 用 B 取代 A",
+                "words": "replace A with B 以 B 代替 A；similar adj. 相似的",
+                "grammar": "固定搭配 replace ... with ...",
+                "trans": "為了怕惹惱 Forestier 夫人，她和丈夫用一條相似的項鍊取代它。",
+                "opts_trans": [
+                  "with",
+                  "for",
+                  "as",
+                  "from"
+                ],
+                "why": "replace it with a similar one 為固定用法，故選 with；for／as／from 皆不與 replace 搭配。"
+              },
+              "id": "q34"
+            },
+            {
+              "no": 35,
+              "pts": 2,
+              "stem": "",
+              "options": [
+                "very",
+                "so",
+                "such",
+                "too"
+              ],
+              "ans": 1,
+              "ex": {
+                "clue": "so + adj. + that 如此……以致於",
+                "words": "so + adj. + that + 子句；such + (a) + n. + that；expensive adj. 昂貴的",
+                "grammar": "so + 形容詞 + that 子句；such 後接名詞片語",
+                "trans": "新項鍊如此昂貴，以致於買它讓他們過了貧窮的生活。",
+                "opts_trans": [
+                  "very（不接 that 子句）",
+                  "so（so + adj. + that）",
+                  "such（後接名詞）",
+                  "too（too ... to V）"
+                ],
+                "why": "空格後為形容詞 expensive 且接 that 子句，故選 so；such 後須接名詞，very／too 皆不與 that 子句搭配。"
+              },
+              "id": "q35"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "type": "cloze",
+      "ptitle": "閱讀測驗｜",
+      "title": "五、閱讀測驗 Reading",
+      "subtitle": "閱讀下列圖表與短文，選出最適當的答案。（每題 2 分，共 8 分）",
+      "points": 8,
+      "passages": [
+        {
+          "title": "A｜Alec 的每月支出紀錄",
+          "text": "Alec made tables to track his monthly spending. Here is the record he is keeping this month. <table style='width:100%;border-collapse:collapse;font-size:13px;margin-top:8px'><tr style='background:#eef2ff'><th style='border:1px solid #ccc;padding:4px'>Item</th><th style='border:1px solid #ccc;padding:4px'>Amount (NT$)</th><th style='border:1px solid #ccc;padding:4px'>Percentage</th></tr><tr><td style='border:1px solid #ccc;padding:4px'>Rent</td><td style='border:1px solid #ccc;padding:4px'>11,500</td><td style='border:1px solid #ccc;padding:4px'>36%</td></tr><tr><td style='border:1px solid #ccc;padding:4px'>Water &amp; Electricity</td><td style='border:1px solid #ccc;padding:4px'>1,360</td><td style='border:1px solid #ccc;padding:4px'>4%</td></tr><tr><td style='border:1px solid #ccc;padding:4px'>Gas</td><td style='border:1px solid #ccc;padding:4px'>400</td><td style='border:1px solid #ccc;padding:4px'>1%</td></tr><tr><td style='border:1px solid #ccc;padding:4px'>Food &amp; Groceries</td><td style='border:1px solid #ccc;padding:4px'>7,120</td><td style='border:1px solid #ccc;padding:4px'>22%</td></tr><tr><td style='border:1px solid #ccc;padding:4px'>Transportation</td><td style='border:1px solid #ccc;padding:4px'>1,200</td><td style='border:1px solid #ccc;padding:4px'>4%</td></tr><tr><td style='border:1px solid #ccc;padding:4px'>Entertainment</td><td style='border:1px solid #ccc;padding:4px'>1,590</td><td style='border:1px solid #ccc;padding:4px'>6%</td></tr><tr><td style='border:1px solid #ccc;padding:4px'>Investment</td><td style='border:1px solid #ccc;padding:4px'>6,400</td><td style='border:1px solid #ccc;padding:4px'>20%</td></tr><tr><td style='border:1px solid #ccc;padding:4px'>Others</td><td style='border:1px solid #ccc;padding:4px'>2,430</td><td style='border:1px solid #ccc;padding:4px'>7%</td></tr></table>",
+          "questions": [
+            {
+              "no": 36,
+              "pts": 2,
+              "stem": "Which TWO categories of Alec’s spending this month have the same percentage?",
+              "options": [
+                "Water & Electricity, Transportation",
+                "Gas, Entertainment",
+                "Gas, Water & Electricity",
+                "Transportation, Entertainment"
+              ],
+              "ans": 0,
+              "ex": {
+                "clue": "由表格 Percentage 欄找相同百分比：兩者皆 4%",
+                "words": "category n. 類別；percentage n. 百分比；transportation n. 交通運輸；entertainment n. 娛樂",
+                "grammar": "Which TWO...? 問「哪兩項」；表格比對技巧：先掃描百分比欄",
+                "trans": "Alec 這個月哪兩項支出的百分比相同？（水電費與交通費，皆為 4%）",
+                "opts_trans": [
+                  "水電費、交通費",
+                  "瓦斯費、娛樂費",
+                  "瓦斯費、水電費",
+                  "交通費、娛樂費"
+                ],
+                "why": "表格中 Water & Electricity＝4%、Transportation＝4%，故選 (A)；Gas 為 1%、Entertainment 為 6%。"
+              },
+              "id": "q36"
+            },
+            {
+              "no": 37,
+              "pts": 2,
+              "stem": "Alec’s monthly income is NT$40,000. How much money can he save this month?",
+              "options": [
+                "NT$6,000",
+                "NT$8,000",
+                "NT$10,000",
+                "NT$12,000"
+              ],
+              "ans": 1,
+              "ex": {
+                "clue": "收入 40,000－支出合計 32,000＝8,000",
+                "words": "income n. 收入；save v. 存錢；monthly adj. 每月的；total n. 總計",
+                "grammar": "總支出＝11,500+1,360+400+7,120+1,200+1,590+6,400+2,430=32,000；40,000-32,000=8,000",
+                "trans": "Alec 月入 40,000 元，這個月能存多少？（8,000 元）",
+                "opts_trans": [
+                  "6,000 元",
+                  "8,000 元",
+                  "10,000 元",
+                  "12,000 元"
+                ],
+                "why": "各項支出加總為 32,000，收入減支出為 8,000，故選 (B)。"
+              },
+              "id": "q37"
+            }
+          ]
+        },
+        {
+          "title": "B｜Doxing 惡意爆料",
+          "text": "Doxing is the act of finding and sharing someone’s private information online without their permission. This can include full names, addresses, phone numbers, or other personal details. It can happen on social media, in online games, or through messaging apps. It is often done to threaten, embarrass, or harass someone, and it can make the victim feel unsafe or upset. Not only can doxing harm people, but it can also break the law. Sharing private information without permission can lead to serious legal problems, including fines or charges. Many people don’t realize that even a joke or a mean post can count as doxing under the law, and they will therefore have to pay the price for their actions. To protect yourself and others, it is essential to be careful online. Never share someone else’s personal information without permission. Use strong passwords on social media and think twice before posting anything that has sensitive details. If someone threatens to dox you, report it to a trusted adult, teacher, or police. By respecting each other online, everyone can help stop doxing and make the Internet safer.",
+          "questions": [
+            {
+              "no": 38,
+              "pts": 2,
+              "stem": "What is the passage mainly about?",
+              "options": [
+                "How to share information on social media.",
+                "How to create a password for your smartphone.",
+                "What people can do on social media.",
+                "What doxing is and how to avoid it."
+              ],
+              "ans": 3,
+              "ex": {
+                "clue": "全文先定義 doxing，再談法律責任與防範方法",
+                "words": "mainly about 主要在談；doxing n. 惡意爆料（肉搜）；avoid v. 避免；password n. 密碼",
+                "grammar": "主旨題看首尾段：首段定義，末段提出自我保護建議",
+                "trans": "這篇文章主要在談什麼？（什麼是 doxing 以及如何避免它）",
+                "opts_trans": [
+                  "如何在社群媒體分享資訊。",
+                  "如何為手機設定密碼。",
+                  "人们在社群媒體上能做什麼。",
+                  "什麼是 doxing 以及如何避免它。"
+                ],
+                "why": "文章先說明 doxing 的定義與危害，最後提出防範做法，故選 (D)；密碼只是其中一項建議，非全文主旨。"
+              },
+              "id": "q38"
+            },
+            {
+              "no": 39,
+              "pts": 2,
+              "stem": "How can people avoid being doxxed, according to the passage?",
+              "options": [
+                "By sharing others’ information without telling them.",
+                "By posting anything they want online.",
+                "By creating strong passwords on social media.",
+                "By sending their own personal information to strangers."
+              ],
+              "ans": 2,
+              "ex": {
+                "clue": "末段建議 Use strong passwords on social media",
+                "words": "avoid v. 避免；strong password 高強度密碼；sensitive details 敏感資訊；stranger n. 陌生人",
+                "grammar": "by + V-ing 表方法； according to the passage 根据文章内容",
+                "trans": "根據本文，人們如何避免被肉搜？（在社群媒體使用高強度密碼）",
+                "opts_trans": [
+                  "未經告知就分享別人資訊。",
+                  "在網上隨意張貼任何內容。",
+                  "在社群媒體使用高強度密碼。",
+                  "把個資寄給陌生人。"
+                ],
+                "why": "文中明確建議 Use strong passwords，故選 (C)；其餘選項都是文中警告不要做的事。"
+              },
+              "id": "q39"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "type": "fill",
+      "title": "六、 Fill in 填字",
+      "subtitle": "根據中文提示填入適當的字詞。（每格 1 分，共 12 分）",
+      "points": 12,
+      "questions": [
+        {
+          "no": 40,
+          "pts": 1,
+          "type": "fill",
+          "cn": "用真的寶石製作的項鍊會非常昂貴，所以很多人花較少的錢購買人造首飾。",
+          "en": "Necklaces that are made with real jewel can ((0)) ((1)) ((2)), so many people spend less money on man-made jewelry.",
+          "blanks": [
+            {
+              "ans": "cost",
+              "accept": [
+                "cost"
+              ],
+              "label": "(c)"
+            },
+            {
+              "ans": "a",
+              "accept": [
+                "a"
+              ],
+              "label": "(a)"
+            },
+            {
+              "ans": "fortune",
+              "accept": [
+                "fortune"
+              ],
+              "label": "(f)"
+            }
+          ],
+          "ex": {
+            "clue": "「非常昂貴」→ cost a fortune；後句 spend less 為對比線索",
+            "words": "cost a fortune 非常昂貴；real jewel 真寶石；man-made jewelry 人造珠寶",
+            "grammar": "can + 原形動詞；cost a fortune 為固定片語（cost 的主詞為物）",
+            "trans": "用真的寶石製作的項鍊可能非常昂貴，所以許多人花較少的錢購買人造首飾。"
+          },
+          "id": "q40"
+        },
+        {
+          "no": 41,
+          "pts": 1,
+          "type": "fill",
+          "cn": "Johnny 感到難過，因為他玩耍時不小心打破了母親最喜歡的杯子。",
+          "en": "Johnny felt upset because he broke his mother’s favorite cup ((0)) ((1)) while he was playing.",
+          "blanks": [
+            {
+              "ans": "by",
+              "accept": [
+                "by"
+              ],
+              "label": "(b)"
+            },
+            {
+              "ans": "accident",
+              "accept": [
+                "accident"
+              ],
+              "label": "(a)"
+            }
+          ],
+          "ex": {
+            "clue": "「不小心」→ by accident（意外地）",
+            "words": "by accident 不小心；意外地；upset adj. 難過的；favorite adj. 最喜愛的",
+            "grammar": "by + 名詞＝副詞用法；by accident＝accidentally",
+            "trans": "Johnny 感到難過，因為他玩耍時不小心打破了母親最喜歡的杯子。"
+          },
+          "id": "q41"
+        },
+        {
+          "no": 42,
+          "pts": 1,
+          "type": "fill",
+          "cn": "在十五年的每月付款後，Kate 終於還清了她的債務。",
+          "en": "After fifteen years of monthly payments, Kate finally ((0)) ((1)) her ((2)).",
+          "blanks": [
+            {
+              "ans": "paid",
+              "accept": [
+                "paid"
+              ],
+              "label": "(p)"
+            },
+            {
+              "ans": "off",
+              "accept": [
+                "off"
+              ],
+              "label": "(o)"
+            },
+            {
+              "ans": "debt",
+              "accept": [
+                "debt"
+              ],
+              "label": "(d)"
+            }
+          ],
+          "ex": {
+            "clue": "「還清債務」→ pay off one’s debt；十五年每月付款提示完成式時間",
+            "words": "pay off 還清；debt n. 債務；monthly payments 每月付款；finally adv. 終於",
+            "grammar": "pay off + debt 還清債務；after + 期間 → 動詞用過去式 paid",
+            "trans": "在十五年的每月付款後，Kate 終於還清了她的債務。"
+          },
+          "id": "q42"
+        },
+        {
+          "no": 43,
+          "pts": 1,
+          "type": "fill",
+          "cn": "Peter 翻閱了法律文件，但沒有找到他需要的資訊。",
+          "en": "Peter ((0)) ((1)) the legal documents but didn’t find the information he needed.",
+          "blanks": [
+            {
+              "ans": "looked",
+              "accept": [
+                "looked"
+              ],
+              "label": "(l)"
+            },
+            {
+              "ans": "through",
+              "accept": [
+                "through"
+              ],
+              "label": "(t)"
+            }
+          ],
+          "ex": {
+            "clue": "「翻閱」→ look through；後句 didn’t 提示過去式",
+            "words": "look through 翻閱；legal documents 法律文件；information n. 資訊",
+            "grammar": "look through + 物 翻閱……；與後句 didn’t find 動詞時態一致（過去式）",
+            "trans": "Peter 翻閱了法律文件，但沒有找到他需要的資訊。"
+          },
+          "id": "q43"
+        },
+        {
+          "no": 44,
+          "pts": 1,
+          "type": "fill",
+          "cn": "根據台灣法律，員工一天最多工作十二小時且雇主不能強迫他們加班。",
+          "en": "According to the law in Taiwan, employees can work 12 hours a day ((0)) ((1)), and employers cannot force them to work overtime.",
+          "blanks": [
+            {
+              "ans": "at",
+              "accept": [
+                "at"
+              ],
+              "label": "(a)"
+            },
+            {
+              "ans": "most",
+              "accept": [
+                "most"
+              ],
+              "label": "(m)"
+            }
+          ],
+          "ex": {
+            "clue": "「最多」→ at most；與 overtime 對照",
+            "words": "at most 最多；according to 根據；employee n. 員工；employer n. 雇主；overtime n. 加班",
+            "grammar": "at most＋數量 表上限；反義為 at least（至少）",
+            "trans": "根據台灣法律，員工一天最多工作十二小時，且雇主不能強迫他們加班。"
+          },
+          "id": "q44"
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "type": "sentence",
+      "title": "七、句型改寫 Sentence Pattern",
+      "subtitle": "依提示改寫句子。（每題 2 分，共 10 分）",
+      "points": 10,
+      "questions": [
+        {
+          "no": 45,
+          "pts": 2,
+          "type": "sentence",
+          "task": "Although I sat at the back, I could see the performance on stage clearly.<br>（畫底線部分用分詞構句改寫，寫出完整句子）",
+          "answer": "Although sitting at the back, I could see the performance on stage clearly.",
+          "accept": [
+            "Although sitting at the back, I could see the performance on stage clearly.",
+            "Sitting at the back, I could see the performance on stage clearly."
+          ],
+          "ex": {
+            "clue": "Although 引導的讓步子句可改為分詞構句：Although + V-ing...",
+            "words": "sit at the back 坐在後面；performance n. 表演；stage n. 舞台；clearly adv. 清楚地",
+            "grammar": "Although + S + V → Although + V-ing（主詞與主要子句相同時可省略）",
+            "trans": "雖然我坐在後面，我仍能清楚看到舞台上的表演。"
+          },
+          "id": "q45"
+        },
+        {
+          "no": 46,
+          "pts": 2,
+          "type": "sentence",
+          "task": "The manager didn’t tell us.／Will the manager attend the meeting tomorrow morning?<br>（以 if／whether 名詞子句合併）",
+          "answer": "The manager didn’t tell us if/whether he will attend the meeting tomorrow morning.",
+          "accept": [
+            "The manager didn't tell us if he will attend the meeting tomorrow morning.",
+            "The manager didn't tell us whether he will attend the meeting tomorrow morning.",
+            "The manager didn’t tell us if he will attend the meeting tomorrow morning.",
+            "The manager didn’t tell us whether he will attend the meeting tomorrow morning."
+          ],
+          "ex": {
+            "clue": "将疑問句改為 if／whether 引導的名詞子句，语序变陈述句",
+            "words": "attend v. 參加；meeting n. 會議；whether/if 是否；tomorrow morning 明天早上",
+            "grammar": "V + if/whether + S + V（名詞子句用陳述語序，保留 will）",
+            "trans": "經理沒有告訴我們他明天早上是否會參加會議。"
+          },
+          "id": "q46"
+        },
+        {
+          "no": 47,
+          "pts": 2,
+          "type": "sentence",
+          "task": "We are discussing that.／How did this accident happen?<br>（用間接問句合併）",
+          "answer": "We are discussing how this accident happened.",
+          "accept": [
+            "We are discussing how this accident happened."
+          ],
+          "ex": {
+            "clue": "疑問詞 how 引導間接問句，改為陳述語序且時態往後推",
+            "words": "discuss v. 討論；accident n. 事故；happen v. 發生；indirect question 間接問句",
+            "grammar": "間接問句：疑問詞 + S + V（不做主詞動詞倒裝）；現在 → 過去",
+            "trans": "我們正在討論這起事故是如何發生的。"
+          },
+          "id": "q47"
+        },
+        {
+          "no": 48,
+          "pts": 2,
+          "type": "sentence",
+          "task": "Gina woke up early.／She could go to her sister’s wedding on time.<br>（用 so that 合併）",
+          "answer": "Gina woke up early so that she could go to her sister’s wedding on time.",
+          "accept": [
+            "Gina woke up early so that she could go to her sister's wedding on time.",
+            "Gina woke up early so that she could go to her sister’s wedding on time."
+          ],
+          "ex": {
+            "clue": "後句是目的 → so that + 子句（含助動詞 could）",
+            "words": "so that 以便；on time 準時；wedding n. 婚禮；wake up 醒來",
+            "grammar": "so that + S + can/could + V 表目的；過去式句子搭配 could",
+            "trans": "Gina 很早就起床，以便能準時參加姐姐的婚禮。"
+          },
+          "id": "q48"
+        },
+        {
+          "no": 49,
+          "pts": 2,
+          "type": "sentence",
+          "task": "沒有人知道 Nancy 昨天為什麼大發雷霆。（中翻英）",
+          "answer": "Nobody knows why Nancy hit the roof yesterday.",
+          "accept": [
+            "Nobody knows why Nancy hit the roof yesterday.",
+            "No one knows why Nancy hit the roof yesterday."
+          ],
+          "ex": {
+            "clue": "「大發雷霆」→ hit the roof；後接 why 引導的名詞子句",
+            "words": "hit the roof 大發雷霆；nobody/no one 沒有人；yesterday adv. 昨天",
+            "grammar": "Nobody knows + wh- 子句（陳述語序）；hit the roof 為慣用語",
+            "trans": "沒有人知道 Nancy 昨天為什麼大發雷霆。"
+          },
+          "id": "q49"
+        }
+      ]
+    }
+  ]
+};
+
+var NORM_RE = /[\s\.,，。;；:：!！?？"'“”‘’（）()\[\]【】\-、_]/g;
+function norm(s){return (s==null?"":String(s)).toLowerCase().replace(NORM_RE,"");}
+function hasAny(user, arr){
+  var u = norm(user);
+  return arr.some(function(a){ return u === norm(a); });
+}
+
+var score = 0, total = 0;
+var results = {};   // qid -> {ok:true/false, pts:n}   (fill -> {blanks:[bool]})
+
+function el(tag, cls, html){
+  var e = document.createElement(tag);
+  if(cls) e.className = cls;
+  if(html != null) e.innerHTML = html;
+  return e;
+}
+
+function exBlock(cls, title, text){
+  var b = el("div", "ex-block " + cls);
+  var h = el("h4", null, title);
+  var p = el("p", null, text || "—");
+  b.appendChild(h); b.appendChild(p);
+  return b;
+}
+
+function exPanel(q, openAll){
+  var ex = el("div", "ex" + (openAll ? " show" : ""));
+  var grid = el("div", "ex-grid");
+  var ans = "";
+  if(q.type === "sentence" && q.answer){
+    ans = q.answer;
+  } else if(q.type === "fill" && q.en && q.blanks){
+    ans = String(q.en).replace(/\(\((\d+)\)\)/g, function(m, n){ return q.blanks[+n] ? q.blanks[+n].ans : m; });
+  }
+  if(ans) grid.appendChild(exBlock("ans", "正確答案", ans));
+  grid.appendChild(exBlock("clue", "解題線索", q.ex.clue));
+  if((q.type === "choice" || q.type === "cloze") && q.ex.opts_trans && q.ex.opts_trans.length){
+    var rows = q.options.map(function(o, i){
+      return "<b>" + String.fromCharCode(65 + i) + ".</b> " + o + (q.ex.opts_trans[i] ? " ／ " + q.ex.opts_trans[i] : "");
+    }).join("<br>");
+    grid.appendChild(exBlock("opts", "選項解析", rows));
+  }
+  grid.appendChild(exBlock("words", "重要字詞", q.ex.words));
+  grid.appendChild(exBlock("grammar", "文法句型", q.ex.grammar));
+  if((q.type === "choice" || q.type === "cloze") && q.ex.why){
+    grid.appendChild(exBlock("why", "為何不選其他選項", q.ex.why));
+  }
+  grid.appendChild(exBlock("trans", "中文翻譯", q.ex.trans));
+  ex.appendChild(grid);
+  var tg = el("button", "toggle-ex", "查看詳解 ▾");
+  tg.onclick = function(){ ex.classList.toggle("show"); tg.textContent = ex.classList.contains("show") ? "收合詳解 ▴" : "查看詳解 ▾"; };
+  ex.appendChild(tg);
+  return ex;
+}
+
+function resultBox(){
+  var r = el("div", "qresult");
+  return r;
+}
+function showResult(qEl, rbox, ok, msg){
+  rbox.className = "qresult show " + (ok ? "good" : "bad");
+  rbox.innerHTML = msg;
+}
+
+function showInfo(rbox, msg){
+  rbox.className = "qresult show info";
+  rbox.innerHTML = msg;
+}
+
+function speak(text){
+  try{
+    if(!text) return;
+    if(typeof window === "undefined") return;
+    if(!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined"){
+      speechUnsupported();
+      return;
+    }
+    var s = window.speechSynthesis;
+    var u = new SpeechSynthesisUtterance(String(text));
+    u.lang = "en-US";
+    u.rate = 0.9;
+    try{
+      var vs = s.getVoices ? s.getVoices() : [];
+      var v = null;
+      for(var i = 0; i < vs.length; i++){ if(/^en[-_]?US/i.test(vs[i].lang || "")){ v = vs[i]; break; } }
+      if(!v){ for(i = 0; i < vs.length; i++){ if(/^en/i.test(vs[i].lang || "")){ v = vs[i]; break; } } }
+      if(v) u.voice = v;
+    }catch(e1){}
+    var np = (typeof navigator !== "undefined" && navigator) ? (navigator.platform || "") : "";
+    var touch = false;
+    try{ touch = ("ontouchstart" in window) || ((navigator.maxTouchPoints || 0) > 0); }catch(e3){}
+    var iOS = /iP(hone|ad|od)/.test(np) || (np === "MacIntel" && (navigator.maxTouchPoints || 0) > 1);
+    if(iOS || touch){
+      // Mobile (iOS Safari / Android Chrome & Edge): cancel() before speak() is the
+      // known Android workaround for silent first utterance, but pause()/resume()
+      // must NOT be used — it can leave the synthesis paused and produce no sound.
+      s.cancel();
+      s.speak(u);
+      return;
+    }
+    s.cancel();
+    s.speak(u);
+    // Chrome/Edge desktop workaround: wake the engine with pause()/resume()
+    try{
+      if(!s.paused){
+        s.pause();
+        s.resume();
+      }
+    }catch(e2){}
+  }catch(e){}
+}
+
+var speechToast = null;
+function speechUnsupported(){
+  try{
+    if(speechToast) return;
+    speechToast = el("div", "speech-note", "此環境無法播放語音朗讀：瀏覽器需支援 Web Speech API，並以 HTTPS（或本機）開啟頁面。");
+    document.body.appendChild(speechToast);
+    setTimeout(function(){ try{ if(speechToast){ speechToast.remove(); speechToast = null; } }catch(e){} }, 5200);
+  }catch(e){}
+}
+
+(function(){
+  if(typeof window === "undefined" || !window.speechSynthesis) return;
+  try{
+    if(window.speechSynthesis.getVoices) window.speechSynthesis.getVoices();
+    var evt = "voiceschanged";
+    if(window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener(evt, function(){ try{ if(window.speechSynthesis.getVoices) window.speechSynthesis.getVoices(); }catch(e){} });
+    else if(window.speechSynthesis.onvoiceschanged === null) window.speechSynthesis.onvoiceschanged = function(){ try{ if(window.speechSynthesis.getVoices) window.speechSynthesis.getVoices(); }catch(e){} };
+  }catch(e){}
+})();
+
+function fullSentence(q){
+  if(q.speakText) return q.speakText;
+  if(q.en){
+    return q.en.replace(/\(\((\d+)\)\)/g, function(m, n){ return (q.blanks[+n] || {}).ans || ""; });
+  }
+  if(q.sent){
+    var s = String(q.sent).replace(/<span class='hint'>[^<]*<\/span>/g, q.answer || "");
+    return s.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  }
+  return String(q.stem || "").replace(/_{3,}/g, q.answer || (q.options ? q.options[q.ans] : "") || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function sentChunk(text, no){
+  var chs = splitSents(text);
+  for(var i = 0; i < chs.length; i++){
+    if(chs[i].indexOf("__" + no + "__") >= 0) return chs[i];
+  }
+  return "";
+}
+
+function sentenceWithBlank(text, no, ans){
+  var ch = sentChunk(text, no);
+  if(!ch) return "";
+  ch = String(ch).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  // drop the OCR artifact period right after the blank when the sentence continues
+  ch = ch.replace(new RegExp("__" + no + "__\\.(?=\\s*[a-z,])"), "__" + no + "__");
+  var parts = String(ans || "").split("\u2026");
+  var i = 0;
+  var out = ch.replace(new RegExp("__" + no + "__", "g"), function(){
+    var v = parts.length > 1 ? (parts[i] || "") : (ans || "");
+    i++;
+    return v.trim();
+  });
+  return out.replace(/\s+/g, " ").replace(/^[\s.,;:!?]+/, "").trim();
+}
+
+function badgeClean(s){
+  return String(s).replace(/<span class='bk'>（\d+）<\/span>\.(?=\s*[a-z,])/g, function(m){ return m.slice(0, -1); });
+}
+
+function refSentHTML(text, no){
+  var chs = splitSents(text);
+  var idx = -1;
+  for(var i = 0; i < chs.length; i++){
+    if(chs[i].indexOf("__" + no + "__") >= 0){ idx = i; break; }
+  }
+  if(idx < 0) return "";
+  var cur = chs[idx].replace(/__(\d+)__/g, function(m, n){ return "<span class='bk'>（" + n + "）</span>"; });
+  var out = "";
+  if(idx > 0 && /^\s*__\d+__/.test(chs[idx])){
+    var prev = chs[idx - 1].replace(/__(\d+)__/g, function(m, n){ return "<span class='bk'>（" + n + "）</span>"; });
+    out += "<span class='ctx-prev'>" + badgeClean(prev) + "</span>";
+  }
+  out += "<span class='ctx-cur'>" + badgeClean(cur) + "</span>";
+  return out;
+}
+
+function splitSents(text){
+  var t = String(text || "");
+  var chunks = [];
+  var start = 0;
+  for(var i = 0; i < t.length; i++){
+    var c = t.charAt(i);
+    if(c === "." || c === "!" || c === "?"){
+      var prev = t.slice(Math.max(0, i - 12), i);
+      if(/[0-9]+__$/.test(prev)){
+        var nx = t.slice(i + 1).replace(/^\s+/, "");
+        if(nx && /^[a-z,]/.test(nx)) continue;
+      }
+      i++;
+      while(i < t.length && /[.!?]/.test(t.charAt(i))) i++;
+      var ch = t.slice(start, i).trim().replace(/\s+/g, " ");
+      if(ch) chunks.push(ch);
+      start = i;
+      i--;
+    }
+  }
+  var tail = t.slice(start).trim().replace(/\s+/g, " ");
+  if(tail) chunks.push(tail);
+  return chunks;
+}
+
+function goToQuestion(card, no){
+  try{
+    var box = null;
+    [].forEach.call(card.querySelectorAll(".q"), function(b){
+      var qno = b.querySelector(".qno");
+      if(!qno) return;
+      var t = String(qno.textContent || qno._innerSet || "").replace(/\s+/g, "");
+      if(t === no + ".") box = b;
+    });
+    if(!box) return;
+    if(typeof box.scrollIntoView === "function") box.scrollIntoView({behavior:"smooth", block:"start"});
+    var ex = box.querySelector(".ex");
+    if(ex){
+      ex.classList.add("show");
+      var tg = box.querySelector(".toggle-ex");
+      if(tg) tg.textContent = "收合詳解 ▴";
+    }
+    box.classList.add("jump-hl");
+    if(typeof setTimeout !== "undefined") setTimeout(function(){ try{ box.classList.remove("jump-hl"); }catch(e){} }, 1600);
+  }catch(e){}
+}
+
+function highlightSentence(box, no){
+  try{
+    var card = box.parentElement || box.parent;
+    if(!card) return;
+    var target = null;
+    [].forEach.call(card.querySelectorAll(".passage"), function(pa){
+      if(!target) target = pa.querySelector("span[data-no=" + no + "]");
+    });
+    if(!target) return;
+    [].forEach.call(card.querySelectorAll(".passage .sent"), function(s){ if(s.classList) s.classList.remove("hl"); });
+    target.classList.add("hl");
+    if(typeof target.scrollIntoView === "function") target.scrollIntoView({behavior:"smooth", block:"center"});
+    if(typeof requestAnimationFrame === "function"){
+      clearTimeout(target._hlTimer);
+      target._hlTimer = setTimeout(function(){ target.classList.remove("hl"); }, 3600);
+    }
+  }catch(e){}
+}
+
+/* ---------- rendering ---------- */
+function renderApp(){
+  var app = document.getElementById("app");
+  DATA.sections.forEach(function(sec){
+    var card = el("section", "card");
+    card.id = sec.id;
+    var head = el("div", "sec-head");
+    head.appendChild(el("h2", null, sec.title));
+    head.appendChild(el("p", "sub", sec.subtitle));
+    var ssc = el("span", "sec-score", "本節得分 <b id='ss-"+sec.id+"'>0</b> / <span>"+sec.points+"</span>");
+    head.appendChild(ssc);
+    card.appendChild(head);
+
+    if(sec.type === "cloze"){
+      sec.passages.forEach(function(pg){
+        var pass = el("div", "passage");
+        var pt = el("div", "ptitle", (sec.ptitle || "閱讀測驗 ") + pg.title);
+        pass.appendChild(pt);
+        var text = splitSents(pg.text).map(function(ch){
+          var no = (ch.match(/__(\d+)__/) || [])[1];
+          var html = ch.replace(/__(\d+)__/g, function(m, n){ return "<span class='bk'>（" + n + "）</span>"; });
+          return "<span class='sent'" + (no ? " data-no='" + no + "'" : "") + ">" + badgeClean(html) + "</span>";
+        }).join(" ");
+        var pEl = el("p", null, text);
+        pass.appendChild(pEl);
+        card.appendChild(pass);
+        [].forEach.call(pEl.querySelectorAll(".bk"), function(bk){
+          var n = parseInt(String(bk.textContent || bk._innerSet || "").replace(/[^0-9]+/g, ""), 10);
+          if(!n) return;
+          bk.classList.add("bk-link");
+          bk.title = "跳到第 " + n + " 題解析";
+          bk.onclick = function(){ goToQuestion(card, n); };
+        });
+        pg.questions.forEach(function(q){
+          q.speakText = sentenceWithBlank(pg.text, q.no, q.options[q.ans]);
+          q.refSent = refSentHTML(pg.text, q.no);
+          card.appendChild(renderQ(sec, q));
+        });
+      });
+    } else {
+      sec.questions.forEach(function(q){ card.appendChild(renderQ(sec, q)); });
+    }
+    app.appendChild(card);
+  });
+  total = 0;
+  DATA.sections.forEach(function(sec){
+    total += sec.points;
+  });
+  document.getElementById("total").textContent = total;
+  buildChips();
+}
+
+function renderQ(sec, q){
+  q.type = q.type || sec.type; q.sec = sec.id; q.secTitle = sec.title;
+  var box = el("div", "q");
+  box.setAttribute("data-qid", q.id);
+  var head = el("div", "qhead");
+  head.appendChild(el("span", "qno", q.no + "."));
+  var dispPts = q.pts * (q.blanks ? q.blanks.length : 1);
+  head.appendChild(el("span", "qpts", dispPts + " 分"));
+  box.appendChild(head);
+
+  var body = el("div", "qbody");
+  var ctrl = el("div", "qctrl");
+  var rbox = resultBox();
+
+  if(q.type === "choice" || q.type === "cloze"){
+    var stemText = q.stem || (q.type === "cloze" ? q.refSent : "");
+    if(stemText) body.appendChild(el("p", "qstem" + (q.type === "cloze" && !q.stem ? " refsent" : ""), stemText));
+    var opts = el("div", "opts");
+    var selected = -1;
+    q.options.forEach(function(opt, i){
+      var o = el("div", "opt");
+      o.innerHTML = "<span class='ol'>" + String.fromCharCode(65+i) + ".</span>" + opt;
+      o.onclick = function(){
+        if(box.dataset.graded === "1") return;
+        Array.prototype.forEach.call(opts.children, function(c){ c.classList.remove("sel"); });
+        o.classList.add("sel");
+        selected = i;
+      };
+      opts.appendChild(o);
+    });
+    body.appendChild(opts);
+    var chk = el("button", "btn btn-check", "檢查答案");
+    chk.onclick = function(){
+      speak(fullSentence(q));
+      if(q.type === "cloze") highlightSentence(box, q.no);
+      if(selected < 0){
+        showInfo(rbox, "尚未選擇答案。可先參考下方解析，再作答計分。");
+        expandEx(box);
+        return;
+      }
+      var ok = (selected === q.ans);
+      markResult(box, rbox, q, ok);
+      Array.prototype.forEach.call(opts.children, function(c, i){
+        c.classList.remove("sel");
+        if(i === q.ans) c.classList.add("correct");
+        else if(i === selected && !ok) c.classList.add("wrong");
+      });
+    };
+    ctrl.appendChild(chk);
+  }
+  else if(q.type === "vocab"){
+    body.appendChild(el("p", "qstem", "請寫出「<b>" + q.answer + "</b>」的英文。"));
+    var inp = el("input", "");
+    inp.type = "text"; inp.placeholder = "輸入英文單字";
+    body.appendChild(inp);
+    var chk = el("button", "btn btn-check", "檢查答案");
+    chk.onclick = function(){
+      speak(q.word);
+      var v = inp.value.trim();
+      if(!v){
+        showInfo(rbox, "尚未輸入答案。可先參考下方解析，作答後即可計分。");
+        expandEx(box);
+        return;
+      }
+      var ok = hasAny(v, [q.word].concat(q.accept_en || []));
+      markResult(box, rbox, q, ok, q.word + "（" + q.answer + "）");
+      if(ok){ inp.style.borderColor = "#2b8a3e"; } else { inp.style.borderColor = "#e03131"; }
+    };
+    ctrl.appendChild(chk);
+  }
+  else if(q.type === "word"){
+    var sent = String(q.sent).replace(/<span class='hint'>([a-zA-Z]+)\s+([a-zA-Z]+)<\/span>/g, function(m, a, b){
+      var missing = Math.max(1, (q.answer || "").length - a.length - b.length);
+      return "<span class='hint'>" + a + "</span><span class='uhint'>" + new Array(missing + 1).join("_") + "</span><span class='hint'>" + b + "</span>";
+    });
+    body.appendChild(el("p", "qstem", sent));
+    var inp = el("input", "");
+    inp.type = "text"; inp.placeholder = "依提示字母填入單字";
+    body.appendChild(inp);
+    var chk = el("button", "btn btn-check", "檢查答案");
+    chk.onclick = function(){
+      speak(fullSentence(q));
+      var v = inp.value.trim();
+      if(!v){
+        showInfo(rbox, "尚未輸入答案。可先參考下方解析，作答後即可計分。");
+        expandEx(box);
+        return;
+      }
+      var ok = hasAny(v, q.accept);
+      markResult(box, rbox, q, ok);
+      if(ok){ inp.style.borderColor = "#2b8a3e"; } else { inp.style.borderColor = "#e03131"; }
+    };
+    ctrl.appendChild(chk);
+  }
+  else if(q.type === "fill"){
+    body.appendChild(el("p", "qstem", "【中文】" + q.cn));
+    var sen = el("p", "qstem");
+    var html = q.en.replace(/\(\((\d+)\)\)/g, function(m, n){
+      var b = q.blanks[+n];
+      var letters = [];
+      var lm, lre = /\(([^)]+)\)/g;
+      while((lm = lre.exec(b.label || ""))) letters.push(lm[1]);
+      var fragA = letters[0] || "";
+      var fragB = letters.length > 1 ? letters.slice(1).join("") : "";
+      var missing = Math.max(1, (b.ans || "").length - fragA.length - fragB.length);
+      var shown = fragA + new Array(missing + 1).join("_") + fragB;
+      return ' <span class="bblank">' + shown + '</span> ';
+    });
+    sen.innerHTML = html;
+    body.appendChild(sen);
+    var abox = el("div", "fbox");
+    q.blanks.forEach(function(b, n){
+      var span = el("span", "lbl", "(" + (n + 1) + ")");
+      var inp = el("input", "inline-in");
+      inp.type = "text";
+      inp.style.width = Math.min(220, Math.max(90, (b.ans || "").length * 12)) + "px";
+      inp.setAttribute("data-blank", n);
+      abox.appendChild(span); abox.appendChild(inp);
+    });
+    body.appendChild(abox);
+    var chk = el("button", "btn btn-check", "檢查答案");
+    chk.onclick = function(){
+      speak(fullSentence(q));
+      var ins = abox.querySelectorAll("input[data-blank]");
+      var emptyAll = true;
+      ins.forEach(function(ip){ if(String(ip.value || "").trim()) emptyAll = false; });
+      if(emptyAll){
+        showInfo(rbox, "尚未輸入答案。可先參考下方解析，再作答計分。");
+        expandEx(box);
+        return;
+      }
+      var oks = [];
+      var all = true, any = false;
+      ins.forEach(function(ip){
+        var b = q.blanks[+ip.dataset.blank];
+        var ok = hasAny(ip.value, b.accept);
+        oks.push(ok); any = any || ok; if(!ok) all = false;
+        ip.style.borderColor = ok ? "#2b8a3e" : "#e03131";
+      });
+      var nOk = oks.filter(Boolean).length;
+      box.dataset.graded = "1";
+      var pts = nOk * q.pts;
+      var prev = results[q.id];
+      if(prev){ score -= prev.pts; }
+      results[q.id] = {ok: nOk === q.blanks.length, pts: pts};
+      score += pts;
+      updateScore();
+      var msg = "答對 " + nOk + " / " + q.blanks.length + " 格，得 " + pts + " 分。";
+      showResult(box, rbox, all, msg);
+      expandEx(box);
+    };
+    ctrl.appendChild(chk);
+  }
+  else if(q.type === "sentence"){
+    body.appendChild(el("p", "qstem", q.task));
+    var ta = el("textarea", "");
+    ta.placeholder = "請寫下你的句子";
+    body.appendChild(ta);
+    var chk = el("button", "btn btn-check", "檢查答案");
+    chk.onclick = function(){
+      speak(q.answer);
+      var v = ta.value.trim();
+      if(!v){
+        showInfo(rbox, "尚未寫下句子。可先參考下方解析，再作答計分。");
+        expandEx(box);
+        return;
+      }
+      var ok = hasAny(v, q.accept);
+      markResult(box, rbox, q, ok);
+      if(!ok){
+        rbox.innerHTML = "尚未完全符合參考答案。請先參考下方「解題線索／文法句型」，再自行判斷是否答對。";
+        var self = el("div", "qctrl");
+        var y = el("button", "btn btn-ok", "我寫對了");
+        var n = el("button", "btn btn-bad", "我寫錯了");
+        y.onclick = function(){ markResult(box, rbox, q, true); self.remove(); };
+        n.onclick = function(){ markResult(box, rbox, q, false); self.remove(); };
+        self.appendChild(y); self.appendChild(n);
+        rbox.appendChild(self);
+      }
+    };
+    ctrl.appendChild(chk);
+  }
+
+  box.appendChild(body);
+  box.appendChild(ctrl);
+  box.appendChild(rbox);
+  var ex = exPanel(q, false);
+  box.appendChild(ex);
+  return box;
+}
+
+function markResult(box, rbox, q, ok, ansText){
+  box.dataset.graded = "1";
+  var prev = results[q.id];
+  if(prev){ score -= prev.pts; }
+  results[q.id] = {ok: ok, pts: ok ? q.pts : 0};
+  score += ok ? q.pts : 0;
+  updateScore();
+  if(ok){
+    showResult(box, rbox, true, "答對了！得 " + q.pts + " 分。");
+  } else {
+    showResult(box, rbox, false, "答錯了。正確答案：" + (ansText || q.answer));
+  }
+  var chip = document.getElementById("chip-" + q.sec);
+  if(chip){
+    chip.textContent = q.secTitle + " " + sectionScore(q.sec) + "/" + sectionPoints(q.sec);
+  }
+  expandEx(box);
+}
+
+function expandEx(box){
+  var ex = box.querySelector(".ex");
+  var tg = box.querySelector(".toggle-ex");
+  if(ex && !ex.classList.contains("show")){ ex.classList.add("show"); }
+  if(tg){ tg.textContent = "收合詳解 ▴"; }
+}
+
+function sectionPoints(secId){
+  var s = DATA.sections.filter(function(x){return x.id===secId;})[0];
+  return s ? s.points : 0;
+}
+function sectionScore(secId){
+  var tot = 0;
+  Object.keys(results).forEach(function(k){
+    var r = results[k];
+    var q = questionById(k);
+    if(q && q.sec === secId) tot += r.pts;
+  });
+  return tot;
+}
+function questionById(qid){
+  var found = null;
+  DATA.sections.forEach(function(sec){
+    var list = [];
+    if(sec.type === "cloze"){ sec.passages.forEach(function(p){ list = list.concat(p.questions); }); }
+    else { list = sec.questions; }
+    list.forEach(function(q){ if(q.id === qid){ found = q; } });
+  });
+  return found;
+}
+
+function updateScore(){
+  document.getElementById("score").textContent = score;
+  var p = total ? Math.round(score / total * 100) : 0;
+  document.getElementById("pbar").style.width = p + "%";
+  DATA.sections.forEach(function(sec){
+    var s = document.getElementById("ss-" + sec.id);
+    if(s) s.textContent = sectionScore(sec.id);
+  });
+}
+
+function buildChips(){
+  var c = document.getElementById("secchips");
+  c.innerHTML = "";
+  DATA.sections.forEach(function(sec){
+    var ch = el("button", "chip", sec.title + " 0/" + sec.points);
+    ch.type = "button";
+    ch.id = "chip-" + sec.id;
+    ch.onclick = function(){
+      var el = document.getElementById(sec.id);
+      if(el) el.scrollIntoView({behavior: "smooth", block: "start"});
+    };
+    c.appendChild(ch);
+  });
+  updateChipActive();
+}
+
+function updateChipActive(){
+  var mark = null;
+  DATA.sections.forEach(function(sec){
+    var el = document.getElementById(sec.id);
+    var ch = document.getElementById("chip-" + sec.id);
+    if(!el || !ch) return;
+    var r = el.getBoundingClientRect();
+    if(r.top <= 170) mark = ch;
+  });
+  document.querySelectorAll("#secchips .chip").forEach(function(ch){
+    if(ch === mark) ch.classList.add("on");
+    else ch.classList.remove("on");
+  });
+}
+if(typeof window !== "undefined"){
+  window.addEventListener("scroll", updateChipActive, {passive: true});
+}
+
+function revealAll(){
+  document.querySelectorAll("#app .q").forEach(function(box){
+    var q = questionById(box.dataset.qid);
+    if(!q) return;
+    var ex = box.querySelector(".ex");
+    if(ex) ex.classList.add("show");
+    var ins = box.querySelectorAll("input[type=text],textarea");
+    if(q.type === "vocab"){
+      if(ins[0]) ins[0].value = q.word;
+    } else if(q.type === "word"){
+      if(ins[0]) ins[0].value = q.answer;
+    } else if(q.type === "fill"){
+      box.querySelectorAll("input[data-blank]").forEach(function(ip){
+        ip.value = q.blanks[+ip.dataset.blank].ans;
+      });
+    } else if(q.type === "sentence"){
+      if(ins[0]) ins[0].value = q.answer;
+    } else if(q.type === "choice" || q.type === "cloze"){
+      box.querySelectorAll(".opt").forEach(function(o, i){
+        if(i === q.ans) o.classList.add("correct");
+      });
+    }
+  });
+  var tgs = document.querySelectorAll(".toggle-ex");
+  tgs.forEach(function(t){ t.textContent = "收合詳解 ▴"; });
+}
+
+function resetAll(){
+  score = 0; results = {};
+  document.querySelectorAll("#app .q").forEach(function(box){
+    box.dataset.graded = "";
+    box.querySelectorAll("input[type=text],textarea").forEach(function(i){ i.value=""; i.style.borderColor=""; });
+    box.querySelectorAll(".opt").forEach(function(o){ o.className="opt"; });
+    var r = box.querySelector(".qresult");
+    if(r){ r.className="qresult"; r.innerHTML=""; }
+    var ex = box.querySelector(".ex");
+    if(ex) ex.classList.remove("show");
+  });
+  document.querySelectorAll(".toggle-ex").forEach(function(t){ t.textContent = "查看詳解 ▾"; });
+  updateScore();
+  buildChips();
+}
+
+document.getElementById("reset").onclick = resetAll;
+document.getElementById("revealAll").onclick = revealAll;
+renderApp();
+updateScore();
+</script>
+
+</body>
+</html>
