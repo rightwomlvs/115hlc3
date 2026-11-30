@@ -422,14 +422,16 @@
       font-weight: 800;
       border-bottom: 2px solid var(--success);
     }
-    .hide-answers .q-card:not(.item-revealed) .blank-ans {
+    .hide-answers .q-card:not(.item-revealed) .blank-ans,
+    body:not(.hide-answers) .q-card.item-hidden .blank-ans {
       background: var(--surface-soft);
       color: transparent;
       border-bottom: 2px solid var(--primary);
       min-width: 64px;
       user-select: none;
     }
-    .hide-answers .q-card:not(.item-revealed) .ans-only {
+    .hide-answers .q-card:not(.item-revealed) .ans-only,
+    body:not(.hide-answers) .q-card.item-hidden .ans-only {
       display: none;
     }
 
@@ -452,7 +454,8 @@
       color: #145D54;
       font-weight: 800;
     }
-    .hide-answers .q-card:not(.item-revealed) .opt-chip.is-correct {
+    .hide-answers .q-card:not(.item-revealed) .opt-chip.is-correct,
+    body:not(.hide-answers) .q-card.item-hidden .opt-chip.is-correct {
       background: #F9F7F2;
       border-color: #EAE3D5;
       color: var(--muted);
@@ -1828,7 +1831,7 @@
             </div>
             <div class="q-actions">
               <button type="button" class="speak-btn" data-speak="${escapeHtml(speakPayload)}">🔊 朗讀整句</button>
-              <button type="button" class="reveal-btn" data-toggle-card="1">翻開/遮蔽</button>
+              <button type="button" class="reveal-btn" data-toggle-card="1">${document.body.classList.contains("hide-answers") ? "翻開答案" : "遮蔽答案"}</button>
             </div>
           </div>
           <div class="q-en">${sentenceHtml}</div>
@@ -1922,7 +1925,7 @@
             </div>
             <div class="q-actions">
               <button type="button" class="speak-btn" data-speak="${escapeHtml(fullDialogText)}">🔊 朗讀整段對話</button>
-              <button type="button" class="reveal-btn" data-toggle-card="1">翻開/遮蔽</button>
+              <button type="button" class="reveal-btn" data-toggle-card="1">${document.body.classList.contains("hide-answers") ? "翻開答案" : "遮蔽答案"}</button>
             </div>
           </div>
           ${linesHtml}
@@ -2086,7 +2089,11 @@
     toggleAnsBtn.addEventListener("click", () => {
       answersVisible = !answersVisible;
       document.body.classList.toggle("hide-answers", !answersVisible);
-      document.querySelectorAll(".q-card.item-revealed").forEach(el => el.classList.remove("item-revealed"));
+      document.querySelectorAll(".q-card").forEach(el => {
+        el.classList.remove("item-revealed", "item-hidden");
+        const btn = el.querySelector("[data-toggle-card]");
+        if (btn) btn.textContent = answersVisible ? "遮蔽答案" : "翻開答案";
+      });
       clozeRevealed = {};
       renderSlide8(currentClozeKey);
       toggleAnsBtn.textContent = answersVisible ? "👁️ 答案已顯示" : "🙈 隱藏答案抽問";
@@ -2157,7 +2164,16 @@
       const toggleCard = e.target.closest("[data-toggle-card]");
       if (toggleCard) {
         const card = toggleCard.closest(".q-card");
-        if (card) card.classList.toggle("item-revealed");
+        if (card) {
+          const isGlobalHidden = document.body.classList.contains("hide-answers");
+          if (isGlobalHidden) {
+            const nowRevealed = card.classList.toggle("item-revealed");
+            toggleCard.textContent = nowRevealed ? "遮蔽答案" : "翻開答案";
+          } else {
+            const nowHidden = card.classList.toggle("item-hidden");
+            toggleCard.textContent = nowHidden ? "翻開答案" : "遮蔽答案";
+          }
+        }
         return;
       }
       const gotoBtn = e.target.closest("[data-goto]");
