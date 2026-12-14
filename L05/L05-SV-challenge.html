@@ -121,7 +121,7 @@
             <div id="translationArea" class="mt-6 min-h-16 flex flex-wrap justify-center gap-1"></div>
         </div>
         <div class="bg-white rounded-2xl shadow p-6 text-center">
-            <p class="text-slate-500">規則：先閱讀完整句子，再按「Show Hint」觀察語意斷句（chunks），之後點擊每句的 <span class="font-bold text-blue-700">主詞 (S)</span> 與 <span class="font-bold text-green-700">動詞 (V)</span>。全部完成後會顯示中譯。</p>
+            <p class="text-slate-500">規則：先閱讀完整句子，再按「Show Hint」觀察語意斷句（chunks），之後點擊每句的 <span class="font-bold text-blue-700">主詞 (S)</span> 與 <span class="font-bold text-green-700">動詞 (V)</span>。（疑問句的助動詞與主動詞皆屬 V，請一併點出。）全部完成後會顯示中譯。</p>
         </div>
     </div>
 </div>
@@ -137,10 +137,15 @@ const allSentences = [
             "Are",
             "you",
             "avoiding",
-            "cookies, cakes, or sweet drinks to cut down on sugar?"
+            "cookies, cakes, or sweet drinks",
+            "to cut down",
+            "on sugar?"
         ],
         "subject": "you",
-        "verb": "avoiding",
+        "verb": [
+            "Are",
+            "avoiding"
+        ],
         "skipSubject": false,
         "translation": {
             "parts": [
@@ -166,12 +171,12 @@ const allSentences = [
     {
         "section": 1,
         "words": [
-            "You're",
-            "doing",
+            "You",
+            "are doing",
             "the right thing."
         ],
-        "subject": "You're",
-        "verb": "doing",
+        "subject": "You",
+        "verb": "are doing",
         "skipSubject": false,
         "translation": {
             "parts": [
@@ -199,7 +204,8 @@ const allSentences = [
             "are,",
             "you",
             "may still be eating",
-            "more sugar than you think."
+            "more sugar",
+            "than you think."
         ],
         "subject": "you",
         "verb": "may still be eating",
@@ -245,7 +251,9 @@ const allSentences = [
             "According to a survey,",
             "Taiwanese people",
             "consume",
-            "an average of 25 kilograms of added sugar a year."
+            "an average of 25 kilograms",
+            "of added sugar",
+            "a year."
         ],
         "subject": "Taiwanese people",
         "verb": "consume",
@@ -280,7 +288,10 @@ const allSentences = [
             "surprising?"
         ],
         "subject": "that",
-        "verb": "sound",
+        "verb": [
+            "Does",
+            "sound"
+        ],
         "skipSubject": false,
         "translation": {
             "parts": [
@@ -310,7 +321,8 @@ const allSentences = [
             "and",
             "people",
             "may not realize",
-            "they are caught",
+            "they",
+            "are caught",
             "in a dangerous sugar trap."
         ],
         "subject": "sugar",
@@ -352,7 +364,10 @@ const allSentences = [
         "words": [
             "Dietitians",
             "warn",
-            "that sugar is everywhere."
+            "that",
+            "sugar",
+            "is",
+            "everywhere."
         ],
         "subject": "Dietitians",
         "verb": "warn",
@@ -379,7 +394,8 @@ const allSentences = [
         "words": [
             "Sweet foods",
             "are",
-            "just the tip of the iceberg."
+            "just the tip",
+            "of the iceberg."
         ],
         "subject": "Sweet foods",
         "verb": "are",
@@ -407,7 +423,9 @@ const allSentences = [
             "To improve flavor,",
             "sugar",
             "is added",
-            "to all kinds of processed foods, including sausages, cereals, bread, and sauce."
+            "to all kinds of processed foods,",
+            "including",
+            "sausages, cereals, bread, and sauce."
         ],
         "subject": "sugar",
         "verb": "is added",
@@ -495,7 +513,8 @@ const allSentences = [
         "words": [
             "In addition,",
             "don't be fooled",
-            "by foods that seem healthy."
+            "by foods",
+            "that seem healthy."
         ],
         "subject": "you",
         "verb": "don't be fooled",
@@ -523,7 +542,8 @@ const allSentences = [
             "For example,",
             "flavored yogurt, dried fruit, sports drinks, and even 100 percent pure juice",
             "contain",
-            "more sugar than you may expect."
+            "more sugar",
+            "than you may expect."
         ],
         "subject": "flavored yogurt, dried fruit, sports drinks, and even 100 percent pure juice",
         "verb": "contain",
@@ -554,7 +574,10 @@ const allSentences = [
         "words": [
             "What",
             "will happen",
-            "if you eat too much sugar?"
+            "if",
+            "you",
+            "eat",
+            "too much sugar?"
         ],
         "subject": "What",
         "verb": "will happen",
@@ -581,7 +604,11 @@ const allSentences = [
         "words": [
             "Studies",
             "have proven",
-            "that sugar can do more harm than just cause tooth decay."
+            "that",
+            "sugar",
+            "can do more harm",
+            "than just cause",
+            "tooth decay."
         ],
         "subject": "Studies",
         "verb": "have proven",
@@ -609,7 +636,8 @@ const allSentences = [
             "Actually,",
             "sugar",
             "can cause",
-            "symptoms like weight gain, skin problems, and poor sleep."
+            "symptoms",
+            "like weight gain, skin problems, and poor sleep."
         ],
         "subject": "sugar",
         "verb": "can cause",
@@ -641,7 +669,8 @@ const allSentences = [
             "Over time,",
             "too much sugar",
             "may make",
-            "you feel dizzy or anxious,",
+            "you",
+            "feel dizzy or anxious,",
             "and",
             "lead",
             "to diabetes and heart disease."
@@ -775,7 +804,8 @@ const allSentences = [
             "Whether",
             "you",
             "are fond of",
-            "sweet foods or not,",
+            "sweet foods",
+            "or not,",
             "be careful",
             "of the sugar trap."
         ],
@@ -808,10 +838,13 @@ const allSentences = [
         "words": [
             "Dietitians",
             "suggest",
-            "eating a balanced diet",
+            "eating",
+            "a balanced diet",
             "and",
-            "reading the nutrition facts labels",
-            "whenever you shop",
+            "reading",
+            "the nutrition facts labels",
+            "whenever",
+            "you shop",
             "for food."
         ],
         "subject": "Dietitians",
@@ -931,7 +964,9 @@ const allSentences = [
         "words": [
             "Your body",
             "will thank",
-            "you for making a wise choice."
+            "you",
+            "for making",
+            "a wise choice."
         ],
         "subject": "Your body",
         "verb": "will thank",
@@ -960,7 +995,25 @@ let filtered = [];
 let currentIdx = 0;
 let pairIdx = 0;
 let subDone = false;
+let subTargets = [];
+let verbTargets = [];
 let hintShown = false;
+
+function toTargetList(val) {
+    if (!val) return [];
+    return Array.isArray(val) ? [...val] : [val];
+}
+
+function initPairState() {
+    const sentence = filtered[currentIdx];
+    const pairs = getPairs(sentence);
+    if (pairIdx >= pairs.length) return;
+    const cur = pairs[pairIdx];
+    const skipSub = !!cur.skip || !cur.subject;
+    subTargets = skipSub ? [] : toTargetList(cur.subject);
+    verbTargets = toTargetList(cur.verb);
+    subDone = subTargets.length === 0;
+}
 
 function getPairs(sentence) {
     if (sentence.pairs) return sentence.pairs;
@@ -985,7 +1038,7 @@ function renderSentence() {
     const sentence = filtered[currentIdx];
     const pairs = getPairs(sentence);
     pairIdx = 0;
-    subDone = (pairs[0] && !pairs[0].subject) ? true : false;
+    initPairState();
     document.getElementById('counter').textContent = (currentIdx + 1) + ' / ' + filtered.length + (pairs.length > 1 ? (' · 組 ' + (pairIdx + 1) + '/' + pairs.length) : '');
     document.getElementById('prevBtn').disabled = currentIdx === 0;
     document.getElementById('nextBtn').disabled = currentIdx === filtered.length - 1;
@@ -1057,29 +1110,35 @@ function handleChunkClick(el) {
     if (found) return;
     const multi = pairs.length > 1;
 
-    const cur = pairs[pairIdx];
-    const needSubject = !cur.skip && !subDone && !!cur.subject;
-
-    if (needSubject) {
-        if (word === cur.subject) {
-            subDone = true;
+    if (!subDone) {
+        const sIdx = subTargets.indexOf(word);
+        if (sIdx !== -1) {
+            subTargets.splice(sIdx, 1);
             el.classList.add(multi ? 'pair-s-' + pairIdx : 'subject-found', 'pop');
             setTimeout(() => el.classList.remove('pop'), 350);
+            if (subTargets.length === 0) subDone = true;
         } else {
             shakeElement(el);
         }
         return;
     }
 
-    if (word === cur.verb) {
+    const vIdx = verbTargets.indexOf(word);
+    if (vIdx !== -1) {
+        verbTargets.splice(vIdx, 1);
         el.classList.add(multi ? 'pair-v-' + pairIdx : 'verb-found', 'pop');
         setTimeout(() => el.classList.remove('pop'), 350);
-        pairIdx++;
-        if (pairIdx >= pairs.length) {
-            renderTranslation(false);
+        if (verbTargets.length === 0) {
+            pairIdx++;
+            if (pairIdx >= pairs.length) {
+                renderTranslation(false);
+            } else {
+                initPairState();
+                document.getElementById('counter').textContent = (currentIdx + 1) + ' / ' + filtered.length + ' · 組 ' + (pairIdx + 1) + '/' + pairs.length;
+                renderTranslation(true);
+            }
         } else {
-            subDone = !pairs[pairIdx].subject;
-            document.getElementById('counter').textContent = (currentIdx + 1) + ' / ' + filtered.length + ' · 組 ' + (pairIdx + 1) + '/' + pairs.length;
+            renderTranslation(true);
         }
     } else {
         shakeElement(el);
@@ -1100,7 +1159,12 @@ function renderTranslation(hidden) {
     area.innerHTML = '';
     const done = pairIdx >= pairs.length;
     if (hidden || !done) {
-        area.innerHTML = '<span class="text-slate-400 text-sm">完成全部 S 與 V 之後，這裡會顯示中譯。</span>';
+        const cur = pairs[pairIdx];
+        const partialVerb = cur && subDone && verbTargets.length > 0 && verbTargets.length < toTargetList(cur.verb).length;
+        const msg = partialVerb
+            ? '已找到部分 V，請繼續點出完整的動詞（含助動詞）！'
+            : '完成全部 S 與 V 之後，這裡會顯示中譯。';
+        area.innerHTML = '<span class="text-slate-400 text-sm">' + msg + '</span>';
         return;
     }
     sentence.translation.parts.forEach(part => {
