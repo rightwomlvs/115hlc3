@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L06 教學影片｜Getting Paid to Stay at Hotels｜翰林技英 Choice 第三冊</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 min-h-screen text-slate-800">
+<div class="max-w-5xl mx-auto p-4 md:p-6">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div>
+            <a href="../index.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-slate-900 bg-white px-3.5 py-2 rounded-xl shadow-sm border border-slate-200 transition">← 返回首頁總覽</a>
+        </div>
+        <div class="text-sm text-slate-500 font-medium">翰林技英 Choice 第三冊 · 教學影片專區</div>
+    </div>
+
+    <header class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+                <span class="inline-block bg-zinc-800 text-white text-xs font-bold px-3 py-1 rounded-full mb-2">L06 教學影片</span>
+                <h1 class="text-2xl md:text-3xl font-extrabold text-slate-800">L06 Getting Paid to Stay at Hotels｜教學影片專區</h1>
+                <p class="text-slate-500 mt-1 text-sm md:text-base">「一字一滿版」單字片語特訓三部曲（含 3 秒倒數挑戰）＋ 兩大核心文法動畫</p>
+            </div>
+        </div>
+    </header>
+
+    <div id="tabs" class="flex flex-wrap gap-2.5 mb-5"></div>
+
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="aspect-video bg-slate-950 w-full">
+            <iframe id="ytFrame" class="w-full h-full" src="" title="教學影片播放器" frameborder="0"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+        </div>
+        <div class="p-5 md:p-6">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+                <div>
+                    <span id="vidBadge" class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 mb-2"></span>
+                    <h2 id="vidTitle" class="text-xl font-bold text-slate-800"></h2>
+                </div>
+                <a id="ytExtLink" href="#" target="_blank" rel="noopener"
+                    class="inline-flex items-center gap-1.5 text-sm font-bold text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 px-3.5 py-2 rounded-xl transition shrink-0">▶ 在 YouTube 開啟 ↗</a>
+            </div>
+            <p id="vidSummary" class="text-slate-600 text-sm md:text-base mb-5 leading-relaxed"></p>
+
+            <div class="border-t border-slate-100 pt-4">
+                <h3 class="text-sm font-bold text-slate-700 mb-2.5">⏱️ 點擊章節快速跳轉（直接從該段落開始播放）</h3>
+                <div id="chapters" class="flex flex-wrap gap-2"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center text-slate-400 text-xs mt-8 pb-6">
+        翰林技英 Choice 第三冊 · 教學影片（不公開嵌入版）
+    </footer>
+</div>
+
+<script>
+const VIDEOS = [{"id": "sPiPfi1c6u0", "tab": "🔤 單字上集 (Words 1–6)", "tag": "單字特訓 1/3", "duration": "3:43", "title": "【技高英文 B3L6 單字上集】Words 1–6（fancy–downside）｜字根拼字＋搭配詞＋3秒互動挑戰", "summary": "雙語接力配音（Jenny 美式英文示範 ＋ 台灣男聲中文講解），每個單字獨立滿版字卡＋字根字首拆解、高頻搭配詞與兩關 3 秒倒數挑戰。", "chapters": [{"sec": 0, "time": "00:00", "label": "開場說明"}, {"sec": 15, "time": "00:15", "label": "#01 fancy"}, {"sec": 35, "time": "00:35", "label": "#02 professional (ss)"}, {"sec": 58, "time": "00:58", "label": "#03 advantage"}, {"sec": 84, "time": "01:24", "label": "互動挑戰 ①"}, {"sec": 113, "time": "01:53", "label": "#04 explore"}, {"sec": 134, "time": "02:14", "label": "#05 fantastic"}, {"sec": 157, "time": "02:37", "label": "#06 downside"}, {"sec": 180, "time": "03:00", "label": "互動挑戰 ②＋結語"}]}, {"id": "czTZQKBGmWo", "tab": "🔤 單字中集 (Words 7–12)", "tag": "單字特訓 2/3", "duration": "3:50", "title": "【技高英文 B3L6 單字中集】Words 7–12（bear–effort）｜文法搭配＋雙寫拼字＋3秒互動挑戰", "summary": "聚焦必考動詞句型（can't bear + V-ing、consider + V-ing）與單雙寫拼字陷阱（challenging 雙 l、opinion 單 p、comment 雙 m＋on、effort 雙 f）。", "chapters": [{"sec": 0, "time": "00:00", "label": "開場說明"}, {"sec": 12, "time": "00:12", "label": "#07 bear"}, {"sec": 36, "time": "00:36", "label": "#08 challenging (ll)"}, {"sec": 59, "time": "00:59", "label": "#09 opinion (單 p)"}, {"sec": 84, "time": "01:24", "label": "互動挑戰 ③"}, {"sec": 115, "time": "01:55", "label": "#10 consider + V-ing"}, {"sec": 142, "time": "02:22", "label": "#11 comment (mm + on)"}, {"sec": 167, "time": "02:47", "label": "#12 effort (ff)"}, {"sec": 191, "time": "03:11", "label": "互動挑戰 ④＋結語"}]}, {"id": "ksackzNM4FQ", "tab": "🔤 單字下集 (Words 13–16+片語)", "tag": "單字特訓 3/3", "duration": "4:07", "title": "【技高英文 B3L6 單字下集】Words 13–16＋5 大片語｜萬用動詞 meet＋3秒互動總複習", "summary": "完成最後 4 個單字與課本 5 大片語（try out、go into detail、on the move、cope with、keep a low profile），特別整理「meet the deadline / requirements」萬用動詞搭配。", "chapters": [{"sec": 0, "time": "00:00", "label": "開場說明"}, {"sec": 15, "time": "00:15", "label": "#13 requirement (保留 e)"}, {"sec": 44, "time": "00:44", "label": "#14 fit"}, {"sec": 69, "time": "01:09", "label": "#15 deadline"}, {"sec": 95, "time": "01:35", "label": "#16 attractive (tt)"}, {"sec": 125, "time": "02:05", "label": "互動挑戰 ⑤"}, {"sec": 156, "time": "02:36", "label": "五大片語 1–3"}, {"sec": 187, "time": "03:07", "label": "五大片語 4–5"}, {"sec": 213, "time": "03:33", "label": "互動挑戰 ⑥＋全課結語"}]}, {"id": "VbutptEjSdQ", "tab": "🎬 文法 1：關係副詞 when/where", "tag": "Grammar Focus 1", "duration": "1:35", "title": "【技高英文 B3L6 文法 1】關係副詞 when / where｜怎麼跟關代 which / that 區分？", "summary": "學會用 when / where 合併時間與地點子句，並記住考場秒殺口訣：關係副詞後接完整 S + V，關係代名詞 which / that 後面必缺主詞或受詞。", "chapters": [{"sec": 0, "time": "00:00", "label": "咖啡廳初遇導入"}, {"sec": 17, "time": "00:17", "label": "句型公式 when / where"}, {"sec": 35, "time": "00:35", "label": "兩句合併原理"}, {"sec": 53, "time": "00:53", "label": "陷阱：where vs which/that"}, {"sec": 74, "time": "01:14", "label": "飯店面試實戰與口訣"}]}, {"id": "BBRHmy-K_MI", "tab": "🎬 文法 2：wh- + to V", "tag": "Grammar Focus 2", "duration": "1:36", "title": "【技高英文 B3L6 文法 2】wh- + to V 名詞片語｜兩大簡化條件與 why 的必考地雷", "summary": "學會把間接問句簡化為精簡的 wh- + to V，並特別標註唯一不可簡化的疑問詞：why 後面不能直接接 to V。", "chapters": [{"sec": 0, "time": "00:00", "label": "飯店問路情境導入"}, {"sec": 16, "time": "00:16", "label": "簡化兩大條件"}, {"sec": 42, "time": "00:42", "label": "課本例句改寫實作"}, {"sec": 58, "time": "00:58", "label": "地雷：why 不能接 to V"}, {"sec": 75, "time": "01:15", "label": "飯店櫃檯實戰與總結"}]}];
+
+let currentIdx = 0;
+
+function renderTabs() {
+    const tabsEl = document.getElementById('tabs');
+    tabsEl.innerHTML = '';
+    VIDEOS.forEach((v, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const active = i === currentIdx;
+        btn.className = active
+            ? 'px-4 py-2.5 rounded-xl font-bold text-sm bg-zinc-800 text-white shadow transition cursor-pointer'
+            : 'px-4 py-2.5 rounded-xl font-bold text-sm bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition cursor-pointer';
+        btn.textContent = v.tab + '（' + v.duration + '）';
+        btn.addEventListener('click', () => selectVideo(i, 0, false));
+        tabsEl.appendChild(btn);
+    });
+}
+
+function buildEmbedUrl(id, startSec, autoplay) {
+    const params = new URLSearchParams({ rel: '0', playsinline: '1' });
+    if (startSec > 0) params.set('start', String(startSec));
+    if (autoplay) params.set('autoplay', '1');
+    return 'https://www.youtube.com/embed/' + id + '?' + params.toString();
+}
+
+function selectVideo(idx, startSec, autoplay) {
+    currentIdx = idx;
+    const v = VIDEOS[idx];
+    renderTabs();
+    document.getElementById('ytFrame').src = buildEmbedUrl(v.id, startSec || 0, autoplay);
+    document.getElementById('vidBadge').textContent = v.tag + ' · 片長 ' + v.duration;
+    document.getElementById('vidTitle').textContent = v.title;
+    document.getElementById('vidSummary').textContent = v.summary;
+    const watchUrl = startSec > 0
+        ? 'https://youtu.be/' + v.id + '?t=' + startSec
+        : 'https://youtu.be/' + v.id;
+    document.getElementById('ytExtLink').href = watchUrl;
+
+    const chEl = document.getElementById('chapters');
+    chEl.innerHTML = '';
+    v.chapters.forEach((ch) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        const isCurrent = (startSec || 0) === ch.sec && autoplay;
+        b.className = isCurrent
+            ? 'px-3 py-1.5 rounded-lg text-xs md:text-sm font-bold bg-amber-500 text-white shadow-sm transition cursor-pointer'
+            : 'px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-amber-100 hover:text-amber-900 transition cursor-pointer';
+        b.textContent = ch.time + ' ' + ch.label;
+        b.addEventListener('click', () => selectVideo(idx, ch.sec, true));
+        chEl.appendChild(b);
+    });
+}
+
+selectVideo(0, 0, false);
+</script>
+</body>
+</html>
