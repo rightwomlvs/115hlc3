@@ -135,7 +135,7 @@
     <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <!-- Brand / Title -->
       <div class="flex items-center gap-2.5">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-md font-extrabold text-lg">
+        <div id="brandLogoB3" class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-md font-extrabold text-lg cursor-pointer select-none">
           B3
         </div>
         <div>
@@ -219,9 +219,6 @@
         <span class="text-slate-300 font-bold text-xs">→</span>
         <button id="stampBoss" class="px-2.5 py-1 rounded-xl text-xs font-extrabold border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 active:scale-95 transition">
           🔒 4. 🔥 2026 時事 Boss
-        </button>
-        <button id="btnTeacherUnlock" title="Teacher Quick Unlock / 教師一鍵解鎖 Boss 關" class="ml-1 px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-500 hover:bg-indigo-50 hover:text-indigo-700 transition">
-          🔓 Unlock / 教師解鎖
         </button>
       </div>
     </section>
@@ -2043,9 +2040,6 @@
         tierEl.textContent = `🎯 ${doneCount}/3 Stamps / 集章中`;
         tierEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-100 text-slate-600';
       }
-
-      const unlockBtn = document.getElementById('btnTeacherUnlock');
-      unlockBtn.textContent = state.teacherUnlocked ? '🔓 Unlocked / 已解鎖' : '🔓 Unlock / 教師解鎖';
     }
 
     function loadBossStage() {
@@ -3288,7 +3282,7 @@
       const activateMode = (modeKey) => {
         if (modeKey === 'boss' && !isBossUnlocked()) {
           playSound('error');
-          showToast('🔒 Clear Steps 1–3 first (or click Teacher Unlock) to enter the 2026 Boss Stage!｜請先集滿前 3 關印章（或點右上「教師解鎖」）即可挑戰 2026 時事終極關！', 'amber');
+          showToast('🔒 Clear Steps 1–3 first to enter the 2026 Boss Stage!｜請先集滿前 3 關印章，即可挑戰 2026 時事終極關！', 'amber');
           return;
         }
         if (state.mode === modeKey) return;
@@ -3309,18 +3303,31 @@
       });
 
       document.getElementById('stampBoss').addEventListener('click', () => activateMode('boss'));
-      document.getElementById('btnTeacherUnlock').addEventListener('click', () => {
-        state.teacherUnlocked = !state.teacherUnlocked;
-        saveQuestProgress();
-        renderQuestBar();
-        playSound('select');
-        showToast(
-          state.teacherUnlocked
-            ? '🔓 Teacher Unlock ON: 2026 News Boss Stage is open!｜已開啟教師解鎖：現在可直接挑戰 2026 時事終極關！'
-            : '🔒 Teacher Unlock OFF: Standard quest progression restored.｜已恢復標準集章解鎖模式。',
-          'indigo'
-        );
-      });
+      (function bindHiddenTeacherUnlock() {
+        const logo = document.getElementById('brandLogoB3');
+        if (!logo) return;
+        let taps = 0;
+        let resetTimer = null;
+        logo.addEventListener('click', () => {
+          taps++;
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => { taps = 0; }, 5000);
+          if (taps >= 5) {
+            taps = 0;
+            clearTimeout(resetTimer);
+            state.teacherUnlocked = !state.teacherUnlocked;
+            saveQuestProgress();
+            renderQuestBar();
+            playSound('select');
+            showToast(
+              state.teacherUnlocked
+                ? '🔓 Teacher Unlock ON: 2026 News Boss Stage is open!｜已開啟教師解鎖：現在可直接挑戰 2026 時事終極關！'
+                : '🔒 Teacher Unlock OFF: Standard quest progression restored.｜已恢復標準集章解鎖模式。',
+              'indigo'
+            );
+          }
+        });
+      })();
 
       // ---- 2026 News Boss Stage Controls ----
       document.getElementById('btnBossSpeak').addEventListener('click', () => {
