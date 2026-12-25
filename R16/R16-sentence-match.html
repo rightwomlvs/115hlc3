@@ -293,6 +293,11 @@
 
     <!-- ==================== PASSIVE MATCHING BOARD (Modes 1 & 2) ==================== -->
     <section id="matchingSection" class="bg-white/95 rounded-3xl border border-slate-200/90 shadow-lg p-3 sm:p-6 space-y-4">
+      <div id="waveBanner" class="hidden rounded-xl bg-gradient-to-r from-indigo-50 to-violet-50 border border-indigo-200 px-3.5 py-2 flex items-center justify-between gap-2 text-xs sm:text-sm font-extrabold text-indigo-800">
+        <span id="waveBannerText">🌊 Wave 1 / 2｜第 1 / 2 波（涵蓋全冊 12 大句型）</span>
+        <span id="waveBannerProgress" class="px-2 py-0.5 rounded-lg bg-white text-indigo-700 border border-indigo-200 text-xs font-black">6 + 6</span>
+      </div>
+
       <!-- Column Headers -->
       <div class="grid grid-cols-2 gap-6 sm:gap-16 text-center">
         <div id="leftColTitle" class="text-xs sm:text-sm font-black text-indigo-700 bg-indigo-50 py-2 px-3 rounded-xl">
@@ -1343,6 +1348,9 @@
       mode: 'sentence',          // 'sentence' | 'pattern' | 'reorder' | 'write' | 'boss'
       writeSubMode: 'translate', // 'translate' | 'create'
       pairsPerRound: 5,
+      waveSize: 6,
+      waveIndex: 0,
+      waveItems: [],
       roundItems: [],
       leftCards: [],
       rightCards: [],
@@ -1496,8 +1504,62 @@
      * 5. ROUND INITIALIZATION
      * =========================================================================
      */
+    function buildAllUnitsTwelveRound() {
+      const lessonOrder = ['L1', 'L2', 'L3', 'L4', 'L5', 'L6'];
+      const wave1 = [];
+      const wave2 = [];
+
+      lessonOrder.forEach(ls => {
+        const items = QUESTION_BANK.filter(q => q.lesson === ls);
+        const byGrammar = new Map();
+        items.forEach(q => {
+          if (!byGrammar.has(q.grammar)) byGrammar.set(q.grammar, []);
+          byGrammar.get(q.grammar).push(q);
+        });
+        const patternGroups = shuffle(Array.from(byGrammar.values()));
+        if (patternGroups[0]) wave1.push(shuffle(patternGroups[0])[0]);
+        if (patternGroups[1]) wave2.push(shuffle(patternGroups[1])[0]);
+      });
+
+      return [...shuffle(wave1), ...shuffle(wave2)];
+    }
+
+    function setupMatchingWave() {
+      const start = state.waveIndex * state.waveSize;
+      state.waveItems = state.roundItems.slice(start, start + state.waveSize);
+      state.selectedLeft = null;
+      state.selectedRight = null;
+
+      state.leftCards = shuffle(state.waveItems);
+      state.rightCards = shuffle(state.waveItems);
+
+      if (state.rightCards.length > 2) {
+        let allSame = state.leftCards.every((item, idx) => item.id === state.rightCards[idx].id);
+        if (allSame) {
+          state.rightCards.push(state.rightCards.shift());
+        }
+      }
+
+      const totalWaves = Math.max(1, Math.ceil(state.roundItems.length / state.waveSize));
+      const waveBanner = document.getElementById('waveBanner');
+      if (totalWaves > 1) {
+        waveBanner.classList.remove('hidden');
+        document.getElementById('waveBannerText').textContent =
+          `🌊 Wave ${state.waveIndex + 1} / ${totalWaves} (All ${state.roundItems.length} Grammar Patterns)｜第 ${state.waveIndex + 1} / ${totalWaves} 波（涵蓋全冊 L1–L6 共 ${state.roundItems.length} 大句型）`;
+        document.getElementById('waveBannerProgress').textContent =
+          `Wave ${state.waveIndex + 1}/${totalWaves}`;
+      } else {
+        waveBanner.classList.add('hidden');
+      }
+
+      renderBoard();
+      updateHUD();
+      requestAnimationFrame(() => drawAllLines());
+    }
+
     function startNewRound(customItems = null) {
       clearInterval(state.timerInterval);
+      clearTimeout(state.waveTimer);
       state.selectedLeft = null;
       state.selectedRight = null;
       state.matchedIds.clear();
@@ -1508,6 +1570,8 @@
       state.correctCount = 0;
       state.seconds = 0;
       state.activeIndex = 0;
+      state.waveIndex = 0;
+      state.waveItems = [];
       state.scoreUploadedThisRound = false;
       state.isMistakeRetryRound = Array.isArray(customItems) && customItems.length > 0;
 
@@ -1547,10 +1611,10 @@
 
       if (state.isMistakeRetryRound) {
         state.roundItems = shuffle([...customItems]);
+      } else if (state.currentLesson === 'ALL') {
+        state.roundItems = buildAllUnitsTwelveRound();
       } else {
-        let pool = state.currentLesson === 'ALL'
-          ? [...QUESTION_BANK]
-          : QUESTION_BANK.filter(q => q.lesson === state.currentLesson);
+        const pool = QUESTION_BANK.filter(q => q.lesson === state.currentLesson);
 
         if (state.mode === 'pattern') {
           const byGrammar = new Map();
@@ -1588,16 +1652,6 @@
       }
 
       // Passive matching setup
-      state.leftCards = shuffle(state.roundItems);
-      state.rightCards = shuffle(state.roundItems);
-
-      if (state.rightCards.length > 2) {
-        let allSame = state.leftCards.every((item, idx) => item.id === state.rightCards[idx].id);
-        if (allSame) {
-          state.rightCards.push(state.rightCards.shift());
-        }
-      }
-
       document.getElementById('leftColTitle').textContent =
         state.mode === 'sentence' ? 'First Half / 前半句（起點）' : 'Grammar Pattern / 核心文法句型（公式）';
       document.getElementById('rightColTitle').textContent =
@@ -1613,9 +1667,7 @@
       );
       document.getElementById('btnReplaySpeech').classList.add('hidden');
 
-      renderBoard();
-      updateHUD();
-      drawAllLines();
+      setupMatchingWave();
 
       state.timerInterval = setInterval(() => {
         state.seconds++;
@@ -1857,7 +1909,7 @@
       const rightCard = document.querySelector(`.match-card[data-side="right"][data-id="${rightId}"]`);
 
       if (leftId === rightId) {
-        const colorIdx = state.matchedIds.size;
+        const colorIdx = state.waveItems.filter(it => state.matchedIds.has(it.id)).length;
         state.matchedIds.set(leftId, colorIdx);
         state.correctCount++;
         state.combo++;
@@ -1896,7 +1948,22 @@
 
         if (state.matchedIds.size === state.roundItems.length) {
           clearInterval(state.timerInterval);
+      clearTimeout(state.waveTimer);
           setTimeout(showVictoryModal, 650);
+        } else if (state.waveItems.length > 0 && state.waveItems.every(it => state.matchedIds.has(it.id))) {
+          clearTimeout(state.waveTimer);
+          state.waveTimer = setTimeout(() => {
+            state.waveIndex++;
+            const totalWaves = Math.ceil(state.roundItems.length / state.waveSize);
+            setupMatchingWave();
+            showToast(`🌊 Wave ${state.waveIndex + 1} / ${totalWaves}! Keep going!｜第 ${state.waveIndex + 1} 波登場，繼續挑戰！`, 'indigo');
+            setFeedback(
+              '🌊',
+              `Wave ${state.waveIndex + 1} / ${totalWaves} Unlocked!｜第 ${state.waveIndex + 1} / ${totalWaves} 波登場！`,
+              'Match the remaining Book 3 grammar patterns to complete the round!｜完成這波剩下的全冊句型即可結算總成績！',
+              'indigo'
+            );
+          }, 650);
         }
       } else {
         const leftItem = state.roundItems.find(q => q.id === leftId);
@@ -3367,6 +3434,7 @@
 
       document.getElementById('btnBossSkipBonus').addEventListener('click', () => {
         clearInterval(state.timerInterval);
+      clearTimeout(state.waveTimer);
         showVictoryModal();
       });
 
@@ -3393,6 +3461,7 @@
         playSound('match');
         showToast('🎙️ +150 Bonus Points! Comment saved to your Portfolio!｜獲得 +150 加分！時事評論已存入作品集！', 'emerald');
         clearInterval(state.timerInterval);
+      clearTimeout(state.waveTimer);
         showVictoryModal();
       });
 
@@ -3422,6 +3491,7 @@
       document.getElementById('btnReorderNext').addEventListener('click', () => {
         if (state.activeIndex + 1 >= state.roundItems.length) {
           clearInterval(state.timerInterval);
+      clearTimeout(state.waveTimer);
           showVictoryModal();
         } else {
           state.activeIndex++;
@@ -3478,6 +3548,7 @@
       document.getElementById('btnTransNext').addEventListener('click', () => {
         if (state.activeIndex + 1 >= state.roundItems.length) {
           clearInterval(state.timerInterval);
+      clearTimeout(state.waveTimer);
           showVictoryModal();
         } else {
           state.activeIndex++;
@@ -3600,7 +3671,7 @@
 
       // Hint Button
       document.getElementById('btnHint').addEventListener('click', () => {
-        const unmatched = state.roundItems.find(item => !state.matchedIds.has(item.id));
+        const unmatched = state.waveItems.find(item => !state.matchedIds.has(item.id));
         if (!unmatched) return;
         playSound('select');
         document.querySelectorAll('.hint-pulse').forEach(el => el.classList.remove('hint-pulse'));
