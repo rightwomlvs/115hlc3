@@ -163,7 +163,7 @@
 
         <button id="btnFontToggle" title="Switch Zhuyin Font / 切換注音字型" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-50 text-sky-700 border border-sky-200 hover:bg-sky-100 active:scale-95 transition">
           <span>🔤</span>
-          <span id="fontToggleLabel">芫荽注音 / Iansui</span>
+          <span id="fontToggleLabel">關閉注音 / No BPMF</span>
         </button>
 
         <button id="btnCheatSheet" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 active:scale-95 transition">
@@ -1378,7 +1378,7 @@
       student: { className: '', seatNo: '', studentName: '' },
       pendingGasAction: null,
       scoreUploadedThisRound: false,
-      fontMode: 'iansui',
+      fontMode: 'nobpmf',
       mistakes: new Map(),
       isMistakeRetryRound: false,
       localLeaderboardRecords: [],
@@ -2869,9 +2869,9 @@
     }
 
     function loadFontPreference() {
-      let saved = 'iansui';
+      let saved = 'nobpmf';
       try {
-        saved = localStorage.getItem('hanlin_b3_font') || 'iansui';
+        saved = localStorage.getItem('hanlin_b3_font') || 'nobpmf';
       } catch (e) {}
       applyFontMode(saved);
     }
