@@ -1,0 +1,3747 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentence Match: Book 3 Review｜翰林技英第三冊・英文句型連連看</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tone.js for crisp Web Audio sound effects -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <!-- Google Fonts: Inter (English), Bpmf Iansui & Bpmf Huninn (Zhuyin/BPMF), Noto Sans TC (Clean Chinese) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bpmf+Huninn&family=Bpmf+Iansui&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --app-font: 'Inter', 'Bpmf Iansui', 'Noto Sans TC', sans-serif;
+    }
+
+    body.font-iansui {
+      --app-font: 'Inter', 'Bpmf Iansui', 'Noto Sans TC', sans-serif;
+    }
+
+    body.font-huninn {
+      --app-font: 'Inter', 'Bpmf Huninn', 'Noto Sans TC', sans-serif;
+    }
+
+    body.font-nobpmf {
+      --app-font: 'Inter', 'Noto Sans TC', sans-serif;
+    }
+
+    body {
+      font-family: var(--app-font);
+      background: linear-gradient(135deg, #f0f4ff 0%, #f8fafc 50%, #eef2ff 100%);
+      min-height: 100vh;
+      line-height: 1.65;
+      overflow-x: hidden;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    input, textarea, button, select {
+      font-family: var(--app-font);
+    }
+
+    .match-card {
+      touch-action: none;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.18s ease,
+                  border-color 0.18s ease,
+                  background-color 0.18s ease;
+    }
+
+    .match-card:not(.matched):hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.18);
+    }
+
+    .match-card.selected {
+      transform: scale(1.02);
+      border-color: #4f46e5;
+      background-color: #eef2ff;
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.22);
+    }
+
+    .match-card.hint-pulse {
+      animation: hintPulse 1.1s ease-in-out infinite;
+      border-color: #f59e0b !important;
+      background-color: #fffbeb !important;
+    }
+
+    @keyframes hintPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); transform: scale(1); }
+      50% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); transform: scale(1.02); }
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .shake-error {
+      animation: shakeError 0.42s ease-in-out;
+      border-color: #ef4444 !important;
+      background-color: #fef2f2 !important;
+    }
+
+    @keyframes popMatch {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+
+    .pop-match {
+      animation: popMatch 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .line-draw {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: drawLine 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes drawLine {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+  <!-- ==================== TOP HEADER & CONTROLS ==================== -->
+  <header class="lg:sticky lg:top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-md font-extrabold text-lg">
+          B3
+        </div>
+        <div>
+          <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900 leading-snug">
+            Sentence Match <span class="text-indigo-600">Book 3 Review</span>
+            <span class="block sm:inline text-sm sm:text-base font-bold text-slate-700 sm:ml-1.5">英文句型連連看・第三冊總複習</span>
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 font-medium">
+            Hanlin Technical High School English Book 3 (L1–L6)｜翰林技英第三冊核心句型
+          </p>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center flex-wrap gap-2">
+        <button id="btnStudentProfile" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 active:scale-95 transition">
+          <span>👤</span>
+          <span id="studentBadgeText">Student Info / 設定班級姓名</span>
+        </button>
+
+        <button id="btnLeaderboard" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-violet-50 text-violet-700 border border-violet-200 hover:bg-violet-100 active:scale-95 transition">
+          <span>🏆</span>
+          <span>Leaderboard / 班級排行榜</span>
+        </button>
+
+        <button id="btnFontToggle" title="Switch Zhuyin Font / 切換注音字型" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-50 text-sky-700 border border-sky-200 hover:bg-sky-100 active:scale-95 transition">
+          <span>🔤</span>
+          <span id="fontToggleLabel">芫荽注音 / Iansui</span>
+        </button>
+
+        <button id="btnCheatSheet" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 active:scale-95 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <span>Grammar Guide / 文法小抄</span>
+        </button>
+
+        <button id="btnSound" title="Sound Toggle / 音效開關" class="p-2 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 active:scale-95 transition" aria-label="Sound Toggle">
+          <svg id="iconSoundOn" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+          <svg id="iconSoundOff" class="w-5 h-5 hidden text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>
+        </button>
+
+        <button id="btnTTS" title="Auto Speech / 自動朗讀英文" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 active:scale-95 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+          <span id="ttsLabel" class="hidden sm:inline">TTS: ON / 朗讀：開</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
+
+    <!-- 🗺️ Classroom Quest Passport Bar (45-min Pacing Tracker) -->
+    <section id="questBar" class="bg-white/95 rounded-2xl border border-indigo-200/80 shadow-sm px-3.5 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="text-lg">🗺️</span>
+        <div>
+          <div class="text-xs sm:text-sm font-black text-slate-800 flex items-center gap-2 flex-wrap">
+            <span>Class Quest Passport｜本節課闖關護照</span>
+            <span id="questTierBadge" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-100 text-slate-600">
+              🎯 0/3 Stamps / 集章中
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-500 font-medium">
+            Clear Steps 1–3 to unlock the 2026 News Boss Stage (2× Points)!｜集滿前 3 關印章，即可解鎖「2026 時事終極關（雙倍積分）」！
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <span id="stampSentence" class="px-2.5 py-1 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-500 transition">
+          1. 🔗 連連看
+        </span>
+        <span class="text-slate-300 font-bold text-xs">→</span>
+        <span id="stampPattern" class="px-2.5 py-1 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-500 transition">
+          2. 🧩 文法辨識
+        </span>
+        <span class="text-slate-300 font-bold text-xs">→</span>
+        <span id="stampReorder" class="px-2.5 py-1 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-500 transition">
+          3. 🧱 句子重組
+        </span>
+        <span class="text-slate-300 font-bold text-xs">→</span>
+        <button id="stampBoss" class="px-2.5 py-1 rounded-xl text-xs font-extrabold border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 active:scale-95 transition">
+          🔒 4. 🔥 2026 時事 Boss
+        </button>
+        <button id="btnTeacherUnlock" title="Teacher Quick Unlock / 教師一鍵解鎖 Boss 關" class="ml-1 px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-500 hover:bg-indigo-50 hover:text-indigo-700 transition">
+          🔓 Unlock / 教師解鎖
+        </button>
+      </div>
+    </section>
+
+    <!-- Filter & Mode Control Bar -->
+    <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3 sm:p-4 space-y-3">
+      <!-- Row 1: Lesson Tabs -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2" id="lessonTabs">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Row 2: Mode Switcher + Game Stats -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+        <!-- Mode Toggle -->
+        <div class="inline-flex flex-wrap p-1 bg-slate-100 rounded-xl gap-1">
+          <button id="modeSentence" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-white text-indigo-700 shadow-sm">
+            🔗 Sentence Match / 上下句連連看
+          </button>
+          <button id="modePattern" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900">
+            🧩 Grammar ID / 文法句型辨識
+          </button>
+          <button id="modeReorder" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900">
+            🧱 Reordering / 句子重組
+          </button>
+          <button id="modeWrite" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900">
+            ✍️ Translate &amp; Write / 翻譯與造句
+          </button>
+          <button id="modeBoss" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold transition text-amber-700 bg-amber-50/80 hover:bg-amber-100 border border-amber-200/80">
+            🔥 2026 News Boss / 時事終極關
+          </button>
+        </div>
+
+        <!-- Live HUD Stats -->
+        <div class="flex items-center flex-wrap gap-2 sm:gap-3 text-xs sm:text-sm font-bold">
+          <div class="flex items-center gap-1.5 bg-indigo-50 text-indigo-700 px-3 py-1.5 rounded-xl">
+            <span>Progress 進度</span>
+            <span id="statProgress" class="font-extrabold">0 / 5</span>
+          </div>
+          <div class="flex items-center gap-1.5 bg-emerald-50 text-emerald-700 px-3 py-1.5 rounded-xl">
+            <span>Score 分數</span>
+            <span id="statScore" class="font-extrabold">0</span>
+          </div>
+          <div class="flex items-center gap-1.5 bg-orange-50 text-orange-600 px-3 py-1.5 rounded-xl">
+            <span>🔥 Combo 連擊</span>
+            <span id="statCombo" class="font-extrabold">0</span>
+          </div>
+          <div class="flex items-center gap-1.5 bg-slate-100 text-slate-700 px-3 py-1.5 rounded-xl">
+            <span>⏱️</span>
+            <span id="statTimer" class="font-mono font-extrabold">00:00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Feedback Banner -->
+    <section id="feedbackBanner" class="rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white px-4 py-3 shadow-md flex items-center justify-between gap-3 min-h-[60px] transition-all">
+      <div class="flex items-center gap-3 min-w-0">
+        <span id="feedbackIcon" class="text-2xl shrink-0">💡</span>
+        <div class="min-w-0">
+          <p id="feedbackTitle" class="font-extrabold text-xs sm:text-sm leading-snug">
+            Click a left card, then its matching right card!｜點選左側「前半句」，再點選右側「後半句」完成連線！
+          </p>
+          <p id="feedbackSub" class="text-[11px] sm:text-xs text-white/90 mt-0.5 leading-snug">
+            You can also drag from left to right to draw a line.｜也可以直接用滑鼠或手指從左側卡片拖曳畫線到右側。
+          </p>
+        </div>
+      </div>
+      <button id="btnReplaySpeech" class="hidden shrink-0 px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white text-xs font-bold active:scale-95 transition">
+        🔊 Replay / 重聽
+      </button>
+    </section>
+
+    <!-- ==================== PASSIVE MATCHING BOARD (Modes 1 & 2) ==================== -->
+    <section id="matchingSection" class="bg-white/95 rounded-3xl border border-slate-200/90 shadow-lg p-3 sm:p-6 space-y-4">
+      <!-- Column Headers -->
+      <div class="grid grid-cols-2 gap-6 sm:gap-16 text-center">
+        <div id="leftColTitle" class="text-xs sm:text-sm font-black text-indigo-700 bg-indigo-50 py-2 px-3 rounded-xl">
+          First Half / 前半句（起點）
+        </div>
+        <div id="rightColTitle" class="text-xs sm:text-sm font-black text-violet-700 bg-violet-50 py-2 px-3 rounded-xl">
+          Second Half / 後半句（配對）
+        </div>
+      </div>
+
+      <!-- Interactive Board + SVG Line Layer -->
+      <div id="boardContainer" class="relative grid grid-cols-2 gap-6 sm:gap-16 items-stretch">
+        <svg id="svgOverlay" class="pointer-events-none absolute inset-0 w-full h-full z-10 overflow-visible"></svg>
+        <div id="leftColumn" class="space-y-3 relative z-20"></div>
+        <div id="rightColumn" class="space-y-3 relative z-20"></div>
+      </div>
+
+      <!-- Board Bottom Toolbar -->
+      <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-center gap-2.5">
+        <button id="btnHint" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 active:scale-95 transition">
+          💡 Hint / 提示一組
+        </button>
+        <button id="btnHighlightKey" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 active:scale-95 transition">
+          <span>🔍 Keywords: OFF / 關鍵字標示：關</span>
+        </button>
+        <button id="btnNewRound" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm active:scale-95 transition">
+          🔀 New Round / 換一批題目
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVE PRODUCTION WORKSPACE (Modes 3 & 4) ==================== -->
+    <section id="activeSection" class="hidden bg-white/95 rounded-3xl border border-slate-200/90 shadow-lg p-4 sm:p-6 space-y-5">
+
+      <!-- Mode 3: Sentence Reordering -->
+      <div id="reorderView" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="reorderLessonBadge" class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800 text-xs font-extrabold">L1</span>
+            <span id="reorderGrammarTag" class="text-xs sm:text-sm font-extrabold text-slate-700"></span>
+          </div>
+          <span id="reorderCounter" class="text-xs sm:text-sm font-bold text-slate-500">Q 1 / 5</span>
+        </div>
+
+        <div class="rounded-2xl bg-indigo-50/70 border border-indigo-100 p-4 space-y-1">
+          <div class="text-xs font-bold text-indigo-600">Chinese Meaning / 中文句意提示：</div>
+          <p id="reorderZhPrompt" class="text-base sm:text-lg font-extrabold text-slate-900"></p>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-bold text-slate-500">Your Sentence / 作答區（點擊詞塊可退回）：</div>
+          <div id="reorderAnswerZone" class="min-h-[68px] p-3.5 rounded-2xl border-2 border-dashed border-indigo-300 bg-slate-50 flex flex-wrap items-center gap-2"></div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-bold text-slate-500">Word Chunks / 詞塊庫（依序點擊拼出句子）：</div>
+          <div id="reorderBankZone" class="flex flex-wrap gap-2.5"></div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-center gap-2.5">
+          <button id="btnReorderClear" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 active:scale-95 transition">
+            ↩️ Clear / 清空重排
+          </button>
+          <button id="btnReorderHint" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 active:scale-95 transition">
+            💡 Next Chunk / 提示下一個詞塊
+          </button>
+          <button id="btnReorderCheck" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm active:scale-95 transition">
+            ✅ Check / 檢查順序
+          </button>
+          <button id="btnReorderNext" class="hidden px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm active:scale-95 transition">
+            Next / 下一題 →
+          </button>
+        </div>
+      </div>
+
+      <!-- Mode 4: Translate & Create-a-Sentence -->
+      <div id="writeView" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div class="inline-flex p-1 bg-slate-100 rounded-xl gap-1">
+            <button id="subTabTranslate" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-indigo-700 shadow-sm transition">
+              📝 Translation / 中譯英實戰
+            </button>
+            <button id="subTabCreate" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition">
+              ✨ Sentence Studio / 照樣造句工房
+            </button>
+          </div>
+          <span id="writeCounter" class="text-xs sm:text-sm font-bold text-slate-500"></span>
+        </div>
+
+        <!-- Sub-panel A: Translation -->
+        <div id="translatePanel" class="space-y-4">
+          <div class="rounded-2xl bg-indigo-50/70 border border-indigo-100 p-4 space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="transLessonBadge" class="px-2 py-0.5 rounded-md bg-indigo-600 text-white text-xs font-extrabold">L1</span>
+              <span id="transGrammarTag" class="text-xs sm:text-sm font-bold text-indigo-800"></span>
+            </div>
+            <p id="transZhPrompt" class="text-base sm:text-lg font-extrabold text-slate-900"></p>
+          </div>
+
+          <div class="space-y-2">
+            <input id="translateInput" type="text" placeholder="Type your English translation here... / 請在此輸入完整英文翻譯..."
+              class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-sm sm:text-base font-semibold text-slate-800" />
+            <div id="transScaffoldBox" class="hidden rounded-xl bg-amber-50 border border-amber-200 px-4 py-2.5 text-xs sm:text-sm font-mono font-bold text-amber-900"></div>
+            <div id="transResultBox" class="hidden"></div>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center justify-center gap-2.5">
+            <button id="btnTransHint" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 active:scale-95 transition">
+              💡 Scaffold Hint / 鷹架提示
+            </button>
+            <button id="btnTransReveal" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 active:scale-95 transition">
+              👁️ Show Answer / 看參考解答
+            </button>
+            <button id="btnTransCheck" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm active:scale-95 transition">
+              ✅ Check / 檢查翻譯
+            </button>
+            <button id="btnTransNext" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm active:scale-95 transition">
+              Next / 下一題 →
+            </button>
+          </div>
+        </div>
+
+        <!-- Sub-panel B: Create-a-Sentence Studio -->
+        <div id="createPanel" class="hidden space-y-5">
+          <div class="rounded-2xl bg-amber-50/80 border border-amber-200 p-4 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span id="createLessonBadge" class="px-2 py-0.5 rounded-md bg-amber-500 text-white text-xs font-extrabold">L1</span>
+                <span id="createGrammarTitle" class="text-sm sm:text-base font-black text-slate-900"></span>
+              </div>
+              <button id="btnCreateSpeakModel" class="px-3 py-1 rounded-lg bg-white border border-amber-200 text-amber-800 text-xs font-bold hover:bg-amber-100 active:scale-95 transition">
+                🔊 Model / 朗讀範本
+              </button>
+            </div>
+            <div class="bg-white/90 rounded-xl p-3 border border-amber-100 space-y-0.5">
+              <p id="createModelEn" class="text-sm font-bold text-indigo-800"></p>
+              <p id="createModelZh" class="text-xs text-slate-500"></p>
+            </div>
+            <p id="createTaskPrompt" class="text-xs sm:text-sm font-bold text-amber-950 pt-1"></p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="createInput" class="text-xs font-bold text-slate-600">Your Original Sentence / 你的原創造句：</label>
+              <button id="btnUseStarter" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 underline">
+                Insert Starter / 帶入開頭提示
+              </button>
+            </div>
+            <textarea id="createInput" rows="2" placeholder="Write your own sentence using the target grammar pattern... / 請套用上方句型造一個屬於你的英文句子..."
+              class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-100 outline-none text-sm sm:text-base font-semibold text-slate-800 resize-none"></textarea>
+            <div id="createCheckResult" class="hidden"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <button id="btnCreateCheck" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm active:scale-95 transition">
+              ✨ Check &amp; Save / 檢查句型並收藏 (+100)
+            </button>
+            <button id="btnCreateNext" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm active:scale-95 transition">
+              Next Pattern / 下一個句型 →
+            </button>
+          </div>
+
+          <!-- Student Sentence Portfolio -->
+          <div class="pt-4 border-t border-slate-200 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-black text-slate-800">
+                📒 My Sentence Portfolio｜我的造句作品集 (<span id="portfolioCount">0</span>)
+              </h3>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="btnCopyPortfolio" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-700 text-white hover:bg-slate-800 active:scale-95 transition">
+                  📋 Copy All / 一鍵複製全部
+                </button>
+                <button id="btnSubmitPortfolioGAS" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm active:scale-95 transition">
+                  ☁️ Submit to Sheet / 繳交造句至試算表
+                </button>
+              </div>
+            </div>
+            <div id="portfolioList" class="space-y-2 max-h-60 overflow-y-auto custom-scroll pr-1">
+              <p class="text-xs text-slate-400 text-center py-3">
+                No sentences saved yet. Complete a task above and click "Check &amp; Save"!｜尚未收藏造句，完成上方任務即可累積作品！
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2026 NEWS BOSS STAGE ==================== -->
+    <section id="bossSection" class="hidden bg-white/95 rounded-3xl border-2 border-amber-300/90 shadow-xl p-4 sm:p-6 space-y-5">
+      <!-- Boss Header -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-amber-100">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span class="px-3 py-1 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 text-white text-xs font-black shadow-sm">
+            🔥 BOSS STAGE・2× POINTS
+          </span>
+          <span id="bossStageBadge" class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800 text-xs font-extrabold">
+            Stage 1 / 6
+          </span>
+          <span id="bossTypeBadge" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">
+            🗞️ News Cloze / 時事完形填空
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btnBossSpeak" class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold hover:bg-indigo-100 active:scale-95 transition">
+            🔊 Listen / 朗讀新聞
+          </button>
+          <button id="btnBossToggleZh" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 active:scale-95 transition">
+            🌐 Chinese / 中文提示
+          </button>
+        </div>
+      </div>
+
+      <!-- Stage 1–6 Main News Challenge Area -->
+      <div id="bossMainChallenge" class="space-y-4">
+        <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-4 sm:p-5 space-y-1.5 shadow-md">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-amber-300 uppercase tracking-wider">
+            <span id="bossNewsTag">📰 2026 BREAKING NEWS｜L1 防災教育</span>
+            <span id="bossGrammarBadge" class="px-2 py-0.5 rounded-md bg-white/15 text-indigo-100"></span>
+          </div>
+          <h3 id="bossHeadline" class="text-base sm:text-lg font-black leading-snug"></h3>
+          <p id="bossZhBox" class="hidden text-xs sm:text-sm text-amber-100/95 bg-white/10 rounded-xl p-3 mt-2 leading-relaxed border border-white/15"></p>
+        </div>
+
+        <div class="rounded-2xl bg-slate-50 border-2 border-slate-200 p-4 sm:p-5 space-y-3">
+          <div id="bossInstruction" class="text-xs sm:text-sm font-extrabold text-indigo-700"></div>
+          <p id="bossPassageArea" class="text-sm sm:text-lg font-semibold text-slate-800 leading-loose"></p>
+        </div>
+
+        <div id="bossClozeBankWrap" class="hidden space-y-2">
+          <div class="text-xs font-bold text-slate-500">
+            Click word chunks to fill blanks ① and ② (Click a filled blank to clear)｜點擊詞塊填入空格 ①、②（點已填空格可清除）：
+          </div>
+          <div id="bossClozeBank" class="flex flex-wrap gap-2.5"></div>
+        </div>
+
+        <div id="bossFixWrap" class="hidden rounded-2xl bg-amber-50 border border-amber-200 p-4 space-y-2.5">
+          <div class="text-xs sm:text-sm font-extrabold text-amber-900">
+            🎯 Bug Found! Choose the correct grammar fix｜抓到錯誤了！請選出正確的文法修正：
+          </div>
+          <div id="bossFixOptions" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <div id="bossExplainBox" class="hidden rounded-2xl p-4 border text-xs sm:text-sm space-y-1.5 leading-relaxed"></div>
+
+        <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-center gap-3">
+          <button id="btnBossClear" class="hidden px-4 py-2.5 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 active:scale-95 transition">
+            ↩️ Clear / 清空空格
+          </button>
+          <button id="btnBossCheck" class="hidden px-5 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-emerald-600 to-teal-600 text-white hover:from-emerald-700 hover:to-teal-700 shadow-md active:scale-95 transition">
+            ✅ Submit Answer / 送出答案 (+200)
+          </button>
+          <button id="btnBossNext" class="hidden px-6 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-amber-500 to-rose-500 text-white hover:from-amber-600 hover:to-rose-600 shadow-md active:scale-95 transition">
+            Next News / 下一則時事 →
+          </button>
+        </div>
+      </div>
+
+      <!-- Stage 7 (Optional Bonus): 30-Sec 2026 News Comment -->
+      <div id="bossBonusView" class="hidden space-y-4">
+        <div class="rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white p-5 space-y-1.5 shadow-md">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-amber-100">🎙️ BONUS STAGE｜加分彩蛋（+150 分）</div>
+          <h3 class="text-lg sm:text-xl font-black">2026 News One-Sentence Comment｜30 秒時事一句評</h3>
+          <p class="text-xs sm:text-sm text-amber-50 leading-relaxed">
+            Pick one 2026 topic you care about most and write ONE English sentence using a Book 3 grammar pattern! Your sentence will also be added to your Portfolio.｜挑一則你最有感的 2026 時事，套用第三冊任一句型寫出一句英文心得，將自動收入你的造句作品集！
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label for="bossBonusTopic" class="block text-xs font-bold text-slate-600 mb-1">Choose a 2026 News Topic / 選擇時事主題：</label>
+            <select id="bossBonusTopic" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-sm font-bold text-slate-800 focus:border-amber-500 outline-none"></select>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="bossBonusInput" class="text-xs font-bold text-slate-600">Your English Comment / 你的英文時事一句評：</label>
+              <button id="btnBossBonusStarter" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 underline">
+                Insert Starter / 帶入開頭提示
+              </button>
+            </div>
+            <textarea id="bossBonusInput" rows="2" placeholder="e.g., The more we care about others, the warmer our society will be."
+              class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-100 outline-none text-sm sm:text-base font-semibold text-slate-800 resize-none"></textarea>
+            <p id="bossBonusMsg" class="hidden text-xs font-bold text-rose-600 mt-1"></p>
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+          <button id="btnBossSkipBonus" class="px-4 py-2.5 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 active:scale-95 transition">
+            Skip &amp; View Report / 略過加分直接看報告
+          </button>
+          <button id="btnBossSubmitBonus" class="px-6 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-amber-500 to-rose-500 text-white hover:from-amber-600 hover:to-rose-600 shadow-md active:scale-95 transition">
+            ✨ Submit Bonus (+150) &amp; Finish / 送出加分並結算 🏆
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== GRAMMAR CHEAT SHEET MODAL ==================== -->
+  <div id="cheatSheetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-3 sm:p-5">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-100 overflow-hidden">
+      <div class="bg-gradient-to-r from-amber-500 to-orange-500 px-6 py-4 flex items-center justify-between text-white shrink-0">
+        <div>
+          <h2 class="text-lg sm:text-xl font-black">📘 Book 3 Grammar Cheat Sheet｜第三冊 12 大文法小抄</h2>
+          <p class="text-xs text-amber-50 mt-0.5">Click 🔊 to listen to textbook examples｜點擊喇叭圖示即可朗讀課本例句</p>
+        </div>
+        <button id="btnCloseCheatSheet" class="w-9 h-9 rounded-xl bg-white/20 hover:bg-white/30 flex items-center justify-center font-bold text-lg transition">✕</button>
+      </div>
+      <div id="cheatSheetContent" class="p-4 sm:p-6 overflow-y-auto custom-scroll space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ==================== STUDENT PROFILE MODAL (GAS) ==================== -->
+  <div id="studentModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-100 overflow-hidden">
+      <div class="bg-gradient-to-r from-emerald-600 to-teal-600 px-6 py-4 flex items-center justify-between text-white">
+        <div>
+          <h2 class="text-lg font-black">👤 Student Info｜學生資料登錄</h2>
+          <p class="text-xs text-emerald-100 mt-0.5">Saved locally for uploading scores &amp; sentences｜填寫後將自動記憶，方便上傳成績與作品</p>
+        </div>
+        <button id="btnCloseStudentModal" class="w-8 h-8 rounded-xl bg-white/20 hover:bg-white/30 flex items-center justify-center font-bold transition">✕</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div>
+          <label for="inputClass" class="block text-xs font-bold text-slate-600 mb-1">Class / 班級</label>
+          <input id="inputClass" type="text" placeholder="e.g. 資二忠" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-emerald-500 outline-none text-sm font-bold" />
+        </div>
+        <div>
+          <label for="inputSeat" class="block text-xs font-bold text-slate-600 mb-1">Seat No. / 座號</label>
+          <input id="inputSeat" type="text" placeholder="e.g. 08" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-emerald-500 outline-none text-sm font-bold" />
+        </div>
+        <div>
+          <label for="inputName" class="block text-xs font-bold text-slate-600 mb-1">Name / 姓名</label>
+          <input id="inputName" type="text" placeholder="e.g. 王小明" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-emerald-500 outline-none text-sm font-bold" />
+        </div>
+        <p id="studentModalError" class="hidden text-xs font-bold text-rose-600">
+          ⚠️ Please fill in Class, Seat No., and Name!｜請完整填寫班級、座號與姓名！
+        </p>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="btnCancelStudent" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+            Cancel / 取消
+          </button>
+          <button id="btnSaveStudent" class="px-5 py-2 rounded-xl text-sm font-bold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm active:scale-95 transition">
+            Save / 儲存資料
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="gasToast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-2xl shadow-xl font-bold text-sm text-white"></div>
+
+  <!-- ==================== ROUND COMPLETE / PLAYER REPORT MODAL ==================== -->
+  <div id="victoryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-100 overflow-hidden">
+      <div class="bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 px-5 py-4 sm:p-5 text-white shrink-0">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-left">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold mb-1">
+              <span>📊 Player Performance Report｜玩家成果報告</span>
+            </div>
+            <h2 class="text-lg sm:text-2xl font-black leading-snug">Round Complete!｜本回合練習完成！</h2>
+            <p id="reportMetaInfo" class="text-indigo-100 text-xs sm:text-sm mt-0.5"></p>
+          </div>
+          <div class="flex items-center gap-3 bg-white/15 backdrop-blur-sm rounded-2xl px-4 py-2 border border-white/20">
+            <div class="text-center">
+              <div class="text-[10px] font-bold text-indigo-100 uppercase">Rank / 等第</div>
+              <div id="reportRankBadge" class="text-2xl sm:text-3xl font-black leading-none">S</div>
+            </div>
+            <div id="victoryStars" class="text-2xl sm:text-3xl tracking-wider">⭐⭐⭐</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-6 overflow-y-auto custom-scroll space-y-4">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+          <div class="bg-indigo-50 rounded-2xl p-3">
+            <div class="text-xs text-indigo-600 font-bold">Score / 總得分</div>
+            <div id="finalScore" class="text-xl sm:text-2xl font-black text-indigo-800 mt-0.5">500</div>
+          </div>
+          <div class="bg-emerald-50 rounded-2xl p-3">
+            <div class="text-xs text-emerald-600 font-bold">Accuracy / 正確率</div>
+            <div id="finalAccuracy" class="text-xl sm:text-2xl font-black text-emerald-800 mt-0.5">100%</div>
+          </div>
+          <div class="bg-amber-50 rounded-2xl p-3">
+            <div class="text-xs text-amber-600 font-bold">Time / 花費時間</div>
+            <div id="finalTime" class="text-xl sm:text-2xl font-black text-amber-800 mt-0.5 font-mono">00:25</div>
+          </div>
+          <div class="bg-rose-50 rounded-2xl p-3">
+            <div class="text-xs text-rose-600 font-bold">Mistakes / 錯題數</div>
+            <div id="finalMistakes" class="text-xl sm:text-2xl font-black text-rose-700 mt-0.5">0</div>
+          </div>
+        </div>
+
+        <div id="reportDiagnosisBox" class="rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3 text-xs sm:text-sm font-bold text-slate-700 leading-relaxed"></div>
+
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="inline-flex p-1 bg-slate-100 rounded-xl gap-1">
+              <button id="tabReportMistakes" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-rose-600 shadow-sm transition">
+                ❌ Mistake Review / 錯題回顧 (<span id="mistakeTabCount">0</span>)
+              </button>
+              <button id="tabReportAll" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition">
+                📝 All Items / 本回全部句型
+              </button>
+            </div>
+            <button id="btnRetryMistakes" class="hidden px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 text-white hover:bg-rose-700 shadow-sm active:scale-95 transition">
+              🔁 Practice Mistakes / 錯題再練一次
+            </button>
+          </div>
+
+          <div id="mistakeReviewList" class="max-h-56 overflow-y-auto custom-scroll space-y-2 pr-1"></div>
+          <div id="roundReviewList" class="hidden max-h-56 overflow-y-auto custom-scroll space-y-2 pr-1"></div>
+        </div>
+      </div>
+
+      <div class="px-4 sm:px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+        <div id="gasUploadStatus" class="text-xs font-bold text-slate-500"></div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnCopyReport" class="px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm bg-slate-700 text-white hover:bg-slate-800 active:scale-95 transition">
+            📋 Copy Report / 複製報告
+          </button>
+          <button id="btnUploadScoreGAS" class="px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm active:scale-95 transition">
+            ☁️ Upload Score / 上傳成績
+          </button>
+          <button id="btnCloseVictory" class="px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition">
+            Close / 關閉
+          </button>
+          <button id="btnNextRoundModal" class="px-4 py-2 rounded-xl font-bold text-xs sm:text-sm bg-gradient-to-r from-indigo-600 to-violet-600 text-white hover:from-indigo-700 hover:to-violet-700 shadow-md active:scale-95 transition">
+            Next Round / 下一回合 →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LIVE CLASS LEADERBOARD MODAL ==================== -->
+  <div id="leaderboardModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-3 sm:p-5">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-100 overflow-hidden">
+      <div class="bg-gradient-to-r from-violet-600 to-indigo-600 px-6 py-4 flex items-center justify-between text-white shrink-0">
+        <div>
+          <h2 class="text-lg sm:text-xl font-black">🏆 Live Class Leaderboard｜即時班級排行榜</h2>
+          <p id="leaderboardSubtitle" class="text-xs text-violet-100 mt-0.5">Ranked by Highest Score → Accuracy → Fastest Time｜依最高分、正確率、最短時間排序</p>
+        </div>
+        <button id="btnCloseLeaderboard" class="w-9 h-9 rounded-xl bg-white/20 hover:bg-white/30 flex items-center justify-center font-bold text-lg transition">✕</button>
+      </div>
+
+      <div class="px-4 sm:px-6 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="lbFilterClass" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-700 outline-none focus:border-violet-500">
+            <option value="ALL">All Classes / 全部班級</option>
+          </select>
+          <select id="lbFilterLesson" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-700 outline-none focus:border-violet-500">
+            <option value="ALL">All Units / 全部單元</option>
+            <option value="L1">L1</option>
+            <option value="L2">L2</option>
+            <option value="L3">L3</option>
+            <option value="L4">L4</option>
+            <option value="L5">L5</option>
+            <option value="L6">L6</option>
+            <option value="BOSS">🔥 2026 Boss / 時事終極關</option>
+          </select>
+        </div>
+        <button id="btnRefreshLeaderboard" class="px-3.5 py-1.5 rounded-xl bg-violet-600 text-white text-xs sm:text-sm font-bold hover:bg-violet-700 active:scale-95 transition">
+          🔄 Refresh / 重新整理
+        </button>
+      </div>
+
+      <div id="leaderboardBody" class="p-4 sm:p-6 overflow-y-auto custom-scroll flex-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. DATASET: 翰林技英第三冊 (Book 3) L1–L6 完整句型題庫
+     * =========================================================================
+     */
+    const LESSONS = [
+      { id: 'ALL', label: '🏆 All Units / 全冊總複習', short: 'All / 全冊', color: 'indigo' },
+      { id: 'L1', label: 'L1 Disaster Prep / 防災教育', short: 'L1', topic: "What's in My B.O.B.", color: 'rose' },
+      { id: 'L2', label: 'L2 Marketing / 商業行銷', short: 'L2', topic: 'Colors Speak Louder than Words', color: 'amber' },
+      { id: 'L3', label: 'L3 Character / 品德教育', short: 'L3', topic: 'The Necklace', color: 'purple' },
+      { id: 'L4', label: 'L4 Law / 法治教育', short: 'L4', topic: 'Ask a Lawyer', color: 'sky' },
+      { id: 'L5', label: 'L5 Food Science / 食品學問', short: 'L5', topic: 'The Sugar Trap', color: 'emerald' },
+      { id: 'L6', label: 'L6 Careers / 多元職業', short: 'L6', topic: 'Getting Paid to Stay at Hotels', color: 'teal' }
+    ];
+
+    const GRAMMAR_SUMMARY = [
+      {
+        lesson: 'L1',
+        code: 'L1-1',
+        name: 'S + find / leave / keep + O + OC',
+        desc: 'Describe object state or action (adj. / active V-ing / passive Vpp).｜發覺 / 使處於 / 使保持某狀態（受詞補語可為形容詞、主動 V-ing 或被動 Vpp）',
+        example: 'I found myself shaking with fright during the earthquake.',
+        zh: '地震時我發現自己嚇得發抖。'
+      },
+      {
+        lesson: 'L1',
+        code: 'L1-2',
+        name: 'not only + A + but (also) + B',
+        desc: 'Parallel structure; when used as subject, the verb agrees with B.｜不只 A 而且 B（A、B 詞性時態須一致；當主詞時動詞由 B 決定）',
+        example: 'B.O.B. is a survival kit not only for natural disasters but also for other emergencies.',
+        zh: '防災包不只是自然災害的生存工具，也適用於其他緊急情況。'
+      },
+      {
+        lesson: 'L2',
+        code: 'L2-1',
+        name: 'Participle Clause (Coordinate) / 分詞構句（簡化對等子句）：S + V ..., V-ing / Vpp ...',
+        desc: 'Omit "and" + same subject; use V-ing for active, Vpp for passive.｜省略對等連接詞 and 與相同主詞，主動改 V-ing，被動改 Vpp',
+        example: "The South African flag is colorful, showing the country's diverse cultures.",
+        zh: '南非國旗色彩繽紛，展現了該國的多元文化。'
+      },
+      {
+        lesson: 'L2',
+        code: 'L2-2',
+        name: 'It is said / believed / reported that + S + V',
+        desc: 'Express general beliefs or reports ("It" is a dummy subject).｜據說 / 據信 / 據報導……（It 為虛主詞，that 子句為真主詞）',
+        example: 'It is believed that blue symbolizes intelligence and trust.',
+        zh: '一般相信藍色象徵智慧與信任。'
+      },
+      {
+        lesson: 'L3',
+        code: 'L3-1',
+        name: 'Reduced Adverb Clause / 分詞構句（簡化副詞子句）：(conj.) + V-ing / Vpp, S + V',
+        desc: 'When subjects match, omit the subject and change the verb to a participle; add "not" before it for negatives.｜副詞子句與主句主詞相同時，省略主詞並將動詞改為分詞；否定在分詞前加 not',
+        example: 'Not daring to tell Madame Forestier, the couple returned a similar necklace to her.',
+        zh: '不敢告訴佛瑞斯提耶夫人，這對夫妻還了她一條相似的項鍊。'
+      },
+      {
+        lesson: 'L3',
+        code: 'L3-2',
+        name: 'if / whether Noun Clause / 名詞子句（是否）',
+        desc: 'Introduces a yes/no noun clause (use "whether" only after prepositions).｜表「是否」，結構為 if / whether + S + V（介系詞後只能用 whether）',
+        example: 'Her husband was surprised and wondered if she was ill.',
+        zh: '她的丈夫很驚訝，想知道她是不是生病了。'
+      },
+      {
+        lesson: 'L4',
+        code: 'L4-1',
+        name: 'Indirect Question / 間接問句：S + V + wh- (+ S) + V',
+        desc: 'Use statement word order after wh- words; drop auxiliary do/does/did.｜由 wh- 疑問詞引導的名詞子句，語序改為直述句，不保留助動詞 do/does/did',
+        example: 'Do you know why the school has banned this?',
+        zh: '你知道為什麼學校禁止這件事嗎？'
+      },
+      {
+        lesson: 'L4',
+        code: 'L4-2',
+        name: 'so that（以便……才能……）',
+        desc: 'Expresses purpose, often followed by can / will / could / would + VR.｜引導目的副詞子句，後方常搭配 can / will / could / would + 原形動詞',
+        example: 'Keep records so that you can take further action.',
+        zh: '保留紀錄，以便你能採取進一步的行動。'
+      },
+      {
+        lesson: 'L5',
+        code: 'L5-1',
+        name: 'no matter wh- / wh-ever + S + V',
+        desc: 'Means "regardless of" (e.g., no matter what = whatever, no matter how = however).｜無論……（no matter what = whatever, no matter how = however 等）',
+        example: 'No matter how careful you are, you may still be eating more sugar than you think.',
+        zh: '無論你多麼小心，你仍可能吃下比想像中更多的糖。'
+      },
+      {
+        lesson: 'L5',
+        code: 'L5-2',
+        name: 'Double Comparative / 雙重比較級：The + comp. ..., the + comp. ...',
+        desc: 'Shows cause-and-effect proportionality ("The more..., the more...").｜越……，就越……（前句為因/條件，後句為果）',
+        example: 'The more sugar you eat, the harder it is to stop.',
+        zh: '你吃越多糖，就越難停下來。'
+      },
+      {
+        lesson: 'L6',
+        code: 'L6-1',
+        name: 'Relative Adverbs / 關係副詞：... N + when / where + S + V',
+        desc: 'Use "when" for time nouns and "where" for place nouns, followed by a complete clause.｜修飾表時間的名詞用 when，修飾表地點的名詞用 where，後方接完整子句',
+        example: 'I visit many places where I can meet lots of interesting people.',
+        zh: '我造訪許多能遇見許多有趣人物的地方。'
+      },
+      {
+        lesson: 'L6',
+        code: 'L6-2',
+        name: 'wh- + to V Noun Phrase / 名詞片語',
+        desc: 'Reduced from an indirect question (Note: never use "why to V").｜由間接問句簡化而來（注意：why 不可改為 why to V）',
+        example: 'Could you tell me where to go for breakfast?',
+        zh: '你可以告訴我去哪裡吃早餐嗎？'
+      }
+    ];
+
+    const QUESTION_BANK = [
+      // ==================== LESSON 1 ====================
+      {
+        id: 'q1', lesson: 'L1', grammar: 'S + find / leave / keep + O + OC',
+        left: 'I found myself', right: 'shaking with fright during the earthquake.',
+        keywords: ['found', 'shaking'],
+        zh: '地震時，我發現自己嚇得直發抖。'
+      },
+      {
+        id: 'q2', lesson: 'L1', grammar: 'S + find / leave / keep + O + OC',
+        left: 'A backpack leaves your hands', right: 'free to use tools or help others.',
+        keywords: ['leaves', 'free'],
+        zh: '後背包能讓你的雙手空出來使用工具或幫助他人。'
+      },
+      {
+        id: 'q3', lesson: 'L1', grammar: 'S + find / leave / keep + O + OC',
+        left: 'Joe found all his toy figures', right: 'broken into pieces on the floor.',
+        keywords: ['found', 'broken'],
+        zh: '喬發現他所有的玩具公仔都在地板上摔成碎片。'
+      },
+      {
+        id: 'q4', lesson: 'L1', grammar: 'not only + A + but (also) + B',
+        left: 'B.O.B. is a kit not only for natural disasters', right: 'but also for other emergencies.',
+        keywords: ['not only', 'but also'],
+        zh: '防災包不只是針對自然災害，也適用於其他緊急情況。'
+      },
+      {
+        id: 'q5', lesson: 'L1', grammar: 'not only + A + but (also) + B',
+        left: 'Not only Lena but also Naomi', right: 'likes to go jogging in the morning.',
+        keywords: ['Not only', 'but also', 'likes'],
+        zh: '不只莉娜，娜歐蜜也喜歡在早上慢跑。（動詞由 B 決定）'
+      },
+      {
+        id: 'q6', lesson: 'L1', grammar: 'not only + A + but (also) + B',
+        left: 'The restaurant not only serves delicious food', right: 'but also provides good service.',
+        keywords: ['not only', 'but also'],
+        zh: '這家餐廳不只提供美味的食物，也提供良好的服務。'
+      },
+
+      // ==================== LESSON 2 ====================
+      {
+        id: 'q7', lesson: 'L2', grammar: '分詞構句（簡化對等子句）',
+        left: 'The South African flag is colorful,', right: "showing the country's diverse cultures.",
+        keywords: ['showing'],
+        zh: '南非國旗色彩繽紛，展現了該國的多元文化。'
+      },
+      {
+        id: 'q8', lesson: 'L2', grammar: '分詞構句（簡化對等子句）',
+        left: 'I looked out of the window,', right: 'amazed by the ocean view.',
+        keywords: ['amazed'],
+        zh: '我望向窗外，對海景感到驚嘆不已。'
+      },
+      {
+        id: 'q9', lesson: 'L2', grammar: '分詞構句（簡化對等子句）',
+        left: 'The pizza was tasty,', right: 'covered in cheese and a delicious sauce.',
+        keywords: ['covered'],
+        zh: '這份披薩很美味，上面鋪滿了起司與可口的醬汁。'
+      },
+      {
+        id: 'q10', lesson: 'L2', grammar: 'It is said / believed / reported that ...',
+        left: 'It is believed that blue', right: 'symbolizes intelligence and trust.',
+        keywords: ['It is believed that'],
+        zh: '一般相信藍色象徵智慧與信任。'
+      },
+      {
+        id: 'q11', lesson: 'L2', grammar: 'It is said / believed / reported that ...',
+        left: 'It is reported that several buildings', right: 'were damaged in a fire yesterday.',
+        keywords: ['It is reported that'],
+        zh: '據報導昨天有幾棟建築物在火災中受損。'
+      },
+      {
+        id: 'q12', lesson: 'L2', grammar: 'It is said / believed / reported that ...',
+        left: 'It is said that cherry tomatoes with honey', right: 'taste like strawberries.',
+        keywords: ['It is said that'],
+        zh: '據說小番茄配蜂蜜吃起來像草莓。'
+      },
+
+      // ==================== LESSON 3 ====================
+      {
+        id: 'q13', lesson: 'L3', grammar: '分詞構句（簡化副詞子句）',
+        left: 'Not daring to tell Madame Forestier,', right: 'the couple returned a similar necklace.',
+        keywords: ['Not daring'],
+        zh: '不敢告訴佛瑞斯提耶夫人，這對夫妻還了一條相似的項鍊。'
+      },
+      {
+        id: 'q14', lesson: 'L3', grammar: '分詞構句（簡化副詞子句）',
+        left: 'Seen from a distance,', right: 'the mountain looks like a sleeping giant.',
+        keywords: ['Seen'],
+        zh: '從遠處看，這座山看起來像一位沉睡的巨人。'
+      },
+      {
+        id: 'q15', lesson: 'L3', grammar: '分詞構句（簡化副詞子句）',
+        left: 'While walking along these streets,', right: 'you will see famous tourist attractions.',
+        keywords: ['While walking'],
+        zh: '沿著這些街道散步時，你會看到著名的觀光景點。'
+      },
+      {
+        id: 'q16', lesson: 'L3', grammar: 'if / whether 名詞子句',
+        left: 'Her husband was surprised and wondered', right: 'if she was ill.',
+        keywords: ['wondered', 'if'],
+        zh: '她的丈夫感到很驚訝，想知道她是否生病了。'
+      },
+      {
+        id: 'q17', lesson: 'L3', grammar: 'if / whether 名詞子句',
+        left: 'Ask your friend Madame Forestier', right: 'whether she can lend you anything.',
+        keywords: ['whether'],
+        zh: '問問你的朋友佛瑞斯提耶夫人，她是否能借你任何東西。'
+      },
+      {
+        id: 'q18', lesson: 'L3', grammar: 'if / whether 名詞子句',
+        left: 'We talked about', right: 'whether we should cancel the trip.',
+        keywords: ['about', 'whether'],
+        zh: '我們討論了是否應該取消這趟旅行。（介系詞後用 whether）'
+      },
+
+      // ==================== LESSON 4 ====================
+      {
+        id: 'q19', lesson: 'L4', grammar: '間接問句：S + V + wh- (+ S) + V',
+        left: 'Can you tell me', right: 'what you were thinking?',
+        keywords: ['what'],
+        zh: '你可以告訴我你當時在想什麼嗎？'
+      },
+      {
+        id: 'q20', lesson: 'L4', grammar: '間接問句：S + V + wh- (+ S) + V',
+        left: 'Nobody knows', right: 'how this machine works.',
+        keywords: ['how', 'works'],
+        zh: '沒有人知道這台機器是如何運作的。'
+      },
+      {
+        id: 'q21', lesson: 'L4', grammar: '間接問句：S + V + wh- (+ S) + V',
+        left: 'Do you know', right: 'who will pick us up at the train station?',
+        keywords: ['who'],
+        zh: '你知道誰會去火車站接我們嗎？'
+      },
+      {
+        id: 'q22', lesson: 'L4', grammar: 'so that（以便……才能……）',
+        left: 'Keep records of the rude posts', right: 'so that you can take further action.',
+        keywords: ['so that'],
+        zh: '保留這些無禮貼文的紀錄，以便你能採取進一步行動。'
+      },
+      {
+        id: 'q23', lesson: 'L4', grammar: 'so that（以便……才能……）',
+        left: 'Mike is standing on his toes', right: 'so that he can reach his toys.',
+        keywords: ['so that'],
+        zh: '麥克墊起腳尖，以便他能夠拿到他的玩具。'
+      },
+      {
+        id: 'q24', lesson: 'L4', grammar: 'so that（以便……才能……）',
+        left: 'We all spoke softly', right: "so that we wouldn't wake the sleeping baby.",
+        keywords: ['so that'],
+        zh: '我們全都輕聲說話，以免吵醒正在睡覺的寶寶。'
+      },
+
+      // ==================== LESSON 5 ====================
+      {
+        id: 'q25', lesson: 'L5', grammar: 'no matter wh- / wh-ever + S + V',
+        left: 'No matter how careful you are,', right: 'you may still eat hidden sugar.',
+        keywords: ['No matter how'],
+        zh: '無論你多麼小心，你仍然可能吃下隱藏的糖分。'
+      },
+      {
+        id: 'q26', lesson: 'L5', grammar: 'no matter wh- / wh-ever + S + V',
+        left: 'Whoever asks you,', right: 'you must keep the secret.',
+        keywords: ['Whoever'],
+        zh: '無論是誰問你，你都必須保守這個秘密。'
+      },
+      {
+        id: 'q27', lesson: 'L5', grammar: 'no matter wh- / wh-ever + S + V',
+        left: 'You can call me for help', right: 'wherever you are.',
+        keywords: ['wherever'],
+        zh: '無論你在哪裡，都可以打電話向我求助。'
+      },
+      {
+        id: 'q28', lesson: 'L5', grammar: '雙重比較級：The + 比較級..., the + 比較級...',
+        left: 'The more processed food you have,', right: 'the more hidden sugar you eat.',
+        keywords: ['The more', 'the more'],
+        zh: '你吃越多加工食品，就吃下越多隱藏的糖分。'
+      },
+      {
+        id: 'q29', lesson: 'L5', grammar: '雙重比較級：The + 比較級..., the + 比較級...',
+        left: 'The more sugar you eat,', right: 'the harder it is to stop.',
+        keywords: ['The more', 'the harder'],
+        zh: '你吃越多糖，就越難停下來。'
+      },
+      {
+        id: 'q30', lesson: 'L5', grammar: '雙重比較級：The + 比較級..., the + 比較級...',
+        left: 'The earlier you arrive,', right: 'the better seat you will get.',
+        keywords: ['The earlier', 'the better'],
+        zh: '你越早到達，就能得到越好的座位。'
+      },
+
+      // ==================== LESSON 6 ====================
+      {
+        id: 'q31', lesson: 'L6', grammar: '關係副詞：N + when / where + S + V',
+        left: 'I visit many places', right: 'where I can explore different cultures.',
+        keywords: ['places', 'where'],
+        zh: '我造訪許多能探索不同文化的地方。'
+      },
+      {
+        id: 'q32', lesson: 'L6', grammar: '關係副詞：N + when / where + S + V',
+        left: 'Do you remember the day', right: 'when we first met?',
+        keywords: ['day', 'when'],
+        zh: '你還記得我們初次見面的那一天嗎？'
+      },
+      {
+        id: 'q33', lesson: 'L6', grammar: '關係副詞：N + when / where + S + V',
+        left: 'The National Palace Museum is a place', right: 'where I often spend my weekends.',
+        keywords: ['place', 'where'],
+        zh: '國立故宮博物院是我常去度過週末的地方。'
+      },
+      {
+        id: 'q34', lesson: 'L6', grammar: 'wh- + to V 名詞片語',
+        left: 'Telling hotel companies', right: 'how to improve their services is a serious job.',
+        keywords: ['how to'],
+        zh: '告訴飯店業者如何改善服務是一份嚴肅的工作。'
+      },
+      {
+        id: 'q35', lesson: 'L6', grammar: 'wh- + to V 名詞片語',
+        left: 'Could you tell me', right: 'where to go for breakfast?',
+        keywords: ['where to'],
+        zh: '你可以告訴我去哪裡吃早餐嗎？'
+      },
+      {
+        id: 'q36', lesson: 'L6', grammar: 'wh- + to V 名詞片語',
+        left: 'Bill wants to cook dinner, but he doesn’t know', right: 'what to do.',
+        keywords: ['what to'],
+        zh: '比爾想煮晚餐，但他不知道該做什麼。'
+      }
+    ];
+
+    const PAIR_COLORS = [
+      { stroke: '#4f46e5', bg: '#eef2ff', border: '#818cf8', text: '#3730a3' },
+      { stroke: '#0d9488', bg: '#f0fdfa', border: '#5eead4', text: '#115e59' },
+      { stroke: '#d97706', bg: '#fffbeb', border: '#fcd34d', text: '#92400e' },
+      { stroke: '#e11d48', bg: '#fff1f2', border: '#fda4af', text: '#9f1239' },
+      { stroke: '#7c3aed', bg: '#f5f3ff', border: '#c4b5fd', text: '#5b21b6' },
+      { stroke: '#0284c7', bg: '#f0f9ff', border: '#7dd3fc', text: '#075985' }
+    ];
+
+    const CREATE_TASKS = {
+      'L1-1': {
+        prompt: 'Use "find / leave / keep + O + OC" to describe a daily-life situation.｜用 find / leave / keep + O + OC 描述一次你「發現某事物處於某狀態」或「保持某狀態」的生活經驗。',
+        starter: 'I found my room ... / Please keep the door ...',
+        check: (t) => /\b(find|found|leave|left|keep|kept)\b.+\b(\w+ing|\w+ed|open|closed|clean|warm|safe|free|alone|busy|ready|frozen|broken|messy|quiet|cold|hot|happy|sad|angry|awake|asleep|dark|bright|full|empty|neat|tidy|dirty|dry|wet)\b/i.test(t),
+        tip: 'Include find / leave / keep + Object + Complement (adj. / V-ing / Vpp).｜請包含 find / leave / keep 加上受詞與受詞補語（adj. / V-ing / Vpp）。'
+      },
+      'L1-2': {
+        prompt: 'Use "not only ... but (also) ..." to introduce two strengths of your favorite food, singer, sport, or gadget.｜用 not only ... but (also) ... 介紹你最喜歡的食物、歌手、運動或產品的兩個優點。',
+        starter: 'My favorite ... is not only ... but also ...',
+        check: (t) => /\bnot only\b.+\bbut\b/i.test(t),
+        tip: 'Use both "not only" and "but (also)" with parallel grammar.｜記得同時使用 not only ... 與 but (also) ...，並注意前後詞性對稱！'
+      },
+      'L2-1': {
+        prompt: 'Use a participle clause ("Main clause, V-ing / Vpp ...") to describe two things you do or feel after school.｜用「主要子句, V-ing / Vpp ...」（分詞構句）描述你在放學後或週末同時做的兩件事或感受。',
+        starter: 'I listened to music, feeling ... / She sat by the window, watching ...',
+        check: (t) => /,\s*(not\s+)?\w+(ing|ed|en|t)\b/i.test(t),
+        tip: 'Add a comma "," after the main clause, followed by V-ing or Vpp.｜請在主要子句後方加上逗號「,」，再接現在分詞 (V-ing) 或過去分詞 (Vpp)！'
+      },
+      'L2-2': {
+        prompt: 'Use "It is said / believed / reported that ..." to share a fun fact, legend, or news item.｜用 It is said / believed / reported that ... 寫一個你聽過的趣聞、傳說或新聞消息。',
+        starter: 'It is said that ...',
+        check: (t) => /\bit is (said|believed|reported) that\b/i.test(t),
+        tip: 'Start with "It is said / believed / reported that + S + V".｜開頭請使用「It is said / believed / reported that + 完整子句」。'
+      },
+      'L3-1': {
+        prompt: 'Use "(conj.) + V-ing / Vpp, S + V" (reduced adverb clause) to describe a school or travel moment.｜用「(連接詞) + V-ing / Vpp, S + V」（簡化副詞子句）描述一個你在學校或旅行中發生的情境。',
+        starter: 'When walking to school, I ... / Tired from work, he ...',
+        check: (t) => /^(when|while|after|before|since|if|although|once|not)?\s*\w+(ing|ed|en)\b.+,.+/i.test(t.trim()),
+        tip: 'Put the participle phrase first, add a comma ",", then the main clause with the same subject.｜請將分詞片語放在句首並加上逗號「,」，接著寫出相同主詞的主要子句！'
+      },
+      'L3-2': {
+        prompt: 'Use "wonder / ask / not sure + if / whether ..." to write about something you are uncertain about.｜用 wonder / ask / not sure + if / whether ... 寫一件你最近感到好奇或不確定的事情。',
+        starter: 'I am not sure whether ... / I wonder if ...',
+        check: (t) => /\b(if|whether)\b\s+\w+\s+\w+/i.test(t),
+        tip: 'Use "if" or "whether" followed by a full clause (S + V).｜請使用 if 或 whether 引導完整子句（主詞 + 動詞）。'
+      },
+      'L4-1': {
+        prompt: 'Use an indirect question ("Do you know / Can you tell me + wh- ...") to ask about school or daily life.｜用間接問句（Do you know / Can you tell me + wh- 疑問詞）問一個校園或生活問題。',
+        starter: "Can you tell me where ... / I don't know why ...",
+        check: (t) => /\b(know|tell|wonder|remember|explain|ask|idea)\b.+\b(what|where|when|why|who|how|which)\b/i.test(t),
+        tip: 'Start with a main clause (e.g. Do you know) + wh- word + statement word order.｜請先寫主要子句（如 Do you know），再接 wh- 疑問詞 + 直述句語序！'
+      },
+      'L4-2': {
+        prompt: 'Use "... so that + S + can / will ..." to explain the purpose of a goal you are working on.｜用 ... so that + S + can / will ... 說明你目前努力做某件事的目的（例如存錢、讀書、運動）。',
+        starter: 'I study hard every day so that I can ...',
+        check: (t) => /\bso that\b.+\b(can|could|will|would|may|might|won't|wouldn't)\b/i.test(t),
+        tip: 'Use "so that + S + can / will / could / would + VR".｜請使用「so that + 主詞 + can / will / could / would + 原形動詞」來表達目的。'
+      },
+      'L5-1': {
+        prompt: 'Use "No matter wh-" or "wh-ever" (e.g., No matter how / Whatever) to show your determination.｜用 No matter wh- 或 wh-ever（如 No matter how / Whatever）表達你對某件事的決心。',
+        starter: 'No matter how busy I am, I ... / Whatever happens, ...',
+        check: (t) => /\b(no matter (what|where|when|who|which|how)|whatever|wherever|whenever|whoever|whichever|however)\b/i.test(t),
+        tip: 'Use "No matter + wh-" or "wh-ever" to lead the adverb clause.｜請使用 No matter + wh- 疑問詞，或 wh-ever 引導副詞子句！'
+      },
+      'L5-2': {
+        prompt: 'Use a double comparative ("The + comp. ..., the + comp. ...") to share a life lesson or study tip.｜用「The + 比較級 ..., the + 比較級 ...」（雙重比較級）寫出一句你認同的生活道理或學習心得。',
+        starter: 'The more I practice English, the better ...',
+        check: (t) => /\bthe\s+(more|less|\w+er)\b.+,\s*the\s+(more|less|\w+er)\b/i.test(t),
+        tip: 'Start both clauses with "The + comparative" separated by a comma.｜請確保前後兩句都以「The + 比較級」開頭，中間用逗號隔開！'
+      },
+      'L6-1': {
+        prompt: 'Use a relative adverb ("place + where + S + V" or "time + when + S + V") to describe a favorite place or day.｜用關係副詞（地點 + where / 時間 + when）介紹你最喜歡的地方或難忘的日子。',
+        starter: 'Taiwan is a place where ... / I remember the day when ...',
+        check: (t) => /\b(where|when)\b\s+\w+\s+\w+/i.test(t),
+        tip: 'Follow a time/place noun with "when / where" + a complete clause.｜請在時間/地點名詞後方加上 when / where 與完整子句！'
+      },
+      'L6-2': {
+        prompt: 'Use "wh- + to V" (e.g., how to / what to / where to) to write about travel, cooking, or solving a problem.｜用「wh- + to V」（如 how to / what to / where to）寫一句關於旅遊、料理或解決問題的句子。',
+        starter: "I don't know how to ... / Can you tell me where to ...",
+        check: (t) => /\b(what|where|when|who|how|which)\b(\s+\w+)?\s+to\s+[a-z]+/i.test(t),
+        tip: 'Include "wh- word + to + base verb" (never use "why to V").｜請包含「疑問詞 + to + 原形動詞」（注意：why 不可接 to V）。'
+      }
+    };
+
+    const BOSS_NEWS_QUESTIONS = [
+      {
+        id: 'boss1',
+        lesson: 'L1',
+        type: 'cloze',
+        tag: '📰 2026 TAIWAN RESILIENCE｜L1 防災教育',
+        headline: '2026 全民防災韌性升級：即時警報與避難地圖 App',
+        grammar: 'S + keep/leave + O + OC & not only ... but also ...',
+        parts: [
+          'In 2026, Taiwan has expanded its disaster-preparedness training to keep citizens ',
+          ' and ready for emergencies. The updated emergency app ',
+          ' sends real-time earthquake warnings but also shows the nearest shelters on a map. Even during sudden power outages, these tools leave families feeling much safer.'
+        ],
+        answers: ['informed', 'not only'],
+        options: ['informed', 'informing', 'not only', 'either'],
+        fullSentence: 'In 2026, Taiwan has expanded its disaster-preparedness training to keep citizens informed and ready for emergencies. The updated emergency app not only sends real-time earthquake warnings but also shows the nearest shelters on a map. Even during sudden power outages, these tools leave families feeling much safer.',
+        zh: '2026 年，台灣擴大防災培訓，讓民眾在緊急時刻保持資訊暢通與充分準備。升級版的防災 App 不僅發送即時地震警報，也在地圖上顯示最近的避難所。即使在突然停電時，這些工具也能讓家庭感到安心許多。',
+        explain: '① keep + O + Vpp（informed 表被動「使民眾獲得資訊」）；② 與後半句 but also 搭配的對等連接詞為 not only。',
+        starter: 'A good emergency app not only ... but also ...'
+      },
+      {
+        id: 'boss2',
+        lesson: 'L2',
+        type: 'cloze',
+        tag: '📰 2026 GLOBAL BRANDS｜L2 商業行銷',
+        headline: '2026 台灣國際品牌價值創新高：結合 AI 創新與綠色永續',
+        grammar: 'It is reported that ... & 分詞構句（簡化對等子句）',
+        parts: [
+          '',
+          ' top Taiwanese tech brands reached record global value in 2026, ',
+          ' AI innovation with green sustainability. It is believed that a clear brand identity helps companies stand out, building long-term trust with international customers.'
+        ],
+        answers: ['It is reported that', 'combining'],
+        options: ['It is reported that', 'It reports that', 'combining', 'combined'],
+        fullSentence: 'It is reported that top Taiwanese tech brands reached record global value in 2026, combining AI innovation with green sustainability. It is believed that a clear brand identity helps companies stand out, building long-term trust with international customers.',
+        zh: '據報導，台灣頂尖科技品牌在 2026 年創下全球價值新高，將 AI 創新與綠色永續結合。一般相信，鮮明的品牌定位有助於企業脫穎而出，與國際顧客建立長期信任。',
+        explain: '①「據報導……」用虛主詞被動句型 It is reported that；② 主詞 brands 主動「結合」AI 與永續，簡化對等子句用現在分詞 combining。',
+        starter: 'It is believed that a great brand ...'
+      },
+      {
+        id: 'boss3',
+        lesson: 'L3',
+        type: 'cloze',
+        tag: '📰 2026 WARMTH IN WINTER｜L3 品德教育',
+        headline: '2026 歲末寒冬送暖：百位志工校園齊心打包 2,400 箱愛心福箱',
+        grammar: '分詞構句（簡化副詞子句）& if / whether 名詞子句',
+        parts: [
+          'Working together in a school hall in December 2026, over a hundred volunteers in Taiwan packed 2,400 gift boxes for families in need. ',
+          ' by their warmth, many neighbors stopped and asked ',
+          ' they could join the charity effort too. Sometimes people wonder if small acts of kindness can really make a difference, and this heartwarming event proves that they can.'
+        ],
+        answers: ['Touched', 'whether'],
+        options: ['Touched', 'Touching', 'whether', 'what'],
+        fullSentence: 'Working together in a school hall in December 2026, over a hundred volunteers in Taiwan packed 2,400 gift boxes for families in need. Touched by their warmth, many neighbors stopped and asked whether they could join the charity effort too. Sometimes people wonder if small acts of kindness can really make a difference, and this heartwarming event proves that they can.',
+        zh: '2026 年 12 月，台灣超過百位志工在一處校園禮堂齊心協力，為弱勢家庭打包了 2,400 箱愛心福箱。深受這份溫暖感動，許多鄰居也停下腳步詢問是否能一起加入這項公益行動。有時人們會納悶微小的善舉是否真能帶來改變，而這場暖心活動證明了它們確實可以。',
+        explain: '① 鄰居是「被感動（被動）」，副詞子句簡化為過去分詞 Touched；② 表「是否能加入」的 yes/no 名詞子句用 whether（或 if），不可用 what。',
+        starter: 'Touched by the volunteers, I believe whether ...'
+      },
+      {
+        id: 'boss4',
+        lesson: 'L4',
+        type: 'spotfix',
+        tag: '📰 2026 YOUTH LAW STATS｜L4 法治教育',
+        headline: '2026 台灣青少年犯罪統計：涉詐逾 34% 居冠，慎防高薪打工陷阱',
+        grammar: '間接問句：S + V + wh- (+ S) + V & so that',
+        segments: [
+          { text: 'According to 2026 police statistics in Taiwan, fraud has become the top crime among teenagers aged 12 to 17, making up over 34% of youth cases. Many students lured by "easy part-time jobs" online do not realize ', clickable: false },
+          { text: 'what serious legal trouble will they face', clickable: true, isBug: true },
+          { text: ' when lending out their bank accounts. Schools now hold regular legal workshops ', clickable: false },
+          { text: 'so that', clickable: true, isBug: false },
+          { text: ' teenagers can understand ', clickable: false },
+          { text: 'how criminal groups trap', clickable: true, isBug: false },
+          { text: ' young people and protect themselves.', clickable: false }
+        ],
+        fixOptions: [
+          { text: 'what serious legal trouble they will face', correct: true },
+          { text: 'what serious legal trouble do they face', correct: false },
+          { text: 'that serious legal trouble will they face', correct: false }
+        ],
+        fullSentence: 'According to 2026 police statistics in Taiwan, fraud has become the top crime among teenagers aged 12 to 17, making up over 34% of youth cases. Many students lured by "easy part-time jobs" online do not realize what serious legal trouble they will face when lending out their bank accounts. Schools now hold regular legal workshops so that teenagers can understand how criminal groups trap young people and protect themselves.',
+        zh: '根據 2026 年台灣警政統計，詐欺已成為 12 至 17 歲青少年的首要犯罪類型，占少年案件超過 34%。許多受到網路「輕鬆打工」誘惑的學生，並未意識到出借銀行帳戶會面臨多麼嚴重的法律麻煩。各校現正定期舉辦法治工作坊，以便青少年能了解犯罪集團如何設局誘騙年輕人並保護自己。',
+        explain: '間接問句（what 引導的名詞子句）必須使用「直述句語序（主詞 + 動詞）」，因此需將倒裝的 will they face 改為 they will face！',
+        starter: 'Teenagers should learn more about the law so that they can ...'
+      },
+      {
+        id: 'boss5',
+        lesson: 'L5',
+        type: 'spotfix',
+        tag: '📰 2026 FOOD SAFETY DAY｜L5 食品學問',
+        headline: '2026 世界食品安全日：低糖高蛋白與 10 秒看懂成分標示',
+        grammar: 'no matter wh- / wh-ever & 雙重比較級',
+        segments: [
+          { text: '', clickable: false },
+          { text: 'No matter how busy', clickable: true, isBug: false },
+          { text: ' modern consumers are in 2026, more people are choosing low-sugar and high-protein meals. On World Food Safety Day 2026, experts stressed that ', clickable: false },
+          { text: 'the more attention', clickable: true, isBug: false },
+          { text: ' we pay to food labels, ', clickable: false },
+          { text: 'better choices', clickable: true, isBug: true },
+          { text: ' we make for our health. Whatever snacks you buy at convenience stores, checking the ingredients takes only ten seconds.', clickable: false }
+        ],
+        fixOptions: [
+          { text: 'the better choices', correct: true },
+          { text: 'the best choices', correct: false },
+          { text: 'more better choices', correct: false }
+        ],
+        fullSentence: 'No matter how busy modern consumers are in 2026, more people are choosing low-sugar and high-protein meals. On World Food Safety Day 2026, experts stressed that the more attention we pay to food labels, the better choices we make for our health. Whatever snacks you buy at convenience stores, checking the ingredients takes only ten seconds.',
+        zh: '無論 2026 年的現代消費者有多忙碌，越來越多人選擇低糖與高蛋白餐點。在 2026 年世界食品安全日，專家強調我們越重視食品標籤，就越能為健康做出更好的選擇。無論你在超商買什麼零食，檢查成分表只需要十秒鐘。',
+        explain: '雙重比較級的固定結構為「The + 比較級 ..., the + 比較級 ...」，後半句缺少了定冠詞 the，應修正為 the better choices！',
+        starter: 'The more carefully we check food labels, the healthier ...'
+      },
+      {
+        id: 'boss6',
+        lesson: 'L6',
+        type: 'spotfix',
+        tag: '📰 2026 NEW CAREERS｜L6 多元職業',
+        headline: '2026 台灣旅宿深度轉型：新興職位「文旅官」帶路體驗在地文化',
+        grammar: '關係副詞：N + when / where + S + V & wh- + to V',
+        segments: [
+          { text: 'In 2026, travelers prefer boutique hotels ', clickable: false },
+          { text: 'where', clickable: true, isBug: false },
+          { text: ' they can enjoy unique local culture instead of just a fancy room. That is why some hotels in Taiwan now hire "cultural concierges" who show guests ', clickable: false },
+          { text: 'what to explore', clickable: true, isBug: false },
+          { text: ' and where to taste hidden local dishes. Even during the off-season ', clickable: false },
+          { text: 'where tourist numbers drop', clickable: true, isBug: true },
+          { text: ', creative experiences keep visitors coming back.', clickable: false }
+        ],
+        fixOptions: [
+          { text: 'when tourist numbers drop', correct: true },
+          { text: 'which tourist numbers drop', correct: false },
+          { text: 'why to drop tourist numbers', correct: false }
+        ],
+        fullSentence: 'In 2026, travelers prefer boutique hotels where they can enjoy unique local culture instead of just a fancy room. That is why some hotels in Taiwan now hire "cultural concierges" who show guests what to explore and where to taste hidden local dishes. Even during the off-season when tourist numbers drop, creative experiences keep visitors coming back.',
+        zh: '2026 年，旅客偏好能體驗獨特在地文化的精品飯店，而不只是奢華的房間。這正是為什麼台灣部分飯店現在聘請「文旅官」，向房客介紹該探索什麼、以及去哪裡品嚐隱藏版在地美食。即使在遊客人數減少的淡季，具創意的體驗仍能讓旅客回訪。',
+        explain: '先行詞 the off-season（淡季）表示「時間」，引導關係子句的關係副詞必須用 when，而不是表地點的 where！',
+        starter: 'Taiwan is a wonderful place where travelers can learn what to ...'
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 2. APPLICATION STATE
+     * =========================================================================
+     */
+    const state = {
+      currentLesson: 'ALL',
+      mode: 'sentence',          // 'sentence' | 'pattern' | 'reorder' | 'write' | 'boss'
+      writeSubMode: 'translate', // 'translate' | 'create'
+      pairsPerRound: 5,
+      roundItems: [],
+      leftCards: [],
+      rightCards: [],
+      selectedLeft: null,
+      selectedRight: null,
+      matchedIds: new Map(),
+      score: 0,
+      combo: 0,
+      attempts: 0,
+      correctCount: 0,
+      seconds: 0,
+      timerInterval: null,
+      soundEnabled: true,
+      ttsEnabled: true,
+      highlightKeywords: false,
+      lastMatchedSentence: '',
+      isDragging: false,
+      dragStartCardId: null,
+      dragStartSide: null,
+      dragLineEl: null,
+      activeIndex: 0,
+      reorderChunks: [],
+      reorderBank: [],
+      reorderSelected: [],
+      createItems: [],
+      createIndex: 0,
+      studentPortfolio: [],
+      isGAS: typeof google !== 'undefined' && !!(google.script && google.script.run),
+      gasEndpoint: 'https://script.google.com/macros/s/AKfycby74hBF0tb5aCwJmuBFXnRaELQe9YpPxhMmSu2LU5msBIUwBwZPHvjL-BjmRrnBBdUh/exec',
+      student: { className: '', seatNo: '', studentName: '' },
+      pendingGasAction: null,
+      scoreUploadedThisRound: false,
+      fontMode: 'iansui',
+      mistakes: new Map(),
+      isMistakeRetryRound: false,
+      localLeaderboardRecords: [],
+      questStamps: { sentence: false, pattern: false, reorder: false, boss: false },
+      teacherUnlocked: false,
+      bossQueue: [],
+      bossIndex: 0,
+      bossClozeSlots: [null, null],
+      bossStageCleared: false
+    };
+
+    const FONT_MODES = [
+      { key: 'iansui', className: 'font-iansui', label: '芫荽注音 / Iansui' },
+      { key: 'huninn', className: 'font-huninn', label: '粉圓注音 / Huninn' },
+      { key: 'nobpmf', className: 'font-nobpmf', label: '關閉注音 / No BPMF' }
+    ];
+
+    const MODE_LABELS = {
+      sentence: 'Sentence Match / 上下句連連看',
+      pattern: 'Grammar ID / 文法句型辨識',
+      reorder: 'Reordering / 句子重組',
+      write: 'Translation / 中譯英實戰',
+      boss: '🔥 2026 News Boss / 2026 時事終極關'
+    };
+
+    /**
+     * =========================================================================
+     * 3. AUDIO ENGINE (Tone.js) & SPEECH SYNTHESIS (Web Speech API)
+     * =========================================================================
+     */
+    let synth = null;
+
+    function initAudio() {
+      try {
+        if (!synth && window.Tone) {
+          synth = new Tone.PolySynth(Tone.Synth, {
+            oscillator: { type: 'triangle' },
+            envelope: { attack: 0.01, decay: 0.15, sustain: 0.08, release: 0.3 }
+          }).toDestination();
+          synth.volume.value = -8;
+        }
+        if (window.Tone && Tone.context.state !== 'running') {
+          Tone.start();
+        }
+      } catch (e) {}
+    }
+
+    function playSound(type) {
+      if (!state.soundEnabled) return;
+      initAudio();
+      if (!synth) return;
+      try {
+        const now = Tone.now();
+        if (type === 'select') {
+          synth.triggerAttackRelease('E5', '32n', now);
+        } else if (type === 'match') {
+          synth.triggerAttackRelease(['C5', 'E5', 'G5'], '16n', now);
+          synth.triggerAttackRelease('C6', '16n', now + 0.09);
+        } else if (type === 'error') {
+          synth.triggerAttackRelease(['E3', 'Eb3'], '16n', now);
+        } else if (type === 'victory') {
+          const notes = ['C5', 'E5', 'G5', 'C6'];
+          notes.forEach((n, i) => synth.triggerAttackRelease(n, '16n', now + i * 0.1));
+        }
+      } catch (e) {}
+    }
+
+    function speakEnglish(text) {
+      if (!('speechSynthesis' in window) || !text) return;
+      try {
+        window.speechSynthesis.cancel();
+        setTimeout(() => {
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'en-US';
+          utter.rate = 0.95;
+          window.speechSynthesis.speak(utter);
+        }, 40);
+      } catch (e) {}
+    }
+
+    /**
+     * =========================================================================
+     * 4. UTILITY HELPERS
+     * =========================================================================
+     */
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function applyKeywordHighlight(text, keywords) {
+      if (!state.highlightKeywords || !keywords || keywords.length === 0) {
+        return text;
+      }
+      const sorted = [...keywords].filter(Boolean).sort((a, b) => b.length - a.length);
+      if (sorted.length === 0) return text;
+      const pattern = sorted.map(kw => `\\b${escapeRegExp(kw)}\\b`).join('|');
+      const regex = new RegExp(`(${pattern})`, 'gi');
+      return text.replace(regex, '<mark class="bg-amber-200/80 text-amber-950 px-1 rounded font-bold">$1</mark>');
+    }
+
+    /**
+     * =========================================================================
+     * 5. ROUND INITIALIZATION
+     * =========================================================================
+     */
+    function startNewRound(customItems = null) {
+      clearInterval(state.timerInterval);
+      state.selectedLeft = null;
+      state.selectedRight = null;
+      state.matchedIds.clear();
+      state.mistakes.clear();
+      state.score = 0;
+      state.combo = 0;
+      state.attempts = 0;
+      state.correctCount = 0;
+      state.seconds = 0;
+      state.activeIndex = 0;
+      state.scoreUploadedThisRound = false;
+      state.isMistakeRetryRound = Array.isArray(customItems) && customItems.length > 0;
+
+      // Toggle workspace visibility based on Passive vs Active vs Boss mode
+      const isBossMode = (state.mode === 'boss');
+      const isActiveMode = (state.mode === 'reorder' || state.mode === 'write');
+      document.getElementById('matchingSection').classList.toggle('hidden', isActiveMode || isBossMode);
+      document.getElementById('activeSection').classList.toggle('hidden', !isActiveMode);
+      document.getElementById('bossSection').classList.toggle('hidden', !isBossMode);
+      document.getElementById('reorderView').classList.toggle('hidden', state.mode !== 'reorder');
+      document.getElementById('writeView').classList.toggle('hidden', state.mode !== 'write');
+
+      if (isBossMode) {
+        const missedIds = state.isMistakeRetryRound ? new Set(customItems.map(c => c.id)) : null;
+        state.bossQueue = missedIds
+          ? BOSS_NEWS_QUESTIONS.filter(b => missedIds.has(b.id))
+          : [...BOSS_NEWS_QUESTIONS];
+        if (state.bossQueue.length === 0) state.bossQueue = [...BOSS_NEWS_QUESTIONS];
+
+        state.roundItems = state.bossQueue.map(b => ({
+          id: b.id,
+          lesson: b.lesson,
+          grammar: b.grammar,
+          left: b.fullSentence,
+          right: '',
+          zh: b.zh
+        }));
+        state.bossIndex = 0;
+        loadBossStage();
+        updateHUD();
+        state.timerInterval = setInterval(() => {
+          state.seconds++;
+          document.getElementById('statTimer').textContent = formatTime(state.seconds);
+        }, 1000);
+        return;
+      }
+
+      if (state.isMistakeRetryRound) {
+        state.roundItems = shuffle([...customItems]);
+      } else {
+        let pool = state.currentLesson === 'ALL'
+          ? [...QUESTION_BANK]
+          : QUESTION_BANK.filter(q => q.lesson === state.currentLesson);
+
+        if (state.mode === 'pattern') {
+          const byGrammar = new Map();
+          shuffle(pool).forEach(item => {
+            if (!byGrammar.has(item.grammar)) {
+              byGrammar.set(item.grammar, item);
+            }
+          });
+          const uniqueGrammarItems = Array.from(byGrammar.values());
+          const count = Math.min(state.pairsPerRound, uniqueGrammarItems.length);
+          state.roundItems = uniqueGrammarItems.slice(0, count);
+        } else {
+          const count = Math.min(state.pairsPerRound, pool.length);
+          state.roundItems = shuffle(pool).slice(0, count);
+        }
+      }
+
+      state.createItems = state.currentLesson === 'ALL'
+        ? [...GRAMMAR_SUMMARY]
+        : GRAMMAR_SUMMARY.filter(g => g.lesson === state.currentLesson);
+      state.createIndex = 0;
+
+      if (isActiveMode) {
+        if (state.mode === 'reorder') {
+          loadReorderQuestion();
+        } else {
+          renderWriteView();
+        }
+        updateHUD();
+        state.timerInterval = setInterval(() => {
+          state.seconds++;
+          document.getElementById('statTimer').textContent = formatTime(state.seconds);
+        }, 1000);
+        return;
+      }
+
+      // Passive matching setup
+      state.leftCards = shuffle(state.roundItems);
+      state.rightCards = shuffle(state.roundItems);
+
+      if (state.rightCards.length > 2) {
+        let allSame = state.leftCards.every((item, idx) => item.id === state.rightCards[idx].id);
+        if (allSame) {
+          state.rightCards.push(state.rightCards.shift());
+        }
+      }
+
+      document.getElementById('leftColTitle').textContent =
+        state.mode === 'sentence' ? 'First Half / 前半句（起點）' : 'Grammar Pattern / 核心文法句型（公式）';
+      document.getElementById('rightColTitle').textContent =
+        state.mode === 'sentence' ? 'Second Half / 後半句（配對）' : 'Textbook Example / 課本經典例句（配對）';
+
+      setFeedback(
+        '💡',
+        state.mode === 'sentence'
+          ? 'Click a left card, then its matching right card!｜點選左側「前半句」，再點選右側「後半句」完成連線！'
+          : 'Match each grammar formula on the left to its example on the right!｜點選左側「文法句型公式」，再找出右側對應的「課本例句」！',
+        'You can also drag from left to right to draw a line.｜也可以直接用滑鼠或手指從左側卡片拖曳畫線到右側。',
+        'indigo'
+      );
+      document.getElementById('btnReplaySpeech').classList.add('hidden');
+
+      renderBoard();
+      updateHUD();
+      drawAllLines();
+
+      state.timerInterval = setInterval(() => {
+        state.seconds++;
+        document.getElementById('statTimer').textContent = formatTime(state.seconds);
+      }, 1000);
+    }
+
+    /**
+     * =========================================================================
+     * 6. RENDERING UI (Lesson Tabs, Board Cards, SVG Lines)
+     * =========================================================================
+     */
+    function renderLessonTabs() {
+      const container = document.getElementById('lessonTabs');
+      container.innerHTML = '';
+      LESSONS.forEach(ls => {
+        const active = state.currentLesson === ls.id;
+        const btn = document.createElement('button');
+        btn.className = `px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition active:scale-95 border ${
+          active
+            ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+            : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-indigo-50 hover:text-indigo-700'
+        }`;
+        btn.textContent = ls.label;
+        btn.addEventListener('click', () => {
+          state.currentLesson = ls.id;
+          renderLessonTabs();
+          startNewRound();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderBoard() {
+      const leftCol = document.getElementById('leftColumn');
+      const rightCol = document.getElementById('rightColumn');
+      leftCol.innerHTML = '';
+      rightCol.innerHTML = '';
+
+      state.leftCards.forEach((item, idx) => {
+        leftCol.appendChild(createCardElement(item, 'left', idx));
+      });
+      state.rightCards.forEach((item, idx) => {
+        rightCol.appendChild(createCardElement(item, 'right', idx));
+      });
+    }
+
+    function createCardElement(item, side, idx) {
+      const isMatched = state.matchedIds.has(item.id);
+      const colorObj = isMatched ? PAIR_COLORS[state.matchedIds.get(item.id) % PAIR_COLORS.length] : null;
+      const isSelected = (side === 'left' && state.selectedLeft === item.id) ||
+                         (side === 'right' && state.selectedRight === item.id);
+
+      const card = document.createElement('div');
+      card.dataset.id = item.id;
+      card.dataset.side = side;
+
+      card.className = `match-card relative rounded-2xl border-2 p-3 sm:p-4 cursor-pointer flex items-center justify-between gap-2 bg-white shadow-sm min-h-[72px] sm:min-h-[80px] ${
+        isMatched ? 'matched cursor-default' : 'border-slate-200 hover:border-indigo-300'
+      } ${isSelected ? 'selected' : ''}`;
+
+      if (isMatched && colorObj) {
+        card.style.backgroundColor = colorObj.bg;
+        card.style.borderColor = colorObj.border;
+      }
+
+      let mainHTML = '';
+      const badgeText = item.lesson;
+
+      if (state.mode === 'sentence') {
+        const rawText = side === 'left' ? item.left : item.right;
+        mainHTML = applyKeywordHighlight(rawText, item.keywords);
+      } else {
+        if (side === 'left') {
+          mainHTML = `<span class="font-extrabold text-indigo-800">${item.grammar}</span>`;
+        } else {
+          const fullSentence = `${item.left} ${item.right}`;
+          mainHTML = applyKeywordHighlight(fullSentence, item.keywords);
+        }
+      }
+
+      const dotColor = isMatched && colorObj ? colorObj.stroke : (isSelected ? '#4f46e5' : '#cbd5e1');
+      const dotPositionClass = side === 'left' ? '-right-2.5' : '-left-2.5';
+
+      card.innerHTML = `
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-1.5 mb-1">
+            <span class="inline-block px-1.5 py-0.5 rounded-md text-[10px] font-extrabold tracking-wide ${
+              isMatched ? 'bg-white/80 text-slate-700' : 'bg-slate-100 text-slate-500'
+            }">${side === 'left' ? badgeText : String.fromCharCode(65 + idx)}</span>
+            ${isMatched ? '<span class="text-[11px] font-bold text-emerald-600">✓ Matched / 已連線</span>' : ''}
+          </div>
+          <p class="text-xs sm:text-[15px] font-semibold leading-snug text-slate-800 break-words">
+            ${mainHTML}
+          </p>
+        </div>
+        <span class="anchor-dot absolute top-1/2 -translate-y-1/2 ${dotPositionClass} w-4 h-4 rounded-full border-2 border-white shadow-sm transition-transform"
+              style="background-color: ${dotColor};"></span>
+      `;
+
+      card.addEventListener('click', () => handleCardClick(item.id, side));
+      card.addEventListener('pointerdown', (e) => handlePointerDown(e, item.id, side));
+      return card;
+    }
+
+    /**
+     * =========================================================================
+     * 7. INTERACTION LOGIC (Click-to-Connect & Drag-to-Connect)
+     * =========================================================================
+     */
+    function handleCardClick(id, side) {
+      if (state.matchedIds.has(id)) {
+        const item = state.roundItems.find(q => q.id === id);
+        if (item) {
+          const full = `${item.left} ${item.right}`;
+          speakEnglish(full);
+          setFeedback('🔊', `${item.lesson}｜${item.grammar}`, `${full} — ${item.zh}`, 'emerald');
+        }
+        return;
+      }
+
+      document.querySelectorAll('.hint-pulse').forEach(el => el.classList.remove('hint-pulse'));
+
+      if (side === 'left') {
+        state.selectedLeft = (state.selectedLeft === id) ? null : id;
+        playSound('select');
+      } else {
+        state.selectedRight = (state.selectedRight === id) ? null : id;
+        playSound('select');
+      }
+
+      refreshCardSelectionStyles();
+
+      if (state.selectedLeft && state.selectedRight) {
+        evaluateMatch(state.selectedLeft, state.selectedRight);
+      }
+    }
+
+    function refreshCardSelectionStyles() {
+      document.querySelectorAll('.match-card').forEach(card => {
+        const id = card.dataset.id;
+        const side = card.dataset.side;
+        if (state.matchedIds.has(id)) return;
+        const isSelected = (side === 'left' && state.selectedLeft === id) ||
+                           (side === 'right' && state.selectedRight === id);
+        card.classList.toggle('selected', isSelected);
+        const dot = card.querySelector('.anchor-dot');
+        if (dot) dot.style.backgroundColor = isSelected ? '#4f46e5' : '#cbd5e1';
+      });
+    }
+
+    function handlePointerDown(e, id, side) {
+      if (state.matchedIds.has(id)) return;
+      state.isDragging = true;
+      state.dragStartCardId = id;
+      state.dragStartSide = side;
+
+      const svg = document.getElementById('svgOverlay');
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      line.setAttribute('fill', 'none');
+      line.setAttribute('stroke', '#6366f1');
+      line.setAttribute('stroke-width', '3.5');
+      line.setAttribute('stroke-dasharray', '6 6');
+      line.setAttribute('stroke-linecap', 'round');
+      svg.appendChild(line);
+      state.dragLineEl = line;
+    }
+
+    window.addEventListener('pointermove', (e) => {
+      if (!state.isDragging || !state.dragLineEl) return;
+      const boardRect = document.getElementById('boardContainer').getBoundingClientRect();
+      const startCard = document.querySelector(`.match-card[data-side="${state.dragStartSide}"][data-id="${state.dragStartCardId}"]`);
+      if (!startCard) return;
+
+      const startPt = getAnchorPoint(startCard, state.dragStartSide, boardRect);
+      const endX = e.clientX - boardRect.left;
+      const endY = e.clientY - boardRect.top;
+
+      const d = buildBezierPath(startPt.x, startPt.y, endX, endY);
+      state.dragLineEl.setAttribute('d', d);
+    });
+
+    window.addEventListener('pointercancel', () => {
+      state.isDragging = false;
+      if (state.dragLineEl) {
+        state.dragLineEl.remove();
+        state.dragLineEl = null;
+      }
+      state.dragStartCardId = null;
+      state.dragStartSide = null;
+    });
+
+    window.addEventListener('pointerup', (e) => {
+      if (!state.isDragging) return;
+      state.isDragging = false;
+
+      if (state.dragLineEl) {
+        state.dragLineEl.remove();
+        state.dragLineEl = null;
+      }
+
+      const targetEl = document.elementFromPoint(e.clientX, e.clientY);
+      const targetCard = targetEl ? targetEl.closest('.match-card') : null;
+      if (targetCard) {
+        const targetId = targetCard.dataset.id;
+        const targetSide = targetCard.dataset.side;
+        if (targetSide !== state.dragStartSide && !state.matchedIds.has(targetId)) {
+          const leftId = state.dragStartSide === 'left' ? state.dragStartCardId : targetId;
+          const rightId = state.dragStartSide === 'right' ? state.dragStartCardId : targetId;
+          state.selectedLeft = leftId;
+          state.selectedRight = rightId;
+          evaluateMatch(leftId, rightId);
+        }
+      }
+      state.dragStartCardId = null;
+      state.dragStartSide = null;
+    });
+
+    /**
+     * =========================================================================
+     * 8. MATCH EVALUATION & FEEDBACK
+     * =========================================================================
+     */
+    function recordMistake(item, note = '') {
+      if (!item) return;
+      if (!state.mistakes.has(item.id)) {
+        state.mistakes.set(item.id, { item, count: 0, notes: [] });
+      }
+      const entry = state.mistakes.get(item.id);
+      entry.count++;
+      if (note && !entry.notes.includes(note)) {
+        entry.notes.push(note);
+      }
+    }
+
+    function evaluateMatch(leftId, rightId) {
+      state.attempts++;
+      const leftCard = document.querySelector(`.match-card[data-side="left"][data-id="${leftId}"]`);
+      const rightCard = document.querySelector(`.match-card[data-side="right"][data-id="${rightId}"]`);
+
+      if (leftId === rightId) {
+        const colorIdx = state.matchedIds.size;
+        state.matchedIds.set(leftId, colorIdx);
+        state.correctCount++;
+        state.combo++;
+        const points = 100 + (state.combo > 1 ? (state.combo - 1) * 20 : 0);
+        state.score += points;
+
+        state.selectedLeft = null;
+        state.selectedRight = null;
+
+        playSound('match');
+
+        const item = state.roundItems.find(q => q.id === leftId);
+        const fullSentence = `${item.left} ${item.right}`;
+        state.lastMatchedSentence = fullSentence;
+
+        if (state.ttsEnabled) {
+          speakEnglish(fullSentence);
+        }
+
+        setFeedback(
+          '🎉',
+          `Correct! +${points} pts｜答對了！${item.lesson}【${item.grammar}】`,
+          `${fullSentence}（${item.zh}）`,
+          'emerald'
+        );
+        document.getElementById('btnReplaySpeech').classList.remove('hidden');
+
+        renderBoard();
+        const newLeft = document.querySelector(`.match-card[data-side="left"][data-id="${leftId}"]`);
+        const newRight = document.querySelector(`.match-card[data-side="right"][data-id="${rightId}"]`);
+        if (newLeft) newLeft.classList.add('pop-match');
+        if (newRight) newRight.classList.add('pop-match');
+
+        updateHUD();
+        drawAllLines(leftId);
+
+        if (state.matchedIds.size === state.roundItems.length) {
+          clearInterval(state.timerInterval);
+          setTimeout(showVictoryModal, 650);
+        }
+      } else {
+        const leftItem = state.roundItems.find(q => q.id === leftId);
+        const rightItem = state.roundItems.find(q => q.id === rightId);
+        if (leftItem) {
+          const wrongPreview = rightItem
+            ? (state.mode === 'sentence' ? `Mis-matched with / 誤連至：「${rightItem.right}」` : `Mis-matched with / 誤連例句：「${rightItem.left} ${rightItem.right}」`)
+            : '';
+          recordMistake(leftItem, wrongPreview);
+        }
+
+        state.combo = 0;
+        playSound('error');
+
+        if (leftCard) leftCard.classList.add('shake-error');
+        if (rightCard) rightCard.classList.add('shake-error');
+
+        setFeedback(
+          '🤔',
+          'Not quite! Try again.｜再想想看喔！這兩句配起來不太通順。',
+          'Check conjunctions, participles (V-ing/Vpp), or verb tense—or click "Hint".｜觀察連接詞、分詞或時態，也可點「提示一組」。',
+          'rose'
+        );
+
+        state.selectedLeft = null;
+        state.selectedRight = null;
+        updateHUD();
+
+        setTimeout(() => {
+          if (leftCard) leftCard.classList.remove('shake-error', 'selected');
+          if (rightCard) rightCard.classList.remove('shake-error', 'selected');
+          refreshCardSelectionStyles();
+        }, 450);
+      }
+    }
+
+    function setFeedback(icon, title, sub, tone = 'indigo') {
+      const banner = document.getElementById('feedbackBanner');
+      const gradients = {
+        indigo: 'from-indigo-600 to-violet-600',
+        emerald: 'from-emerald-600 to-teal-600',
+        rose: 'from-rose-500 to-pink-600'
+      };
+      banner.className = `rounded-2xl bg-gradient-to-r ${gradients[tone] || gradients.indigo} text-white px-4 py-3 shadow-md flex items-center justify-between gap-3 min-h-[60px] transition-all`;
+      document.getElementById('feedbackIcon').textContent = icon;
+      document.getElementById('feedbackTitle').textContent = title;
+      document.getElementById('feedbackSub').textContent = sub;
+    }
+
+    function updateHUD() {
+      const progressNum = (state.mode === 'reorder' || state.mode === 'write' || state.mode === 'boss')
+        ? state.correctCount
+        : state.matchedIds.size;
+      document.getElementById('statProgress').textContent = `${progressNum} / ${state.roundItems.length}`;
+      document.getElementById('statScore').textContent = state.score;
+      document.getElementById('statCombo').textContent = state.combo;
+      document.getElementById('statTimer').textContent = formatTime(state.seconds);
+    }
+
+    /**
+     * =========================================================================
+     * 8.2 CLASSROOM QUEST PASSPORT & 2026 NEWS BOSS STAGE ENGINE
+     * =========================================================================
+     */
+    function loadQuestProgress() {
+      try {
+        const saved = localStorage.getItem('hanlin_b3_quest');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state.questStamps = { ...state.questStamps, ...(parsed.stamps || {}) };
+          state.teacherUnlocked = !!parsed.teacherUnlocked;
+        }
+      } catch (e) {}
+    }
+
+    function saveQuestProgress() {
+      try {
+        localStorage.setItem('hanlin_b3_quest', JSON.stringify({
+          stamps: state.questStamps,
+          teacherUnlocked: state.teacherUnlocked
+        }));
+      } catch (e) {}
+    }
+
+    function isBossUnlocked() {
+      return state.teacherUnlocked || (
+        state.questStamps.sentence && state.questStamps.pattern && state.questStamps.reorder
+      );
+    }
+
+    function markQuestStamp(modeKey) {
+      if (!['sentence', 'pattern', 'reorder', 'boss'].includes(modeKey)) return;
+      const wasUnlocked = isBossUnlocked();
+      state.questStamps[modeKey] = true;
+      saveQuestProgress();
+      renderQuestBar();
+      if (!wasUnlocked && isBossUnlocked() && modeKey !== 'boss') {
+        showToast('🎉 Boss Stage Unlocked! Ready for 2026 News Challenge!｜已解鎖「2026 時事終極關」！', 'amber');
+      }
+    }
+
+    function renderQuestBar() {
+      const setStampUI = (id, done, label) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = done ? `✅ ${label}` : label;
+        el.className = done
+          ? 'px-2.5 py-1 rounded-xl text-xs font-extrabold border border-emerald-300 bg-emerald-50 text-emerald-700 transition'
+          : 'px-2.5 py-1 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-500 transition';
+      };
+
+      setStampUI('stampSentence', state.questStamps.sentence, '1. 🔗 連連看');
+      setStampUI('stampPattern', state.questStamps.pattern, '2. 🧩 文法辨識');
+      setStampUI('stampReorder', state.questStamps.reorder, '3. 🧱 句子重組');
+
+      const unlocked = isBossUnlocked();
+      const bossStamp = document.getElementById('stampBoss');
+      if (state.questStamps.boss) {
+        bossStamp.textContent = '🏆 4. 2026 時事特派員';
+        bossStamp.className = 'px-2.5 py-1 rounded-xl text-xs font-black border border-amber-400 bg-gradient-to-r from-amber-400 to-orange-400 text-white shadow-sm transition';
+      } else if (unlocked) {
+        bossStamp.textContent = '🔥 4. 2026 時事 Boss (GO!)';
+        bossStamp.className = 'px-2.5 py-1 rounded-xl text-xs font-black border border-rose-400 bg-gradient-to-r from-amber-500 to-rose-500 text-white shadow-sm animate-pulse transition';
+      } else {
+        bossStamp.textContent = '🔒 4. 🔥 2026 時事 Boss';
+        bossStamp.className = 'px-2.5 py-1 rounded-xl text-xs font-extrabold border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 transition';
+      }
+
+      const doneCount = ['sentence', 'pattern', 'reorder'].filter(k => state.questStamps[k]).length;
+      const tierEl = document.getElementById('questTierBadge');
+      if (state.questStamps.boss) {
+        tierEl.textContent = '🥇 Gold Correspondent / 金牌時事特派員';
+        tierEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-black bg-amber-100 text-amber-800 border border-amber-300';
+      } else if (doneCount === 3) {
+        tierEl.textContent = '🥈 Silver / 銀牌達標・可挑戰 Boss';
+        tierEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-100 text-indigo-700';
+      } else if (doneCount >= 2) {
+        tierEl.textContent = '🥉 Bronze / 銅牌達標';
+        tierEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-700';
+      } else {
+        tierEl.textContent = `🎯 ${doneCount}/3 Stamps / 集章中`;
+        tierEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-100 text-slate-600';
+      }
+
+      const unlockBtn = document.getElementById('btnTeacherUnlock');
+      unlockBtn.textContent = state.teacherUnlocked ? '🔓 Unlocked / 已解鎖' : '🔓 Unlock / 教師解鎖';
+    }
+
+    function loadBossStage() {
+      const mainWrap = document.getElementById('bossMainChallenge');
+      const bonusWrap = document.getElementById('bossBonusView');
+
+      if (state.bossIndex >= state.bossQueue.length) {
+        mainWrap.classList.add('hidden');
+        bonusWrap.classList.remove('hidden');
+        document.getElementById('bossStageBadge').textContent = 'Bonus Stage / 加分彩蛋';
+        document.getElementById('bossTypeBadge').textContent = '🎙️ One-Sentence Comment / 時事一句評';
+        document.getElementById('btnBossSpeak').classList.add('hidden');
+        document.getElementById('btnBossToggleZh').classList.add('hidden');
+
+        const sel = document.getElementById('bossBonusTopic');
+        sel.innerHTML = BOSS_NEWS_QUESTIONS.map((q, i) =>
+          `<option value="${i}">${q.lesson}｜${q.headline} (${q.grammar})</option>`
+        ).join('');
+        document.getElementById('bossBonusInput').value = '';
+        document.getElementById('bossBonusMsg').classList.add('hidden');
+
+        setFeedback(
+          '🎙️',
+          'All 2026 News Cases Cleared! Try the +150 Bonus Comment!｜2026 時事全數通關！挑戰「時事一句評」拿 +150 加分！',
+          'Or click "Skip & View Report" to finish immediately.｜若時間不夠，也可直接略過看總報告。',
+          'emerald'
+        );
+        return;
+      }
+
+      mainWrap.classList.remove('hidden');
+      bonusWrap.classList.add('hidden');
+      document.getElementById('btnBossSpeak').classList.remove('hidden');
+      document.getElementById('btnBossToggleZh').classList.remove('hidden');
+
+      const q = state.bossQueue[state.bossIndex];
+      state.bossStageCleared = false;
+      state.bossClozeSlots = [null, null];
+
+      document.getElementById('bossStageBadge').textContent = `Stage ${state.bossIndex + 1} / ${state.bossQueue.length}`;
+      document.getElementById('bossTypeBadge').textContent = q.type === 'cloze'
+        ? '🗞️ News Cloze / 時事句型完形填空'
+        : '🕵️ Spot & Fix / 新聞編輯抓錯';
+      document.getElementById('bossNewsTag').textContent = q.tag;
+      document.getElementById('bossGrammarBadge').textContent = q.grammar;
+      document.getElementById('bossHeadline').textContent = q.headline;
+      document.getElementById('bossZhBox').textContent = `📖 中文新聞導讀：${q.zh}`;
+      document.getElementById('bossZhBox').classList.add('hidden');
+      document.getElementById('bossExplainBox').classList.add('hidden');
+      document.getElementById('bossFixWrap').classList.add('hidden');
+      document.getElementById('btnBossNext').classList.add('hidden');
+      document.getElementById('btnReplaySpeech').classList.add('hidden');
+
+      if (q.type === 'cloze') {
+        document.getElementById('bossInstruction').textContent =
+          '🗞️ Fill in blanks ① & ② with the correct grammar chunks.｜請點擊下方詞塊，完成這則 2026 時事報導的空格 ① 與 ②：';
+        document.getElementById('bossClozeBankWrap').classList.remove('hidden');
+        document.getElementById('btnBossClear').classList.remove('hidden');
+        document.getElementById('btnBossCheck').classList.remove('hidden');
+        renderBossCloze(q);
+      } else {
+        document.getElementById('bossInstruction').textContent =
+          '🕵️ Find the 1 grammar bug among the underlined phrases and click it!｜新聞稿中藏了 1 處文法錯誤，請點擊有錯的底線片段並修正：';
+        document.getElementById('bossClozeBankWrap').classList.add('hidden');
+        document.getElementById('btnBossClear').classList.add('hidden');
+        document.getElementById('btnBossCheck').classList.add('hidden');
+        renderBossSpotFix(q);
+      }
+
+      setFeedback(
+        '🔥',
+        `2026 News Boss (${state.bossIndex + 1}/${state.bossQueue.length})｜${q.lesson} ${q.headline}`,
+        `Target Grammar / 核心句型：${q.grammar}`,
+        'indigo'
+      );
+    }
+
+    function renderBossCloze(q) {
+      const passageEl = document.getElementById('bossPassageArea');
+      passageEl.innerHTML = '';
+
+      const makeBlankBtn = (slotIdx) => {
+        const val = state.bossClozeSlots[slotIdx];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = val
+          ? 'inline-flex items-center px-3 py-0.5 mx-1 rounded-xl bg-indigo-600 text-white font-extrabold text-sm sm:text-base shadow-sm hover:bg-indigo-700 transition align-baseline'
+          : 'inline-flex items-center px-3 py-0.5 mx-1 rounded-xl border-2 border-dashed border-amber-400 bg-amber-50 text-amber-800 font-extrabold text-sm sm:text-base align-baseline';
+        btn.textContent = val ? `${slotIdx === 0 ? '①' : '②'} ${val}` : (slotIdx === 0 ? '① _____' : '② _____');
+        btn.addEventListener('click', () => {
+          if (state.bossStageCleared || !val) return;
+          playSound('select');
+          state.bossClozeSlots[slotIdx] = null;
+          renderBossCloze(q);
+        });
+        return btn;
+      };
+
+      passageEl.appendChild(document.createTextNode(q.parts[0]));
+      passageEl.appendChild(makeBlankBtn(0));
+      passageEl.appendChild(document.createTextNode(q.parts[1]));
+      passageEl.appendChild(makeBlankBtn(1));
+      passageEl.appendChild(document.createTextNode(q.parts[2]));
+
+      const bankEl = document.getElementById('bossClozeBank');
+      bankEl.innerHTML = '';
+      q.options.forEach(opt => {
+        const isUsed = state.bossClozeSlots.includes(opt);
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.disabled = isUsed || state.bossStageCleared;
+        chip.className = isUsed
+          ? 'px-4 py-2 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 font-bold text-sm cursor-not-allowed'
+          : 'px-4 py-2 rounded-xl bg-white border-2 border-indigo-200 hover:border-indigo-500 text-indigo-800 font-extrabold text-sm shadow-sm active:scale-95 transition';
+        chip.textContent = opt;
+        chip.addEventListener('click', () => {
+          if (state.bossStageCleared) return;
+          const emptyIdx = state.bossClozeSlots.indexOf(null);
+          if (emptyIdx === -1) return;
+          playSound('select');
+          state.bossClozeSlots[emptyIdx] = opt;
+          renderBossCloze(q);
+        });
+        bankEl.appendChild(chip);
+      });
+    }
+
+    function checkBossCloze() {
+      const q = state.bossQueue[state.bossIndex];
+      if (!q || state.bossStageCleared) return;
+      if (state.bossClozeSlots.includes(null)) {
+        showToast('Please fill both blanks ① and ② first!｜請先填滿空格 ① 與 ②！', 'amber');
+        return;
+      }
+
+      state.attempts++;
+      const isCorrect = state.bossClozeSlots[0] === q.answers[0] && state.bossClozeSlots[1] === q.answers[1];
+      const explainBox = document.getElementById('bossExplainBox');
+      explainBox.classList.remove('hidden');
+
+      if (isCorrect) {
+        state.bossStageCleared = true;
+        state.correctCount++;
+        state.combo++;
+        const pts = 200 + (state.combo > 1 ? (state.combo - 1) * 30 : 0);
+        state.score += pts;
+        state.lastMatchedSentence = q.fullSentence;
+        playSound('match');
+        if (state.ttsEnabled) speakEnglish(q.fullSentence);
+
+        explainBox.className = 'rounded-2xl p-4 border border-emerald-200 bg-emerald-50 text-emerald-900 text-xs sm:text-sm space-y-1.5 leading-relaxed';
+        explainBox.innerHTML = `
+          <div class="font-black text-sm sm:text-base">✅ Headline Approved! (+${pts} pts)｜完美過關！</div>
+          <div><span class="font-extrabold">💡 Grammar Note / 文法解析：</span>${q.explain}</div>
+          <div class="text-slate-600"><span class="font-bold">🌐 中文：</span>${q.zh}</div>
+        `;
+        document.getElementById('btnBossCheck').classList.add('hidden');
+        document.getElementById('btnBossClear').classList.add('hidden');
+        document.getElementById('btnBossNext').classList.remove('hidden');
+        document.getElementById('btnBossNext').textContent =
+          state.bossIndex + 1 >= state.bossQueue.length ? 'Go to Bonus Comment / 前往加分彩蛋 🎙️' : 'Next News / 下一則時事 →';
+        document.getElementById('btnReplaySpeech').classList.remove('hidden');
+        setFeedback('🎉', `Boss Stage ${state.bossIndex + 1} Cleared! +${pts} pts｜時事填空成功！`, q.grammar, 'emerald');
+        renderBossCloze(q);
+        updateHUD();
+      } else {
+        const roundItem = state.roundItems[state.bossIndex];
+        recordMistake(roundItem, `Your blanks / 誤填：① ${state.bossClozeSlots[0]} / ② ${state.bossClozeSlots[1]}`);
+        state.combo = 0;
+        playSound('error');
+        explainBox.className = 'rounded-2xl p-4 border border-rose-200 bg-rose-50 text-rose-800 text-xs sm:text-sm space-y-1';
+        explainBox.innerHTML = `<div class="font-extrabold">❌ Not quite! Check active/passive participles or conjunction pairs and try again!｜再檢查看看主動/被動分詞或連接詞搭配，點擊空格即可清除重選！</div>`;
+        updateHUD();
+      }
+    }
+
+    function renderBossSpotFix(q) {
+      const passageEl = document.getElementById('bossPassageArea');
+      passageEl.innerHTML = '';
+
+      q.segments.forEach((seg, idx) => {
+        if (!seg.clickable) {
+          passageEl.appendChild(document.createTextNode(seg.text));
+          return;
+        }
+        const span = document.createElement('button');
+        span.type = 'button';
+        span.dataset.segIdx = idx;
+        span.className = 'inline px-2 py-0.5 mx-0.5 rounded-lg border-b-2 border-indigo-400 bg-indigo-50/80 hover:bg-amber-100 hover:border-amber-500 text-indigo-900 font-extrabold transition cursor-pointer';
+        span.textContent = seg.text;
+        span.addEventListener('click', () => {
+          if (state.bossStageCleared) return;
+          if (seg.isBug) {
+            playSound('select');
+            span.className = 'inline px-2 py-0.5 mx-0.5 rounded-lg border-2 border-rose-500 bg-rose-100 text-rose-900 font-black';
+            showBossFixOptions(q, span);
+          } else {
+            state.attempts++;
+            state.combo = 0;
+            playSound('error');
+            const roundItem = state.roundItems[state.bossIndex];
+            recordMistake(roundItem, `Clicked correct phrase / 誤點正確片段：「${seg.text}」`);
+            span.classList.add('shake-error');
+            setTimeout(() => span.classList.remove('shake-error'), 450);
+            setFeedback('🤔', `"${seg.text}" is grammatically correct!｜「${seg.text}」是正確的喔！`, 'Look at another underlined phrase to spot the grammar trap!｜換看看另一個底線片段哪裡有文法陷阱！', 'rose');
+            updateHUD();
+          }
+        });
+        passageEl.appendChild(span);
+      });
+    }
+
+    function showBossFixOptions(q, bugSpan) {
+      const wrap = document.getElementById('bossFixWrap');
+      const optContainer = document.getElementById('bossFixOptions');
+      wrap.classList.remove('hidden');
+      optContainer.innerHTML = '';
+
+      shuffle(q.fixOptions).forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'px-3.5 py-2.5 rounded-xl bg-white border-2 border-amber-300 hover:border-indigo-500 text-slate-800 font-bold text-xs sm:text-sm shadow-sm active:scale-95 transition text-left';
+        btn.textContent = opt.text;
+        btn.addEventListener('click', () => {
+          if (state.bossStageCleared) return;
+          state.attempts++;
+          const explainBox = document.getElementById('bossExplainBox');
+          explainBox.classList.remove('hidden');
+
+          if (opt.correct) {
+            state.bossStageCleared = true;
+            state.correctCount++;
+            state.combo++;
+            const pts = 200 + (state.combo > 1 ? (state.combo - 1) * 30 : 0);
+            state.score += pts;
+            state.lastMatchedSentence = q.fullSentence;
+            playSound('match');
+            if (state.ttsEnabled) speakEnglish(q.fullSentence);
+
+            bugSpan.textContent = opt.text;
+            bugSpan.className = 'inline px-2 py-0.5 mx-0.5 rounded-lg border-2 border-emerald-500 bg-emerald-100 text-emerald-900 font-black';
+            wrap.classList.add('hidden');
+
+            explainBox.className = 'rounded-2xl p-4 border border-emerald-200 bg-emerald-50 text-emerald-900 text-xs sm:text-sm space-y-1.5 leading-relaxed';
+            explainBox.innerHTML = `
+              <div class="font-black text-sm sm:text-base">✅ Bug Fixed! (+${pts} pts)｜新聞校對成功！</div>
+              <div><span class="font-extrabold">💡 Grammar Note / 文法解析：</span>${q.explain}</div>
+              <div class="text-slate-600"><span class="font-bold">🌐 中文：</span>${q.zh}</div>
+            `;
+            document.getElementById('btnBossNext').classList.remove('hidden');
+            document.getElementById('btnBossNext').textContent =
+              state.bossIndex + 1 >= state.bossQueue.length ? 'Go to Bonus Comment / 前往加分彩蛋 🎙️' : 'Next News / 下一則時事 →';
+            document.getElementById('btnReplaySpeech').classList.remove('hidden');
+            setFeedback('🎉', `Bug Spotted & Fixed! +${pts} pts｜成功抓錯並修正！`, q.grammar, 'emerald');
+            updateHUD();
+          } else {
+            const roundItem = state.roundItems[state.bossIndex];
+            recordMistake(roundItem, `Wrong fix / 誤選修正：「${opt.text}」`);
+            state.combo = 0;
+            playSound('error');
+            btn.classList.add('shake-error');
+            setTimeout(() => btn.classList.remove('shake-error'), 450);
+            explainBox.className = 'rounded-2xl p-4 border border-rose-200 bg-rose-50 text-rose-800 text-xs sm:text-sm font-bold';
+            explainBox.textContent = '❌ Not that fix! Think carefully about the Book 3 grammar rule and try another option.｜這個修正還不對喔！想想看第三冊文法規則再選一次！';
+            updateHUD();
+          }
+        });
+        optContainer.appendChild(btn);
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 8.5 ACTIVE PRODUCTION ENGINE (Reordering, Translation & Sentence Creation)
+     * =========================================================================
+     */
+    function buildSentenceChunks(item) {
+      const full = `${item.left} ${item.right}`.trim();
+      const words = full.split(/\s+/);
+      const targetChunks = words.length <= 7 ? 4 : (words.length <= 11 ? 5 : 6);
+      const baseSize = Math.floor(words.length / targetChunks);
+      let extra = words.length % targetChunks;
+
+      const chunks = [];
+      let cursor = 0;
+      for (let i = 0; i < targetChunks; i++) {
+        const size = baseSize + (extra > 0 ? 1 : 0);
+        if (extra > 0) extra--;
+        chunks.push(words.slice(cursor, cursor + size).join(' '));
+        cursor += size;
+      }
+      return chunks;
+    }
+
+    function loadReorderQuestion() {
+      const item = state.roundItems[state.activeIndex];
+      if (!item) return;
+
+      const chunks = buildSentenceChunks(item);
+      state.reorderChunks = chunks;
+      state.reorderBank = shuffle(chunks.map((text, idx) => ({ uid: `${idx}-${text}`, text })));
+      state.reorderSelected = [];
+
+      document.getElementById('reorderLessonBadge').textContent = item.lesson;
+      document.getElementById('reorderGrammarTag').textContent = item.grammar;
+      document.getElementById('reorderCounter').textContent = `Q ${state.activeIndex + 1} / ${state.roundItems.length}（第 ${state.activeIndex + 1} / ${state.roundItems.length} 題）`;
+      document.getElementById('reorderZhPrompt').textContent = item.zh;
+      document.getElementById('btnReorderCheck').classList.remove('hidden');
+      document.getElementById('btnReorderNext').classList.add('hidden');
+      document.getElementById('btnReplaySpeech').classList.add('hidden');
+
+      setFeedback(
+        '🧱',
+        'Sentence Reordering: Click chunks in order to build the sentence!｜句子重組挑戰：依序點選詞塊拼出正確英文句子！',
+        `Target Pattern / 核心句型：${item.grammar}`,
+        'indigo'
+      );
+
+      renderReorderZones();
+    }
+
+    function renderReorderZones() {
+      const ansZone = document.getElementById('reorderAnswerZone');
+      const bankZone = document.getElementById('reorderBankZone');
+      ansZone.innerHTML = '';
+      bankZone.innerHTML = '';
+
+      if (state.reorderSelected.length === 0) {
+        ansZone.innerHTML = '<span class="text-xs sm:text-sm text-slate-400 font-medium">Click chunks below to build your sentence... / 點擊下方詞塊加入這裡...</span>';
+      } else {
+        state.reorderSelected.forEach((tile, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'px-3.5 py-2 rounded-xl bg-indigo-600 text-white font-bold text-sm shadow-sm hover:bg-indigo-700 active:scale-95 transition';
+          btn.textContent = tile.text;
+          btn.addEventListener('click', () => {
+            playSound('select');
+            state.reorderSelected.splice(idx, 1);
+            state.reorderBank.push(tile);
+            renderReorderZones();
+          });
+          ansZone.appendChild(btn);
+        });
+      }
+
+      state.reorderBank.forEach((tile, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'px-3.5 py-2.5 rounded-xl bg-white border-2 border-slate-200 hover:border-indigo-400 text-slate-800 font-bold text-sm shadow-sm active:scale-95 transition';
+        btn.textContent = tile.text;
+        btn.addEventListener('click', () => {
+          playSound('select');
+          state.reorderBank.splice(idx, 1);
+          state.reorderSelected.push(tile);
+          renderReorderZones();
+        });
+        bankZone.appendChild(btn);
+      });
+    }
+
+    function checkReorderAnswer() {
+      const item = state.roundItems[state.activeIndex];
+      const userSentence = state.reorderSelected.map(t => t.text).join(' ').trim();
+      const targetSentence = `${item.left} ${item.right}`.trim();
+      state.attempts++;
+
+      if (userSentence === targetSentence) {
+        state.correctCount++;
+        state.combo++;
+        const pts = 120 + (state.combo > 1 ? (state.combo - 1) * 20 : 0);
+        state.score += pts;
+        state.lastMatchedSentence = targetSentence;
+        playSound('match');
+        if (state.ttsEnabled) speakEnglish(targetSentence);
+
+        setFeedback('🎉', `Perfect order! +${pts} pts｜重組完全正確！`, `${targetSentence}（${item.zh}）`, 'emerald');
+        document.getElementById('btnReplaySpeech').classList.remove('hidden');
+        document.getElementById('btnReorderCheck').classList.add('hidden');
+        document.getElementById('btnReorderNext').classList.remove('hidden');
+        document.getElementById('btnReorderNext').textContent =
+          state.activeIndex + 1 >= state.roundItems.length ? 'View Results / 查看本回成績 🏆' : 'Next / 下一題 →';
+        updateHUD();
+      } else {
+        recordMistake(item, `Your order / 誤排順序：「${userSentence || '(empty)'}」`);
+        state.combo = 0;
+        playSound('error');
+        const ansZone = document.getElementById('reorderAnswerZone');
+        ansZone.classList.add('shake-error');
+        setTimeout(() => ansZone.classList.remove('shake-error'), 450);
+        setFeedback('🤔', 'Almost there! Check the word order.｜順序還差一點點喔！', 'Click a placed chunk to remove it, or click "Next Chunk".｜可點擊已排詞塊退回調整，或點「提示下一個詞塊」。', 'rose');
+        updateHUD();
+      }
+    }
+
+    function renderWriteView() {
+      const isTrans = state.writeSubMode === 'translate';
+      document.getElementById('translatePanel').classList.toggle('hidden', !isTrans);
+      document.getElementById('createPanel').classList.toggle('hidden', isTrans);
+
+      const tabT = document.getElementById('subTabTranslate');
+      const tabC = document.getElementById('subTabCreate');
+      tabT.className = isTrans
+        ? 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-indigo-700 shadow-sm transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition';
+      tabC.className = !isTrans
+        ? 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-amber-700 shadow-sm transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition';
+
+      if (isTrans) {
+        loadTranslateQuestion();
+      } else {
+        loadCreateTask();
+      }
+    }
+
+    function loadTranslateQuestion() {
+      const item = state.roundItems[state.activeIndex];
+      if (!item) return;
+
+      document.getElementById('writeCounter').textContent = `Q ${state.activeIndex + 1} / ${state.roundItems.length}（第 ${state.activeIndex + 1} / ${state.roundItems.length} 題）`;
+      document.getElementById('transLessonBadge').textContent = item.lesson;
+      document.getElementById('transGrammarTag').textContent = `Target Pattern / 指定句型：${item.grammar}`;
+      document.getElementById('transZhPrompt').textContent = item.zh;
+
+      const input = document.getElementById('translateInput');
+      input.value = '';
+      input.focus();
+
+      document.getElementById('transScaffoldBox').classList.add('hidden');
+      document.getElementById('transResultBox').classList.add('hidden');
+      document.getElementById('btnReplaySpeech').classList.add('hidden');
+
+      setFeedback(
+        '✍️',
+        'Translation Practice: Translate the sentence using the target pattern!｜中譯英實戰：運用上方指定句型寫出完整英文！',
+        'Need help? Click "Scaffold Hint" for first-letter clues.｜若卡關可點「鷹架提示」輔助作答。',
+        'indigo'
+      );
+    }
+
+    function normalizeEnglish(str) {
+      return str
+        .toLowerCase()
+        .replace(/[’']/g, "'")
+        .replace(/[.,?!;:"()]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function checkTranslationAnswer() {
+      const item = state.roundItems[state.activeIndex];
+      const userRaw = document.getElementById('translateInput').value.trim();
+      const targetFull = `${item.left} ${item.right}`.trim();
+      const resultBox = document.getElementById('transResultBox');
+
+      if (!userRaw) {
+        setFeedback('💡', 'Please type your English translation first!｜請先輸入英文翻譯再檢查喔！', 'You can also click "Scaffold Hint" for clues.｜也可以先點「鷹架提示」查看挖空格式。', 'rose');
+        return;
+      }
+
+      state.attempts++;
+      const normUser = normalizeEnglish(userRaw);
+      const normTarget = normalizeEnglish(targetFull);
+
+      const targetWords = normTarget.split(' ');
+      const userWords = normUser.split(' ');
+      const matchedWords = targetWords.filter(w => userWords.includes(w)).length;
+      const similarity = matchedWords / targetWords.length;
+
+      resultBox.classList.remove('hidden');
+
+      if (normUser === normTarget) {
+        state.correctCount++;
+        state.combo++;
+        const pts = 150 + (state.combo > 1 ? (state.combo - 1) * 25 : 0);
+        state.score += pts;
+        state.lastMatchedSentence = targetFull;
+        playSound('match');
+        if (state.ttsEnabled) speakEnglish(targetFull);
+
+        resultBox.className = 'rounded-2xl p-4 border border-emerald-200 bg-emerald-50 text-emerald-900 text-sm space-y-1';
+        resultBox.innerHTML = `
+          <div class="font-extrabold">✅ Spot on! (+${pts} pts)｜翻譯完全正確！</div>
+          <div class="font-semibold">Model Answer / 課本標準句：${targetFull}</div>
+        `;
+        setFeedback('🎉', 'Awesome! Your translation is 100% correct!｜太厲害了！中譯英完全過關！', targetFull, 'emerald');
+        document.getElementById('btnReplaySpeech').classList.remove('hidden');
+        updateHUD();
+      } else {
+        recordMistake(item, `Your translation / 你的作答：「${userRaw}」`);
+        state.combo = 0;
+        playSound('error');
+        resultBox.className = 'rounded-2xl p-4 border border-amber-200 bg-amber-50 text-amber-900 text-sm space-y-1.5';
+        resultBox.innerHTML = `
+          <div class="font-extrabold">🔎 Match ~${Math.round(similarity * 100)}%｜相似度約 ${Math.round(similarity * 100)}% — 比對看看細節差異：</div>
+          <div><span class="font-bold text-slate-600">Your Answer / 你的翻譯：</span>${userRaw}</div>
+          <div><span class="font-bold text-indigo-700">Tip / 建議修改：</span>Check "${item.keywords.join(' / ')}" spelling &amp; tense, or click "Show Answer".｜留意關鍵字拼字與時態，或點「看參考解答」。</div>
+        `;
+        setFeedback('🤔', 'Close! Check the grammar keywords or tense.｜很接近了！再檢查一下文法關鍵字或時態。', `Target Pattern / 關鍵結構：${item.grammar}`, 'rose');
+        updateHUD();
+      }
+    }
+
+    function loadCreateTask() {
+      const g = state.createItems[state.createIndex];
+      if (!g) return;
+      const task = CREATE_TASKS[g.code];
+
+      document.getElementById('writeCounter').textContent = `Pattern ${state.createIndex + 1} / ${state.createItems.length}（句型 ${state.createIndex + 1} / ${state.createItems.length}）`;
+      document.getElementById('createLessonBadge').textContent = g.lesson;
+      document.getElementById('createGrammarTitle').textContent = g.name;
+      document.getElementById('createModelEn').textContent = g.example;
+      document.getElementById('createModelZh').textContent = g.zh;
+      document.getElementById('createTaskPrompt').textContent = task ? task.prompt : 'Write your own sentence using this pattern.｜請參考課本例句，自己造一個完整的英文句子。';
+
+      document.getElementById('createInput').value = '';
+      document.getElementById('createCheckResult').classList.add('hidden');
+
+      setFeedback(
+        '✨',
+        `Sentence Studio｜照樣造句工房：${g.lesson}【${g.name}】`,
+        'Create your own English sentence; the system checks your grammar pattern in real time!｜模仿課本範本造句，系統將即時檢核句型結構！',
+        'indigo'
+      );
+    }
+
+    function renderPortfolio() {
+      const list = document.getElementById('portfolioList');
+      document.getElementById('portfolioCount').textContent = state.studentPortfolio.length;
+      if (state.studentPortfolio.length === 0) {
+        list.innerHTML = '<p class="text-xs text-slate-400 text-center py-3">No sentences saved yet. Complete a task above and click "Check &amp; Save"!｜尚未收藏造句，完成上方任務即可累積作品！</p>';
+        return;
+      }
+      list.innerHTML = '';
+      state.studentPortfolio.forEach((entry, idx) => {
+        const div = document.createElement('div');
+        div.className = 'p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-start justify-between gap-2';
+        div.innerHTML = `
+          <div>
+            <div class="flex items-center gap-1.5 mb-0.5">
+              <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-extrabold">${entry.lesson}</span>
+              <span class="text-[11px] font-bold text-slate-500">${entry.grammar}</span>
+            </div>
+            <p class="text-sm font-bold text-slate-800">${idx + 1}. ${entry.sentence}</p>
+          </div>
+          <button class="shrink-0 w-8 h-8 rounded-lg bg-white border border-slate-200 hover:bg-indigo-50 text-indigo-600 text-xs flex items-center justify-center" title="Speak / 朗讀我的句子">🔊</button>
+        `;
+        div.querySelector('button').addEventListener('click', () => speakEnglish(entry.sentence));
+        list.appendChild(div);
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 9. SVG BEZIER CONNECTION LINES
+     * =========================================================================
+     */
+    function getAnchorPoint(cardEl, side, boardRect) {
+      const rect = cardEl.getBoundingClientRect();
+      const x = side === 'left'
+        ? (rect.right - boardRect.left)
+        : (rect.left - boardRect.left);
+      const y = (rect.top + rect.height / 2) - boardRect.top;
+      return { x, y };
+    }
+
+    function buildBezierPath(x1, y1, x2, y2) {
+      const dx = Math.abs(x2 - x1) * 0.5;
+      const cx1 = x1 + (x2 >= x1 ? dx : -dx);
+      const cx2 = x2 - (x2 >= x1 ? dx : -dx);
+      return `M ${x1} ${y1} C ${cx1} ${y1}, ${cx2} ${y2}, ${x2} ${y2}`;
+    }
+
+    function drawAllLines(animateId = null) {
+      const svg = document.getElementById('svgOverlay');
+      const board = document.getElementById('boardContainer');
+      if (!svg || !board) return;
+
+      svg.innerHTML = '';
+      const boardRect = board.getBoundingClientRect();
+
+      state.matchedIds.forEach((colorIdx, id) => {
+        const leftCard = document.querySelector(`.match-card[data-side="left"][data-id="${id}"]`);
+        const rightCard = document.querySelector(`.match-card[data-side="right"][data-id="${id}"]`);
+        if (!leftCard || !rightCard) return;
+
+        const p1 = getAnchorPoint(leftCard, 'left', boardRect);
+        const p2 = getAnchorPoint(rightCard, 'right', boardRect);
+        const color = PAIR_COLORS[colorIdx % PAIR_COLORS.length].stroke;
+
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', buildBezierPath(p1.x, p1.y, p2.x, p2.y));
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', color);
+        path.setAttribute('stroke-width', '4');
+        path.setAttribute('stroke-linecap', 'round');
+        path.setAttribute('opacity', '0.88');
+        if (animateId === id) {
+          path.classList.add('line-draw');
+        }
+        svg.appendChild(path);
+      });
+    }
+
+    window.addEventListener('resize', () => {
+      requestAnimationFrame(() => drawAllLines());
+    });
+
+    /**
+     * =========================================================================
+     * 10. MODALS: VICTORY REPORT, MISTAKE REVIEW, LEADERBOARD & CHEAT SHEET
+     * =========================================================================
+     */
+    function switchReportTab(tab) {
+      const isMistakes = tab === 'mistakes';
+      document.getElementById('mistakeReviewList').classList.toggle('hidden', !isMistakes);
+      document.getElementById('roundReviewList').classList.toggle('hidden', isMistakes);
+
+      document.getElementById('tabReportMistakes').className = isMistakes
+        ? 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-rose-600 shadow-sm transition'
+        : 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition';
+      document.getElementById('tabReportAll').className = !isMistakes
+        ? 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-indigo-700 shadow-sm transition'
+        : 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition';
+    }
+
+    function showVictoryModal() {
+      playSound('victory');
+      markQuestStamp(state.mode);
+      const accuracy = state.attempts > 0
+        ? Math.min(100, Math.round((state.correctCount / state.attempts) * 100))
+        : 0;
+      const mistakeEntries = Array.from(state.mistakes.values());
+
+      let stars = '⭐⭐⭐';
+      let rank = 'S';
+      let diagnosis = 'Outstanding mastery! You nailed these Book 3 grammar patterns with zero or near-zero errors.｜表現超讚！你已精準掌握本單元的核心句型！';
+      if (accuracy < 60) {
+        stars = '⭐';
+        rank = 'C';
+        diagnosis = 'Keep practicing! Review the missed grammar structures below and try "Practice Mistakes".｜再接再厲！建議先複習下方的錯題句型，再點擊「錯題再練一次」強化記憶。';
+      } else if (accuracy < 80) {
+        stars = '⭐⭐';
+        rank = 'B';
+        diagnosis = 'Good effort! Watch out for the tricky grammar points listed in your Mistake Review.｜表現不錯！稍微留意錯題回顧中的文法細節就能更上一層樓。';
+      } else if (accuracy < 95) {
+        stars = '⭐⭐⭐';
+        rank = 'A';
+        diagnosis = 'Great job! Just a tiny slip away from perfection—check the Mistake Review below.｜很棒的成績！離滿分只差一點點，看看下方的錯題就能完美掌握。';
+      }
+
+      const studentDisplay = state.student.studentName
+        ? `${state.student.className} #${state.student.seatNo} ${state.student.studentName}`
+        : 'Guest Player / 訪客玩家';
+      const effectiveLesson = state.mode === 'boss' ? 'BOSS' : state.currentLesson;
+      const unitDisplay = state.isMistakeRetryRound
+        ? `${effectiveLesson} (Mistake Retry / 錯題重練)`
+        : (state.mode === 'boss' ? '🔥 2026 News Boss' : effectiveLesson);
+
+      document.getElementById('reportMetaInfo').textContent =
+        `${studentDisplay} ｜ ${unitDisplay} ・ ${MODE_LABELS[state.mode] || state.mode}`;
+      document.getElementById('reportRankBadge').textContent = rank;
+      document.getElementById('victoryStars').textContent = stars;
+      document.getElementById('finalScore').textContent = state.score;
+      document.getElementById('finalAccuracy').textContent = `${accuracy}%`;
+      document.getElementById('finalTime').textContent = formatTime(state.seconds);
+      document.getElementById('finalMistakes').textContent = mistakeEntries.length;
+      document.getElementById('mistakeTabCount').textContent = mistakeEntries.length;
+      document.getElementById('reportDiagnosisBox').textContent = `💡 ${diagnosis}`;
+
+      const retryBtn = document.getElementById('btnRetryMistakes');
+      retryBtn.classList.toggle('hidden', mistakeEntries.length === 0);
+
+      state.localLeaderboardRecords.push({
+        className: state.student.className || 'Preview / 預覽班',
+        seatNo: state.student.seatNo || '--',
+        studentName: state.student.studentName || 'You / 你',
+        lesson: effectiveLesson,
+        modeLabel: MODE_LABELS[state.mode] || state.mode,
+        score: state.score,
+        accuracy: accuracy,
+        timeSpent: formatTime(state.seconds),
+        timeSec: state.seconds,
+        isCurrentUser: true
+      });
+
+      state.scoreUploadedThisRound = false;
+      const uploadBtn = document.getElementById('btnUploadScoreGAS');
+      const statusEl = document.getElementById('gasUploadStatus');
+      uploadBtn.disabled = false;
+      uploadBtn.textContent = '☁️ Upload Score / 上傳成績';
+      uploadBtn.className = 'px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm active:scale-95 transition';
+      const hasCloud = state.isGAS || !!state.gasEndpoint;
+      statusEl.textContent = hasCloud
+        ? (state.student.studentName ? '🔄 Auto-uploading score... / 正在自動上傳成績...' : "💡 Click Upload to save to teacher's sheet / 點擊上傳成績給老師")
+        : 'ℹ️ Offline Mode / 離線模式';
+
+      const mistakeListEl = document.getElementById('mistakeReviewList');
+      mistakeListEl.innerHTML = '';
+      if (mistakeEntries.length === 0) {
+        mistakeListEl.innerHTML = `
+          <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-1">
+            <div class="text-2xl">🎯</div>
+            <div class="font-black text-emerald-800 text-sm sm:text-base">Zero Mistakes! Perfect Mastery!｜零失誤！完美通關！</div>
+            <p class="text-xs text-emerald-700">You answered every single question correctly on the first try.｜本回合每一題都一次答對，太厲害了！</p>
+          </div>
+        `;
+      } else {
+        mistakeEntries.forEach(({ item, count, notes }) => {
+          const full = `${item.left} ${item.right}`.trim();
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-2xl bg-rose-50/70 border border-rose-200 flex items-start justify-between gap-3';
+          row.innerHTML = `
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md bg-rose-600 text-white text-[11px] font-extrabold">Missed ×${count} / 錯 ${count} 次</span>
+                <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 text-[11px] font-extrabold">${item.lesson}</span>
+                <span class="text-xs font-bold text-slate-700">${item.grammar}</span>
+              </div>
+              <p class="text-sm font-extrabold text-slate-900">✅ ${full}</p>
+              <p class="text-xs text-slate-600">${item.zh}</p>
+              ${notes.length ? `<p class="text-[11px] font-bold text-rose-700 bg-white/80 rounded-lg px-2.5 py-1 border border-rose-100">${notes[notes.length - 1]}</p>` : ''}
+            </div>
+            <button class="shrink-0 w-9 h-9 rounded-xl bg-white border border-rose-200 hover:bg-rose-100 text-rose-600 flex items-center justify-center shadow-sm active:scale-95 transition" title="Listen / 朗讀例句">
+              🔊
+            </button>
+          `;
+          row.querySelector('button').addEventListener('click', () => speakEnglish(full));
+          mistakeListEl.appendChild(row);
+        });
+      }
+
+      const list = document.getElementById('roundReviewList');
+      list.innerHTML = '';
+      state.roundItems.forEach(item => {
+        const full = `${item.left} ${item.right}`.trim();
+        const hadMistake = state.mistakes.has(item.id);
+        const row = document.createElement('div');
+        row.className = 'p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start justify-between gap-3';
+        row.innerHTML = `
+          <div>
+            <div class="flex items-center gap-1.5 mb-1">
+              <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 text-[11px] font-extrabold">${item.lesson}</span>
+              <span class="text-xs font-bold text-slate-600">${item.grammar}</span>
+              ${hadMistake ? '<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[10px] font-extrabold">Review / 需複習</span>' : '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[10px] font-extrabold">✓ OK</span>'}
+            </div>
+            <p class="text-sm font-bold text-slate-900">${full}</p>
+            <p class="text-xs text-slate-500 mt-0.5">${item.zh}</p>
+          </div>
+          <button class="shrink-0 w-9 h-9 rounded-xl bg-white border border-slate-200 hover:bg-indigo-50 text-indigo-600 flex items-center justify-center shadow-sm active:scale-95 transition" title="Listen / 朗讀例句">
+            🔊
+          </button>
+        `;
+        row.querySelector('button').addEventListener('click', () => speakEnglish(full));
+        list.appendChild(row);
+      });
+
+      switchReportTab(mistakeEntries.length > 0 ? 'mistakes' : 'all');
+
+      const modal = document.getElementById('victoryModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      if ((state.isGAS || state.gasEndpoint) && state.student.studentName) {
+        uploadCurrentScoreToGAS();
+      }
+    }
+
+    function copyPerformanceReport() {
+      const accuracy = state.attempts > 0 ? Math.min(100, Math.round((state.correctCount / state.attempts) * 100)) : 0;
+      const mistakeEntries = Array.from(state.mistakes.values());
+      const studentDisplay = state.student.studentName
+        ? `${state.student.className} #${state.student.seatNo} ${state.student.studentName}`
+        : 'Guest / 訪客';
+      const unitLabel = state.mode === 'boss' ? 'BOSS' : state.currentLesson;
+
+      let report = [
+        `📊 Book 3 Sentence Match Report｜翰林技英第三冊成果報告`,
+        `👤 Player / 學生：${studentDisplay}`,
+        `📚 Unit & Mode / 單元與模式：${unitLabel} - ${MODE_LABELS[state.mode] || state.mode}`,
+        `🏆 Score / 得分：${state.score} | Accuracy / 正確率：${accuracy}% | Time / 時間：${formatTime(state.seconds)}`,
+        ``
+      ];
+
+      if (mistakeEntries.length === 0) {
+        report.push(`✅ Mistakes / 錯題回顧：None! Perfect!（無錯題，完美通關！）`);
+      } else {
+        report.push(`❌ Mistake Review / 錯題回顧 (${mistakeEntries.length})：`);
+        mistakeEntries.forEach(({ item, count }, idx) => {
+          report.push(`${idx + 1}. [${item.lesson} ${item.grammar}] (×${count})`);
+          report.push(`   ${item.left} ${item.right}`.trim());
+          report.push(`   ${item.zh}`);
+        });
+      }
+
+      const tempArea = document.createElement('textarea');
+      tempArea.value = report.join('\n');
+      tempArea.style.position = 'fixed';
+      tempArea.style.opacity = '0';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Report copied! Ready to paste.｜成果報告已複製！', 'emerald');
+      } catch (e) {}
+      document.body.removeChild(tempArea);
+    }
+
+    /**
+     * =========================================================================
+     * 10.2 FONT SWITCHER (Bpmf Iansui / Bpmf Huninn / No BPMF)
+     * =========================================================================
+     */
+    function applyFontMode(modeKey) {
+      const found = FONT_MODES.find(f => f.key === modeKey) || FONT_MODES[0];
+      state.fontMode = found.key;
+      document.body.classList.remove('font-iansui', 'font-huninn', 'font-nobpmf');
+      document.body.classList.add(found.className);
+      document.getElementById('fontToggleLabel').textContent = found.label;
+      try {
+        localStorage.setItem('hanlin_b3_font', found.key);
+      } catch (e) {}
+    }
+
+    function loadFontPreference() {
+      let saved = 'iansui';
+      try {
+        saved = localStorage.getItem('hanlin_b3_font') || 'iansui';
+      } catch (e) {}
+      applyFontMode(saved);
+    }
+
+    /**
+     * =========================================================================
+     * 10.3 LIVE CLASS LEADERBOARD (GAS + Local Preview Demo)
+     * =========================================================================
+     */
+    function renderLeaderboardTable(items, classes = []) {
+      const classSelect = document.getElementById('lbFilterClass');
+      const currentClassVal = classSelect.value;
+      if (classes.length > 0) {
+        classSelect.innerHTML = '<option value="ALL">All Classes / 全部班級</option>';
+        classes.forEach(cls => {
+          const opt = document.createElement('option');
+          opt.value = cls;
+          opt.textContent = cls;
+          classSelect.appendChild(opt);
+        });
+        if (classes.includes(currentClassVal)) classSelect.value = currentClassVal;
+      }
+
+      const body = document.getElementById('leaderboardBody');
+      if (!items || items.length === 0) {
+        body.innerHTML = `
+          <div class="text-center py-10 space-y-2 text-slate-400">
+            <div class="text-4xl">📭</div>
+            <p class="font-bold text-sm">No records yet for this filter.｜目前尚無符合條件的排行紀錄！</p>
+            <p class="text-xs">Complete a round and upload your score to claim #1!｜完成一回合並上傳成績，搶下第一名吧！</p>
+          </div>
+        `;
+        return;
+      }
+
+      const rowsHTML = items.map((row, idx) => {
+        const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+        const isMe = row.isCurrentUser || (
+          state.student.studentName &&
+          row.studentName === state.student.studentName &&
+          row.className === state.student.className
+        );
+        return `
+          <tr class="${isMe ? 'bg-violet-50 font-extrabold' : (idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/60')} border-b border-slate-100">
+            <td class="py-2.5 px-3 text-center text-base font-black">${medal}</td>
+            <td class="py-2.5 px-3 text-xs sm:text-sm font-bold text-slate-800">
+              ${row.className} ${row.seatNo ? `#${row.seatNo}` : ''} ${row.studentName}
+              ${isMe ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-violet-600 text-white text-[10px]">YOU</span>' : ''}
+            </td>
+            <td class="py-2.5 px-2 text-xs text-slate-500 font-bold text-center">${row.lesson}</td>
+            <td class="py-2.5 px-3 text-sm sm:text-base font-black text-indigo-700 text-right">${row.score}</td>
+            <td class="py-2.5 px-3 text-xs sm:text-sm font-bold text-emerald-700 text-right">${row.accuracy}%</td>
+            <td class="py-2.5 px-3 text-xs font-mono font-bold text-slate-500 text-right">${row.timeSpent}</td>
+          </tr>
+        `;
+      }).join('');
+
+      body.innerHTML = `
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-slate-600 text-[11px] sm:text-xs font-extrabold uppercase">
+                <th class="py-2.5 px-3 text-center">Rank 排名</th>
+                <th class="py-2.5 px-3">Student 學生</th>
+                <th class="py-2.5 px-2 text-center">Unit 單元</th>
+                <th class="py-2.5 px-3 text-right">Score 分數</th>
+                <th class="py-2.5 px-3 text-right">Acc 正確率</th>
+                <th class="py-2.5 px-3 text-right">Time 時間</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHTML}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderLocalFallbackLeaderboard(filterClass, filterLesson, subtitleText) {
+      const items = [...state.localLeaderboardRecords];
+      const classes = Array.from(new Set(items.map(i => i.className))).sort();
+      const filtered = items
+        .filter(i => (filterClass === 'ALL' || i.className === filterClass) && (filterLesson === 'ALL' || i.lesson === filterLesson))
+        .sort((a, b) => (b.score - a.score) || (b.accuracy - a.accuracy) || (a.timeSec - b.timeSec));
+      document.getElementById('leaderboardSubtitle').textContent = subtitleText;
+      renderLeaderboardTable(filtered, classes);
+    }
+
+    function fetchLeaderboard() {
+      const filterClass = document.getElementById('lbFilterClass').value;
+      const filterLesson = document.getElementById('lbFilterLesson').value;
+      const body = document.getElementById('leaderboardBody');
+
+      if (!state.isGAS && !state.gasEndpoint) {
+        renderLocalFallbackLeaderboard(filterClass, filterLesson, 'Local Session Records｜本機練習紀錄');
+        return;
+      }
+
+      body.innerHTML = '<div class="py-12 text-center text-sm font-bold text-slate-500">⏳ Loading live leaderboard...｜正在從 Google 試算表載入即時排行榜...</div>';
+
+      if (state.isGAS) {
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res && res.ok) {
+              renderLeaderboardTable(res.items, res.classes);
+            } else {
+              body.innerHTML = `<div class="py-10 text-center text-sm font-bold text-rose-600">⚠️ ${(res && res.message) || 'Failed to load / 載入失敗'}</div>`;
+            }
+          })
+          .withFailureHandler((err) => {
+            body.innerHTML = `<div class="py-10 text-center text-sm font-bold text-rose-600">⚠️ Connection error / 連線失敗：${err.message}</div>`;
+          })
+          .getLeaderboard({ className: filterClass, lesson: filterLesson });
+        return;
+      }
+
+      const url = `${state.gasEndpoint}?action=leaderboard&className=${encodeURIComponent(filterClass)}&lesson=${encodeURIComponent(filterLesson)}`;
+      fetch(url, { method: 'GET', cache: 'no-store' })
+        .then(r => r.text())
+        .then(txt => {
+          let res = null;
+          try { res = JSON.parse(txt); } catch (e) {}
+          if (res && res.ok) {
+            document.getElementById('leaderboardSubtitle').textContent =
+              'Ranked by Highest Score → Accuracy → Fastest Time｜依最高分、正確率、最短時間排序';
+            renderLeaderboardTable(res.items, res.classes);
+          } else {
+            renderLocalFallbackLeaderboard(
+              filterClass,
+              filterLesson,
+              'Local Session Records (Update GAS Code.gs to enable live Sheet sync)｜本機練習紀錄（更新 GAS 腳本後即可同步班級榜單）'
+            );
+          }
+        })
+        .catch(() => {
+          renderLocalFallbackLeaderboard(
+            filterClass,
+            filterLesson,
+            'Local Session Records (Offline or GAS CORS pending)｜本機練習紀錄（目前無法連線排行榜 API）'
+          );
+        });
+    }
+
+    /**
+     * =========================================================================
+     * 10.5 GAS CLOUD SYNC & STUDENT IDENTITY HELPERS
+     * =========================================================================
+     */
+    function showToast(msg, tone = 'emerald') {
+      const toast = document.getElementById('gasToast');
+      const colors = {
+        emerald: 'bg-emerald-600',
+        amber: 'bg-amber-600',
+        rose: 'bg-rose-600',
+        indigo: 'bg-indigo-600'
+      };
+      toast.className = `fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-2xl shadow-xl font-bold text-sm text-white ${colors[tone] || colors.emerald}`;
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    function loadStudentProfile() {
+      try {
+        const saved = localStorage.getItem('hanlin_b3_student');
+        if (saved) {
+          state.student = JSON.parse(saved);
+        }
+      } catch (e) {}
+      updateStudentBadge();
+    }
+
+    function updateStudentBadge() {
+      const badge = document.getElementById('studentBadgeText');
+      if (state.student.studentName) {
+        badge.textContent = `${state.student.className} #${state.student.seatNo} ${state.student.studentName}`;
+      } else {
+        badge.textContent = 'Student Info / 設定班級姓名';
+      }
+    }
+
+    function openStudentModal(callbackAfterSave = null) {
+      state.pendingGasAction = callbackAfterSave;
+      document.getElementById('inputClass').value = state.student.className || '';
+      document.getElementById('inputSeat').value = state.student.seatNo || '';
+      document.getElementById('inputName').value = state.student.studentName || '';
+      document.getElementById('studentModalError').classList.add('hidden');
+      const m = document.getElementById('studentModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeStudentModal() {
+      const m = document.getElementById('studentModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function uploadCurrentScoreToGAS() {
+      if (state.scoreUploadedThisRound) return;
+      if (!state.student.studentName) {
+        openStudentModal(() => uploadCurrentScoreToGAS());
+        return;
+      }
+
+      const accuracy = state.attempts > 0
+        ? Math.min(100, Math.round((state.correctCount / state.attempts) * 100))
+        : 0;
+
+      const payload = {
+        className: state.student.className,
+        seatNo: state.student.seatNo,
+        studentName: state.student.studentName,
+        lesson: state.mode === 'boss' ? 'BOSS' : state.currentLesson,
+        modeLabel: MODE_LABELS[state.mode] || state.mode,
+        score: state.score,
+        accuracy: accuracy,
+        timeSpent: formatTime(state.seconds)
+      };
+
+      const btn = document.getElementById('btnUploadScoreGAS');
+      const statusEl = document.getElementById('gasUploadStatus');
+
+      if (!state.isGAS && !state.gasEndpoint) {
+        state.scoreUploadedThisRound = true;
+        btn.textContent = '✅ Saved Locally / 已本機保存';
+        statusEl.textContent = 'ℹ️ Saved locally (Copy Report to share)｜已保存本機紀錄（可點複製報告繳交）';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = '⏳ Uploading... / 上傳中...';
+      statusEl.textContent = 'Connecting to Google Sheets...｜正在連線至試算表...';
+
+      const onOk = (res) => {
+        if (res && res.ok) {
+          state.scoreUploadedThisRound = true;
+          btn.textContent = '✅ Uploaded / 已上傳成績';
+          statusEl.textContent = "✅ Saved to teacher's sheet!｜成績已紀錄於老師的試算表";
+          showToast(res.message || 'Score uploaded!｜成績上傳成功！', 'emerald');
+        } else {
+          btn.disabled = false;
+          btn.textContent = '☁️ Retry Upload / 重新上傳';
+          statusEl.textContent = '⚠️ ' + (res ? res.message : 'Upload failed / 上傳失敗');
+          showToast(res ? res.message : 'Upload failed, please retry.｜上傳失敗，請重試', 'rose');
+        }
+      };
+
+      const onFail = (msg) => {
+        btn.disabled = false;
+        btn.textContent = '☁️ Retry Upload / 重新上傳';
+        statusEl.textContent = '⚠️ ' + msg;
+        showToast('Upload note / 上傳提醒：' + msg, 'amber');
+      };
+
+      if (state.isGAS) {
+        google.script.run
+          .withSuccessHandler(onOk)
+          .withFailureHandler((err) => onFail(err.message))
+          .savePracticeRecord(payload);
+        return;
+      }
+
+      fetch(state.gasEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'savePracticeRecord', data: payload })
+      })
+        .then(r => r.text())
+        .then(txt => {
+          try {
+            onOk(JSON.parse(txt));
+          } catch (e) {
+            onFail('GAS needs doPost update to accept GitHub Pages sync / GAS 需更新為新版 Code.gs 才能接收同步');
+          }
+        })
+        .catch((err) => onFail(err.message));
+    }
+
+    function submitPortfolioToGAS() {
+      if (state.studentPortfolio.length === 0) {
+        showToast('Save at least 1 sentence first!｜請先完成至少 1 句原創造句並點擊「檢查句型並收藏」喔！', 'amber');
+        return;
+      }
+      if (!state.student.studentName) {
+        openStudentModal(() => submitPortfolioToGAS());
+        return;
+      }
+
+      const btn = document.getElementById('btnSubmitPortfolioGAS');
+      const payload = {
+        className: state.student.className,
+        seatNo: state.student.seatNo,
+        studentName: state.student.studentName,
+        entries: state.studentPortfolio
+      };
+
+      if (!state.isGAS && !state.gasEndpoint) {
+        showToast(`Ready: ${state.studentPortfolio.length} sentence(s) saved locally. Use Copy All to submit!｜已備妥 ${state.studentPortfolio.length} 句，請點「一鍵複製全部」繳交！`, 'indigo');
+        return;
+      }
+
+      btn.disabled = true;
+      const origText = btn.textContent;
+      btn.textContent = '⏳ Submitting... / 繳交中...';
+
+      const onPortOk = (res) => {
+        btn.disabled = false;
+        btn.textContent = origText;
+        if (res && res.ok) {
+          showToast(res.message || 'Portfolio submitted!｜造句作品已成功繳交！', 'emerald');
+        } else {
+          showToast(res ? res.message : 'Submit failed / 繳交失敗', 'rose');
+        }
+      };
+
+      if (state.isGAS) {
+        google.script.run
+          .withSuccessHandler(onPortOk)
+          .withFailureHandler((err) => {
+            btn.disabled = false;
+            btn.textContent = origText;
+            showToast('Submit error / 繳交失敗：' + err.message, 'rose');
+          })
+          .savePortfolio(payload);
+        return;
+      }
+
+      fetch(state.gasEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'savePortfolio', data: payload })
+      })
+        .then(r => r.text())
+        .then(txt => {
+          try {
+            onPortOk(JSON.parse(txt));
+          } catch (e) {
+            btn.disabled = false;
+            btn.textContent = origText;
+            showToast('GAS needs doPost update to receive GitHub Pages sync!｜GAS 需更新為新版 Code.gs 才能接收同步，或點「一鍵複製全部」。', 'amber');
+          }
+        })
+        .catch((err) => {
+          btn.disabled = false;
+          btn.textContent = origText;
+          showToast('Submit error / 繳交失敗：' + err.message, 'rose');
+        });
+    }
+
+    function renderCheatSheet() {
+      const container = document.getElementById('cheatSheetContent');
+      container.innerHTML = '';
+
+      const lessonsOnly = LESSONS.filter(l => l.id !== 'ALL');
+      lessonsOnly.forEach(ls => {
+        const items = GRAMMAR_SUMMARY.filter(g => g.lesson === ls.id);
+        const block = document.createElement('div');
+        block.className = 'rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-3';
+        block.innerHTML = `
+          <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-200 pb-2">
+            <h3 class="font-black text-indigo-700 text-base">${ls.label}｜${ls.topic}</h3>
+          </div>
+        `;
+
+        items.forEach(g => {
+          const card = document.createElement('div');
+          card.className = 'bg-white rounded-xl p-3.5 border border-slate-200/80 shadow-sm flex items-start justify-between gap-3';
+          card.innerHTML = `
+            <div class="space-y-1">
+              <div class="font-extrabold text-slate-900 text-sm sm:text-base">${g.name}</div>
+              <p class="text-xs text-slate-500 font-medium">${g.desc}</p>
+              <p class="text-sm font-semibold text-indigo-700 pt-1">📌 ${g.example}</p>
+              <p class="text-xs text-slate-600">${g.zh}</p>
+            </div>
+            <button class="shrink-0 w-9 h-9 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 flex items-center justify-center active:scale-95 transition" title="朗讀例句">
+              🔊
+            </button>
+          `;
+          card.querySelector('button').addEventListener('click', () => speakEnglish(g.example));
+          block.appendChild(card);
+        });
+
+        container.appendChild(block);
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 11. BUTTON EVENT BINDINGS & STARTUP
+     * =========================================================================
+     */
+    function bindControls() {
+      const modeButtons = {
+        sentence: document.getElementById('modeSentence'),
+        pattern: document.getElementById('modePattern'),
+        reorder: document.getElementById('modeReorder'),
+        write: document.getElementById('modeWrite'),
+        boss: document.getElementById('modeBoss')
+      };
+
+      const activeBtnClass = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-white text-indigo-700 shadow-sm';
+      const inactiveBtnClass = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900';
+      const activeBossBtnClass = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold transition bg-gradient-to-r from-amber-500 to-rose-500 text-white shadow-sm';
+      const inactiveBossBtnClass = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold transition text-amber-700 bg-amber-50/80 hover:bg-amber-100 border border-amber-200/80';
+
+      const activateMode = (modeKey) => {
+        if (modeKey === 'boss' && !isBossUnlocked()) {
+          playSound('error');
+          showToast('🔒 Clear Steps 1–3 first (or click Teacher Unlock) to enter the 2026 Boss Stage!｜請先集滿前 3 關印章（或點右上「教師解鎖」）即可挑戰 2026 時事終極關！', 'amber');
+          return;
+        }
+        if (state.mode === modeKey) return;
+        state.mode = modeKey;
+        Object.entries(modeButtons).forEach(([k, b]) => {
+          if (k === 'boss') {
+            b.className = k === modeKey ? activeBossBtnClass : inactiveBossBtnClass;
+          } else {
+            b.className = k === modeKey ? activeBtnClass : inactiveBtnClass;
+          }
+        });
+        playSound('select');
+        startNewRound();
+      };
+
+      Object.entries(modeButtons).forEach(([modeKey, btn]) => {
+        btn.addEventListener('click', () => activateMode(modeKey));
+      });
+
+      document.getElementById('stampBoss').addEventListener('click', () => activateMode('boss'));
+      document.getElementById('btnTeacherUnlock').addEventListener('click', () => {
+        state.teacherUnlocked = !state.teacherUnlocked;
+        saveQuestProgress();
+        renderQuestBar();
+        playSound('select');
+        showToast(
+          state.teacherUnlocked
+            ? '🔓 Teacher Unlock ON: 2026 News Boss Stage is open!｜已開啟教師解鎖：現在可直接挑戰 2026 時事終極關！'
+            : '🔒 Teacher Unlock OFF: Standard quest progression restored.｜已恢復標準集章解鎖模式。',
+          'indigo'
+        );
+      });
+
+      // ---- 2026 News Boss Stage Controls ----
+      document.getElementById('btnBossSpeak').addEventListener('click', () => {
+        const q = state.bossQueue[state.bossIndex];
+        if (q) speakEnglish(q.fullSentence);
+      });
+
+      document.getElementById('btnBossToggleZh').addEventListener('click', () => {
+        document.getElementById('bossZhBox').classList.toggle('hidden');
+      });
+
+      document.getElementById('btnBossClear').addEventListener('click', () => {
+        const q = state.bossQueue[state.bossIndex];
+        if (!q || state.bossStageCleared) return;
+        playSound('select');
+        state.bossClozeSlots = [null, null];
+        renderBossCloze(q);
+      });
+
+      document.getElementById('btnBossCheck').addEventListener('click', checkBossCloze);
+
+      document.getElementById('btnBossNext').addEventListener('click', () => {
+        playSound('select');
+        state.bossIndex++;
+        loadBossStage();
+      });
+
+      document.getElementById('btnBossBonusStarter').addEventListener('click', () => {
+        const idx = Number(document.getElementById('bossBonusTopic').value || 0);
+        const q = BOSS_NEWS_QUESTIONS[idx];
+        if (q) {
+          const area = document.getElementById('bossBonusInput');
+          area.value = q.starter.replace('...', '').trim() + ' ';
+          area.focus();
+        }
+      });
+
+      document.getElementById('btnBossSkipBonus').addEventListener('click', () => {
+        clearInterval(state.timerInterval);
+        showVictoryModal();
+      });
+
+      document.getElementById('btnBossSubmitBonus').addEventListener('click', () => {
+        const idx = Number(document.getElementById('bossBonusTopic').value || 0);
+        const q = BOSS_NEWS_QUESTIONS[idx];
+        const text = document.getElementById('bossBonusInput').value.trim();
+        const msgEl = document.getElementById('bossBonusMsg');
+        if (text.split(/\s+/).length < 5) {
+          msgEl.textContent = '⚠️ Please write a complete English comment (at least 5 words)!｜請寫出至少 5 個字的完整英文時事評論！';
+          msgEl.classList.remove('hidden');
+          playSound('error');
+          return;
+        }
+        msgEl.classList.add('hidden');
+        state.score += 150;
+        updateHUD();
+        state.studentPortfolio.unshift({
+          lesson: `BOSS-${q.lesson}`,
+          grammar: `2026 News Comment｜${q.grammar}`,
+          sentence: text
+        });
+        renderPortfolio();
+        playSound('match');
+        showToast('🎙️ +150 Bonus Points! Comment saved to your Portfolio!｜獲得 +150 加分！時事評論已存入作品集！', 'emerald');
+        clearInterval(state.timerInterval);
+        showVictoryModal();
+      });
+
+      // ---- Reorder Mode Controls ----
+      document.getElementById('btnReorderClear').addEventListener('click', () => {
+        playSound('select');
+        state.reorderBank = state.reorderBank.concat(state.reorderSelected);
+        state.reorderSelected = [];
+        renderReorderZones();
+      });
+
+      document.getElementById('btnReorderHint').addEventListener('click', () => {
+        const nextIdx = state.reorderSelected.length;
+        if (nextIdx >= state.reorderChunks.length) return;
+        const neededText = state.reorderChunks[nextIdx];
+        const bankIdx = state.reorderBank.findIndex(t => t.text === neededText);
+        if (bankIdx !== -1) {
+          playSound('select');
+          const [tile] = state.reorderBank.splice(bankIdx, 1);
+          state.reorderSelected.push(tile);
+          renderReorderZones();
+        }
+      });
+
+      document.getElementById('btnReorderCheck').addEventListener('click', checkReorderAnswer);
+
+      document.getElementById('btnReorderNext').addEventListener('click', () => {
+        if (state.activeIndex + 1 >= state.roundItems.length) {
+          clearInterval(state.timerInterval);
+          showVictoryModal();
+        } else {
+          state.activeIndex++;
+          loadReorderQuestion();
+        }
+      });
+
+      // ---- Write Mode Sub-tabs & Controls ----
+      document.getElementById('subTabTranslate').addEventListener('click', () => {
+        state.writeSubMode = 'translate';
+        renderWriteView();
+      });
+
+      document.getElementById('subTabCreate').addEventListener('click', () => {
+        state.writeSubMode = 'create';
+        renderWriteView();
+      });
+
+      document.getElementById('translateInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') checkTranslationAnswer();
+      });
+
+      document.getElementById('btnTransHint').addEventListener('click', () => {
+        const item = state.roundItems[state.activeIndex];
+        if (!item) return;
+        const full = `${item.left} ${item.right}`.trim();
+        const scaffold = full.split(/\s+/).map(w => {
+          const clean = w.replace(/[.,?!]/g, '');
+          const isKey = item.keywords.some(kw => kw.toLowerCase().includes(clean.toLowerCase()) && clean.length > 1);
+          if (isKey || w.length <= 2) return w;
+          return w[0] + '_'.repeat(Math.max(2, clean.length - 1)) + (w.match(/[.,?!]$/) || '');
+        }).join(' ');
+        const box = document.getElementById('transScaffoldBox');
+        box.textContent = `Scaffold Hint / 鷹架提示：${scaffold}`;
+        box.classList.remove('hidden');
+        playSound('select');
+      });
+
+      document.getElementById('btnTransReveal').addEventListener('click', () => {
+        const item = state.roundItems[state.activeIndex];
+        if (!item) return;
+        const full = `${item.left} ${item.right}`.trim();
+        const box = document.getElementById('transResultBox');
+        box.classList.remove('hidden');
+        box.className = 'rounded-2xl p-4 border border-indigo-200 bg-indigo-50 text-indigo-900 text-sm space-y-1';
+        box.innerHTML = `<div class="font-extrabold">📖 Model Answer / 參考解答：</div><div class="font-bold text-base">${full}</div>`;
+        state.lastMatchedSentence = full;
+        document.getElementById('btnReplaySpeech').classList.remove('hidden');
+        if (state.ttsEnabled) speakEnglish(full);
+      });
+
+      document.getElementById('btnTransCheck').addEventListener('click', checkTranslationAnswer);
+
+      document.getElementById('btnTransNext').addEventListener('click', () => {
+        if (state.activeIndex + 1 >= state.roundItems.length) {
+          clearInterval(state.timerInterval);
+          showVictoryModal();
+        } else {
+          state.activeIndex++;
+          loadTranslateQuestion();
+        }
+      });
+
+      // ---- Create-a-Sentence Controls ----
+      document.getElementById('btnCreateSpeakModel').addEventListener('click', () => {
+        const g = state.createItems[state.createIndex];
+        if (g) speakEnglish(g.example);
+      });
+
+      document.getElementById('btnUseStarter').addEventListener('click', () => {
+        const g = state.createItems[state.createIndex];
+        const task = g ? CREATE_TASKS[g.code] : null;
+        if (task) {
+          const starter = task.starter.split('/')[0].replace('...', '').trim() + ' ';
+          const area = document.getElementById('createInput');
+          area.value = starter;
+          area.focus();
+        }
+      });
+
+      document.getElementById('btnCreateCheck').addEventListener('click', () => {
+        const g = state.createItems[state.createIndex];
+        const task = g ? CREATE_TASKS[g.code] : null;
+        const text = document.getElementById('createInput').value.trim();
+        const resBox = document.getElementById('createCheckResult');
+
+        if (text.split(/\s+/).length < 4) {
+          resBox.className = 'rounded-xl p-3 text-xs sm:text-sm font-bold bg-rose-50 text-rose-700 border border-rose-200';
+          resBox.textContent = 'Please write a complete sentence with at least 4 words!｜請寫出至少 4 個字的完整英文句子再檢核喔！';
+          resBox.classList.remove('hidden');
+          playSound('error');
+          return;
+        }
+
+        const passed = task ? task.check(text) : true;
+        resBox.classList.remove('hidden');
+
+        if (passed) {
+          playSound('match');
+          if (state.ttsEnabled) speakEnglish(text);
+          state.score += 100;
+          updateHUD();
+
+          resBox.className = 'rounded-xl p-3 text-xs sm:text-sm font-bold bg-emerald-50 text-emerald-800 border border-emerald-200';
+          resBox.textContent = `🎉 Great job! Pattern detected (+100 pts) and saved to your portfolio!｜很棒！成功運用【${g.name}】結構（+100 分），已自動收入作品集！`;
+
+          state.studentPortfolio.unshift({
+            lesson: g.lesson,
+            grammar: g.name,
+            sentence: text
+          });
+          renderPortfolio();
+        } else {
+          playSound('error');
+          resBox.className = 'rounded-xl p-3 text-xs sm:text-sm font-bold bg-amber-50 text-amber-900 border border-amber-200';
+          resBox.textContent = `💡 Pattern not detected yet! Tip / 提示：${task.tip}`;
+        }
+      });
+
+      document.getElementById('btnCreateNext').addEventListener('click', () => {
+        state.createIndex = (state.createIndex + 1) % state.createItems.length;
+        playSound('select');
+        loadCreateTask();
+      });
+
+      document.getElementById('btnCopyPortfolio').addEventListener('click', () => {
+        if (state.studentPortfolio.length === 0) return;
+        const text = state.studentPortfolio
+          .map((item, i) => `${i + 1}. [${item.lesson} ${item.grammar}]\n   ${item.sentence}`)
+          .join('\n\n');
+
+        const tempArea = document.createElement('textarea');
+        tempArea.value = text;
+        tempArea.style.position = 'fixed';
+        tempArea.style.opacity = '0';
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        try {
+          document.execCommand('copy');
+          const btn = document.getElementById('btnCopyPortfolio');
+          const orig = btn.textContent;
+          btn.textContent = '✅ Copied! / 已複製，可直接貼上繳交';
+          setTimeout(() => { btn.textContent = orig; }, 2000);
+        } catch (e) {}
+        document.body.removeChild(tempArea);
+      });
+
+      // ---- GAS Profile & Cloud Sync Controls ----
+      document.getElementById('btnStudentProfile').addEventListener('click', () => openStudentModal());
+      document.getElementById('btnCloseStudentModal').addEventListener('click', closeStudentModal);
+      document.getElementById('btnCancelStudent').addEventListener('click', closeStudentModal);
+      document.getElementById('btnSaveStudent').addEventListener('click', () => {
+        const className = document.getElementById('inputClass').value.trim();
+        const seatNo = document.getElementById('inputSeat').value.trim();
+        const studentName = document.getElementById('inputName').value.trim();
+        if (!className || !seatNo || !studentName) {
+          document.getElementById('studentModalError').classList.remove('hidden');
+          return;
+        }
+        state.student = { className, seatNo, studentName };
+        try {
+          localStorage.setItem('hanlin_b3_student', JSON.stringify(state.student));
+        } catch (e) {}
+        updateStudentBadge();
+        closeStudentModal();
+        showToast(`Welcome, ${className} #${seatNo} ${studentName}!｜歡迎你！`, 'emerald');
+        if (typeof state.pendingGasAction === 'function') {
+          const fn = state.pendingGasAction;
+          state.pendingGasAction = null;
+          fn();
+        }
+      });
+
+      document.getElementById('btnUploadScoreGAS').addEventListener('click', uploadCurrentScoreToGAS);
+      document.getElementById('btnSubmitPortfolioGAS').addEventListener('click', submitPortfolioToGAS);
+
+      // Hint Button
+      document.getElementById('btnHint').addEventListener('click', () => {
+        const unmatched = state.roundItems.find(item => !state.matchedIds.has(item.id));
+        if (!unmatched) return;
+        playSound('select');
+        document.querySelectorAll('.hint-pulse').forEach(el => el.classList.remove('hint-pulse'));
+        const lCard = document.querySelector(`.match-card[data-side="left"][data-id="${unmatched.id}"]`);
+        const rCard = document.querySelector(`.match-card[data-side="right"][data-id="${unmatched.id}"]`);
+        if (lCard) lCard.classList.add('hint-pulse');
+        if (rCard) rCard.classList.add('hint-pulse');
+        setFeedback('✨', `Hint / 提示：Pattern【${unmatched.grammar}】`, `"${unmatched.left}" — ${unmatched.zh}`, 'indigo');
+      });
+
+      // Keyword Highlight Toggle
+      document.getElementById('btnHighlightKey').addEventListener('click', () => {
+        state.highlightKeywords = !state.highlightKeywords;
+        playSound('select');
+        const btn = document.getElementById('btnHighlightKey');
+        btn.querySelector('span').textContent = state.highlightKeywords
+          ? '🔍 Keywords: ON / 關鍵字標示：開'
+          : '🔍 Keywords: OFF / 關鍵字標示：關';
+        btn.classList.toggle('bg-amber-100', state.highlightKeywords);
+        btn.classList.toggle('text-amber-900', state.highlightKeywords);
+        btn.classList.toggle('border-amber-300', state.highlightKeywords);
+        renderBoard();
+        requestAnimationFrame(() => drawAllLines());
+      });
+
+      // New Round Button
+      document.getElementById('btnNewRound').addEventListener('click', () => {
+        playSound('select');
+        startNewRound();
+      });
+
+      // Font Switcher Toggle
+      document.getElementById('btnFontToggle').addEventListener('click', () => {
+        const idx = FONT_MODES.findIndex(f => f.key === state.fontMode);
+        const next = FONT_MODES[(idx + 1) % FONT_MODES.length];
+        applyFontMode(next.key);
+        playSound('select');
+      });
+
+      // Leaderboard Modal Controls
+      document.getElementById('btnLeaderboard').addEventListener('click', () => {
+        playSound('select');
+        const modal = document.getElementById('leaderboardModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        fetchLeaderboard();
+      });
+
+      document.getElementById('btnCloseLeaderboard').addEventListener('click', () => {
+        const modal = document.getElementById('leaderboardModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+
+      document.getElementById('lbFilterClass').addEventListener('change', fetchLeaderboard);
+      document.getElementById('lbFilterLesson').addEventListener('change', fetchLeaderboard);
+      document.getElementById('btnRefreshLeaderboard').addEventListener('click', () => {
+        playSound('select');
+        fetchLeaderboard();
+      });
+
+      // Sound Effects Toggle
+      document.getElementById('btnSound').addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        document.getElementById('iconSoundOn').classList.toggle('hidden', !state.soundEnabled);
+        document.getElementById('iconSoundOff').classList.toggle('hidden', state.soundEnabled);
+        if (state.soundEnabled) playSound('select');
+      });
+
+      // Auto TTS Toggle
+      document.getElementById('btnTTS').addEventListener('click', () => {
+        state.ttsEnabled = !state.ttsEnabled;
+        document.getElementById('ttsLabel').textContent = state.ttsEnabled
+          ? 'TTS: ON / 朗讀：開'
+          : 'TTS: OFF / 朗讀：關';
+        const btn = document.getElementById('btnTTS');
+        btn.classList.toggle('bg-indigo-50', state.ttsEnabled);
+        btn.classList.toggle('text-indigo-700', state.ttsEnabled);
+        btn.classList.toggle('bg-slate-100', !state.ttsEnabled);
+        btn.classList.toggle('text-slate-500', !state.ttsEnabled);
+        playSound('select');
+      });
+
+      // Grammar Cheat Sheet Modal
+      document.getElementById('btnCheatSheet').addEventListener('click', () => {
+        playSound('select');
+        const modal = document.getElementById('cheatSheetModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+
+      document.getElementById('btnCloseCheatSheet').addEventListener('click', () => {
+        const modal = document.getElementById('cheatSheetModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+
+      // Replay Last Matched Sentence
+      document.getElementById('btnReplaySpeech').addEventListener('click', () => {
+        if (state.lastMatchedSentence) speakEnglish(state.lastMatchedSentence);
+      });
+
+      // Victory Report Modal Controls
+      document.getElementById('tabReportMistakes').addEventListener('click', () => switchReportTab('mistakes'));
+      document.getElementById('tabReportAll').addEventListener('click', () => switchReportTab('all'));
+
+      document.getElementById('btnRetryMistakes').addEventListener('click', () => {
+        const missedItems = Array.from(state.mistakes.values()).map(m => m.item);
+        const modal = document.getElementById('victoryModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        if (missedItems.length > 0) {
+          playSound('select');
+          startNewRound(missedItems);
+        }
+      });
+
+      document.getElementById('btnCopyReport').addEventListener('click', copyPerformanceReport);
+
+      document.getElementById('btnCloseVictory').addEventListener('click', () => {
+        const modal = document.getElementById('victoryModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+
+      document.getElementById('btnNextRoundModal').addEventListener('click', () => {
+        const modal = document.getElementById('victoryModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        playSound('select');
+        startNewRound();
+      });
+
+      // Close modals on Escape key
+      window.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        ['cheatSheetModal', 'studentModal', 'victoryModal', 'leaderboardModal'].forEach(id => {
+          const m = document.getElementById(id);
+          if (m && !m.classList.contains('hidden')) {
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+          }
+        });
+      });
+    }
+
+    // ==================== INITIALIZE APPLICATION ====================
+    loadFontPreference();
+    loadStudentProfile();
+    loadQuestProgress();
+    renderQuestBar();
+    renderLessonTabs();
+    renderCheatSheet();
+    renderPortfolio();
+    bindControls();
+    startNewRound();
+  </script>
+</body>
+</html>
